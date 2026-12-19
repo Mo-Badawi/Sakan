@@ -1,0 +1,152 @@
+<svg width="390" height="844" viewBox="0 0 390 844" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+  <defs>
+    <clipPath id="cp2"><rect width="390" height="844" rx="44"/></clipPath>
+  </defs>
+  <g clip-path="url(#cp2)">
+    <rect width="390" height="844" fill="#FAFAF7"/>
+
+    <!-- Status bar -->
+    <text x="28" y="38" font-size="15" font-weight="700" fill="#1C1C1E">9:41</text>
+    <rect x="330" y="26" width="44" height="15" rx="3" fill="#E2DDD4"/>
+    <rect x="332" y="28" width="32" height="11" rx="2" fill="#3D5A3E" opacity="0.7"/>
+    <rect x="376" y="31" width="3" height="5" rx="1.5" fill="#9B9B9B"/>
+
+    <!-- Header -->
+    <text x="24" y="82" font-size="13" fill="#9B9B9B">صباح الخير 👋</text>
+    <text x="24" y="108" font-size="22" font-weight="700" fill="#1C1C1E">محمد الناصر</text>
+
+    <!-- Notification bell -->
+    <circle cx="354" cy="94" r="20" fill="#F5F0E8"/>
+    <text x="354" y="100" font-size="18" text-anchor="middle">🔔</text>
+    <circle cx="365" cy="77" r="5" fill="#D64045"/>
+
+    <!-- Search bar -->
+    <rect x="24" y="124" width="342" height="50" rx="14" fill="white" stroke="#E2DDD4" stroke-width="1.5"/>
+    <text x="340" y="154" font-size="13" fill="#9B9B9B" text-anchor="end">ابحث عن سكن في نابلس...</text>
+    <!-- Search icon -->
+    <circle cx="48" cy="149" r="8" fill="none" stroke="#9B9B9B" stroke-width="1.8"/>
+    <line x1="54" y1="155" x2="60" y2="161" stroke="#9B9B9B" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- Filter btn -->
+    <rect x="340" y="133" width="18" height="32" rx="0" fill="none"/>
+    <rect x="330" y="136" width="30" height="30" rx="8" fill="#3D5A3E"/>
+    <line x1="339" y1="147" x2="351" y2="147" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="341" y1="152" x2="349" y2="152" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="343" y1="157" x2="347" y2="157" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+
+    <!-- Filter chips -->
+    <rect x="24" y="186" width="42" height="30" rx="15" fill="#3D5A3E"/>
+    <text x="45" y="205" font-size="12" font-weight="600" fill="white" text-anchor="middle">الكل</text>
+
+    <rect x="74" y="186" width="42" height="30" rx="15" fill="white" stroke="#E2DDD4" stroke-width="1.5"/>
+    <text x="95" y="205" font-size="12" fill="#6B6B6B" text-anchor="middle">يومي</text>
+
+    <rect x="124" y="186" width="52" height="30" rx="15" fill="white" stroke="#E2DDD4" stroke-width="1.5"/>
+    <text x="150" y="205" font-size="12" fill="#6B6B6B" text-anchor="middle">أسبوعي</text>
+
+    <rect x="184" y="186" width="70" height="30" rx="15" fill="white" stroke="#E2DDD4" stroke-width="1.5"/>
+    <text x="219" y="205" font-size="12" fill="#6B6B6B" text-anchor="middle">بنات فقط</text>
+
+    <rect x="262" y="186" width="104" height="30" rx="15" fill="white" stroke="#E2DDD4" stroke-width="1.5"/>
+    <text x="314" y="205" font-size="11" fill="#6B6B6B" text-anchor="middle">قريب من الجامعة</text>
+
+    <!-- Section header -->
+    <text x="366" y="243" font-size="15" font-weight="700" fill="#1C1C1E" text-anchor="end">⭐ أكثر الحجوزات</text>
+    <text x="24" y="243" font-size="12" font-weight="600" fill="#3D5A3E">عرض الكل</text>
+
+    <!-- Featured Card 1 -->
+    <rect x="24" y="254" width="200" height="180" rx="16" fill="white" filter="drop-shadow(0 2px 8px rgba(0,0,0,0.07))"/>
+    <!-- Card image area -->
+    <rect x="24" y="254" width="200" height="118" rx="0" fill="#7A9F7A"/>
+    <rect x="24" y="254" width="200" height="16" rx="0" fill="#7A9F7A"/>
+    <rect x="24" y="354" width="200" height="18" rx="0" fill="#7A9F7A"/>
+    <rect x="24" y="254" width="200" height="20" rx="16" rx="16" fill="#7A9F7A"/>
+    <clipPath id="c1img"><rect x="24" y="254" width="200" height="118" rx="16"/></clipPath>
+    <rect x="24" y="254" width="200" height="118" rx="16" fill="#6B8C6B" clip-path="url(#c1img)"/>
+    <rect x="24" y="320" width="200" height="52" fill="#4E7350" clip-path="url(#c1img)"/>
+    <text x="124" y="320" font-size="32" text-anchor="middle" clip-path="url(#c1img)">🛏️</text>
+    <!-- Badge -->
+    <rect x="136" y="264" width="78" height="22" rx="6" fill="#C4863A"/>
+    <text x="175" y="279" font-size="10" font-weight="700" fill="white" text-anchor="middle">الأكثر حجزاً</text>
+    <!-- Save icon -->
+    <rect x="34" y="264" width="28" height="28" rx="8" fill="rgba(255,255,255,0.9)"/>
+    <text x="48" y="281" font-size="14" text-anchor="middle">🤍</text>
+    <!-- Card body -->
+    <text x="214" y="394" font-size="13" font-weight="700" fill="#1C1C1E" text-anchor="end">شقة قرب النجاح</text>
+    <circle cx="34" cy="411" r="5" fill="none" stroke="#9B9B9B" stroke-width="1.4"/>
+    <text x="214" y="414" font-size="11" fill="#9B9B9B" text-anchor="end">رفيديا، نابلس</text>
+    <text x="34" y="430" font-size="14" font-weight="700" fill="#3D5A3E">35₪</text>
+    <text x="60" y="430" font-size="10" fill="#9B9B9B">/ ليلة</text>
+    <text x="214" y="430" font-size="10" fill="#F5A855" text-anchor="end">★★★★★</text>
+
+    <!-- Featured Card 2 -->
+    <rect x="238" y="254" width="128" height="180" rx="16" fill="white" filter="drop-shadow(0 2px 8px rgba(0,0,0,0.07))"/>
+    <clipPath id="c2img"><rect x="238" y="254" width="128" height="118" rx="16"/></clipPath>
+    <rect x="238" y="254" width="128" height="118" fill="#A08070" clip-path="url(#c2img)"/>
+    <rect x="238" y="320" width="128" height="52" fill="#7A6050" clip-path="url(#c2img)"/>
+    <text x="302" y="316" font-size="28" text-anchor="middle" clip-path="url(#c2img)">🏠</text>
+    <rect x="248" y="264" width="40" height="20" rx="6" fill="#3D5A3E"/>
+    <text x="268" y="277" font-size="10" font-weight="700" fill="white" text-anchor="middle">بنات</text>
+    <text x="356" y="394" font-size="12" font-weight="700" fill="#1C1C1E" text-anchor="end">سكن بنات</text>
+    <text x="356" y="412" font-size="11" fill="#9B9B9B" text-anchor="end">المصايف</text>
+    <text x="248" y="430" font-size="13" font-weight="700" fill="#3D5A3E">25₪</text>
+    <text x="270" y="430" font-size="10" fill="#9B9B9B">/ ليلة</text>
+
+    <!-- Section header 2 -->
+    <text x="366" y="462" font-size="15" font-weight="700" fill="#1C1C1E" text-anchor="end">🏘️ قريب منك</text>
+    <text x="24" y="462" font-size="12" font-weight="600" fill="#3D5A3E">عرض الكل</text>
+
+    <!-- List Card 1 -->
+    <rect x="24" y="472" width="342" height="96" rx="14" fill="white" filter="drop-shadow(0 2px 6px rgba(0,0,0,0.06))"/>
+    <rect x="36" y="484" width="76" height="72" rx="10" fill="#8890A0"/>
+    <text x="74" y="526" font-size="24" text-anchor="middle">🛋️</text>
+    <!-- Info -->
+    <text x="366" y="502" font-size="13" font-weight="700" fill="#1C1C1E" text-anchor="end">غرفة مفردة مجهزة</text>
+    <text x="366" y="520" font-size="11" fill="#9B9B9B" text-anchor="end">الرحمة · 400م من النجاح</text>
+    <!-- Tags -->
+    <rect x="286" y="528" width="40" height="18" rx="9" fill="#EBF0E8"/>
+    <text x="306" y="541" font-size="10" font-weight="600" fill="#3D5A3E" text-anchor="middle">واي فاي</text>
+    <rect x="240" y="528" width="40" height="18" rx="9" fill="#FEF3E2"/>
+    <text x="260" y="541" font-size="10" font-weight="600" fill="#C4863A" text-anchor="middle">مكيف</text>
+    <rect x="198" y="528" width="36" height="18" rx="9" fill="#E8F0FE"/>
+    <text x="216" y="541" font-size="10" font-weight="600" fill="#3B6FD4" text-anchor="middle">ذكور</text>
+    <text x="126" y="555" font-size="13" font-weight="700" fill="#3D5A3E">40₪</text>
+    <text x="148" y="555" font-size="10" fill="#9B9B9B">/ ليلة</text>
+    <text x="366" y="555" font-size="10" fill="#F5A855" text-anchor="end">★★★★★</text>
+
+    <!-- List Card 2 -->
+    <rect x="24" y="578" width="342" height="96" rx="14" fill="white" filter="drop-shadow(0 2px 6px rgba(0,0,0,0.06))"/>
+    <rect x="36" y="590" width="76" height="72" rx="10" fill="#CCBCA8"/>
+    <text x="74" y="632" font-size="24" text-anchor="middle">🏡</text>
+    <text x="366" y="608" font-size="13" font-weight="700" fill="#1C1C1E" text-anchor="end">شقة كاملة للطلاب</text>
+    <text x="366" y="626" font-size="11" fill="#9B9B9B" text-anchor="end">الحمرا، نابلس</text>
+    <rect x="296" y="634" width="50" height="18" rx="9" fill="#EBF0E8"/>
+    <text x="321" y="647" font-size="10" font-weight="600" fill="#3D5A3E" text-anchor="middle">غرفتين</text>
+    <rect x="238" y="634" width="50" height="18" rx="9" fill="#FEF3E2"/>
+    <text x="263" y="647" font-size="10" font-weight="600" fill="#C4863A" text-anchor="middle">مطبخ</text>
+    <text x="126" y="661" font-size="13" font-weight="700" fill="#3D5A3E">120₪</text>
+    <text x="152" y="661" font-size="10" fill="#9B9B9B">/ ليلة</text>
+    <!-- Booked badge -->
+    <rect x="298" y="653" width="66" height="18" rx="9" fill="#FEE8E8"/>
+    <circle cx="312" cy="662" r="4" fill="#D64045"/>
+    <text x="355" y="665" font-size="10" font-weight="600" fill="#D64045" text-anchor="end">محجوز</text>
+
+    <!-- Bottom Nav -->
+    <rect x="0" y="760" width="390" height="84" fill="white" stroke="#E2DDD4" stroke-width="0.5"/>
+    <!-- Home (active) -->
+    <rect x="28" y="770" width="60" height="26" rx="8" fill="#EBF0E8"/>
+    <text x="58" y="788" font-size="18" text-anchor="middle">🏠</text>
+    <text x="58" y="808" font-size="10" font-weight="700" fill="#3D5A3E" text-anchor="middle">الرئيسية</text>
+    <!-- Search -->
+    <text x="136" y="788" font-size="18" text-anchor="middle">🔍</text>
+    <text x="136" y="808" font-size="10" fill="#9B9B9B" text-anchor="middle">بحث</text>
+    <!-- Bookings -->
+    <text x="214" y="788" font-size="18" text-anchor="middle">📅</text>
+    <text x="214" y="808" font-size="10" fill="#9B9B9B" text-anchor="middle">حجوزاتي</text>
+    <!-- Profile -->
+    <text x="332" y="788" font-size="18" text-anchor="middle">👤</text>
+    <text x="332" y="808" font-size="10" fill="#9B9B9B" text-anchor="middle">حسابي</text>
+
+    <!-- Home indicator -->
+    <rect x="140" y="830" width="110" height="5" rx="2.5" fill="#1C1C1E" opacity="0.2"/>
+  </g>
+</svg>

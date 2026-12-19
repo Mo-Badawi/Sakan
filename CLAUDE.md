@@ -1,0 +1,75 @@
+# CLAUDE.md — Sakan (سكن)
+
+Context for Claude Code. Read this first. Product decisions are in `docs/WORKFLOWS.md`; the history of the project (original prototype, plan, accelerator answers) is in `docs/history/`.
+
+## What this project is
+
+Sakan is a two-sided marketplace for **short-term student housing in Palestine**. Students attend campus 1–3 days a week but are forced into monthly leases; Sakan lets them book a room **by the night or week** from local owners. Launch focus: Nablus / An-Najah, then all Palestinian universities.
+
+Business model: B2C marketplace, **commission per completed booking** (default 8%, configurable 0–50% in admin settings; plan 7–10%). MVP has no online payments: students pay owners on arrival; admin collects commission monthly.
+
+## Owner
+
+Badawi — QA engineer in Nablus, MIS background, front-end and UI/UX training. Founder and sole builder. Writes in Levantine Arabic mixed with English technical terms. When replying in Arabic he prefers Modern Standard Arabic (فصحى) in pure Arabic prose, with English technical terms collected in a short glossary at the end rather than mixed inline. English replies are fine too. Wants practical, no-fluff guidance with clear reasoning.
+
+## Current state (v1.0 MVP, rebuilt from scratch Dec 2026)
+
+A working web app: vanilla HTML/CSS/JS (ES modules, **no build step**) + **Supabase** (Postgres, Auth, Storage). Roles: student, owner, admin.
+
+```
+index.html, css/, js/          the app (hash router, RTL Arabic UI)
+js/services/*                  the ONLY code that talks to Supabase
+js/pages/{owner,admin}/*       one module per screen
+supabase/migrations/*.sql      schema → logic (RPCs, triggers) → security (RLS) → storage
+scripts/seed.mjs               local demo data (refuses non-local URLs)
+tests/api/                     node:test security suite (32 tests)
+tests/e2e/                     Playwright suite (24 tests, desktop + @mobile)
+docs/WORKFLOWS.md              why the workflows are designed this way
+docs/DEPLOYMENT.md             Supabase + GitHub Pages go-live steps
+```
+
+Run: `npm install && npm run db:start && npm run db:reset && npm start` → http://127.0.0.1:3000 (demo logins in README).
+Test: `npm test` (needs the local Supabase stack running; Docker required).
+
+## Architecture rules (keep them)
+
+1. **The database is the security boundary.** The browser uses the public key, so every rule must hold in Postgres: RLS policies, guard triggers (`private.guard_profile`, `private.guard_listing`) and `SECURITY DEFINER` RPCs (`request_booking`, `respond_booking`, `cancel_booking`, `booking_party`…). Never rely on hiding a button.
+2. **State changes go through RPCs**, not direct table writes, for bookings. Prices are computed server-side (`private.calc_total`, mirrored in `js/lib/format.js#calcTotal`).
+3. **All data access lives in `js/services/`.** Pages and UI components never import `lib/supabase.js`.
+4. **Templating uses `html```** from `js/lib/html.js`, which escapes every value (XSS defence). Never build markup by string concatenation of user data. Booleans render as "true"/"false"; for conditional markup use a ternary.
+5. Each page gets a fresh container from the router, so attaching listeners to `el` is safe.
+6. DB errors are UPPER_SNAKE codes (`DATES_UNAVAILABLE`…) mapped to Arabic in `js/lib/errors.js`. Add the mapping when you add a code.
+7. Schema changes = **new migration file**, never edits to applied migrations once deployed.
+
+## Design system (keep consistent)
+
+RTL, Arabic UI text, **Cairo** font. Tokens in `css/tokens.css`:
+
+| Token | Value | Use |
+|---|---|---|
+| `--olive` | `#3D5A3E` | primary, buttons, active states |
+| `--olive2` | `#4E7350` | gradients |
+| `--olive-pale` | `#EBF0E8` | selected backgrounds, tags |
+| `--sand` / `--sand2` | `#F5F0E8` / `#E8DFC8` | cards, inputs, placeholders |
+| `--cream` | `#FAFAF7` | page background |
+| `--accent` | `#C4863A` | badges, ratings, highlights |
+| `--red` | `#D64045` | booked, cancel, errors |
+| `--border` | `#E2DDD4` | dividers |
+
+Rounded cards (14–18px), soft shadows. Mobile: bottom tab bar; ≥900px: top nav. Icons are inline SVG (`js/ui/icons.js`), not emoji.
+
+## Conventions
+
+- Stay vanilla JS + Supabase unless Badawi decides otherwise; ask before adding a framework or build step. (npm is used only for dev tooling: Supabase CLI, tests.)
+- UI copy in Arabic; code, identifiers, comments and docs in English.
+- After changes run `npm test`; add API tests for new rules and E2E tests for new flows (he's a QA engineer — tests are welcome, not overhead).
+- Keep `README.md`, `docs/WORKFLOWS.md` and this file accurate when features change.
+
+## Known limitations / next steps
+
+1. Notifications are in-app only. Next: email or WhatsApp for "new request" (owners have 24h). Option: Supabase Edge Function + Resend, or a database webhook.
+2. No online payment (no Stripe in Palestine); commission collected manually via Admin → العمولات.
+3. No map view, no in-app chat before booking (contact via WhatsApp after acceptance).
+4. Photos: client-side resize to JPEG ≤1600px; no moderation beyond admin review.
+5. Admin tables scroll horizontally on phones (admin is mainly a desktop tool).
+6. Production needs: custom SMTP, pg_cron check, Supabase Pro (free tier pauses). See `docs/DEPLOYMENT.md` checklist.

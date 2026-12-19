@@ -1,0 +1,52 @@
+/* Sakan design tokens. Change the look here, not in component styles. */
+:root {
+  /* palette */
+  --olive: #3D5A3E;
+  --olive2: #4E7350;
+  --olive-dark: #2C432D;
+  --olive-pale: #EBF0E8;
+  --sand: #F5F0E8;
+  --sand2: #E8DFC8;
+  --cream: #FAFAF7;
+  --white: #FFFFFF;
+  --accent: #C4863A;
+  --accent-pale: #FBF1E3;
+  --red: #D64045;
+  --red-pale: #FCECEC;
+  --blue: #3A6EA5;
+  --blue-pale: #E8F0F8;
+  --border: #E2DDD4;
+  --text: #1F2A1F;
+  --text-2: #5C665C;
+  --text-3: #8A918A;
+
+  /* type */
+  --font: 'Cairo', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 1.75rem;
+  --fs-3xl: 2.25rem;
+
+  /* shape & depth */
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(31, 42, 31, 0.06);
+  --shadow: 0 2px 10px rgba(31, 42, 31, 0.07);
+  --shadow-lg: 0 12px 32px rgba(31, 42, 31, 0.14);
+
+  /* layout */
+  --gutter: 20px;
+  --content: 1120px;
+  --topbar-h: 64px;
+  --tabbar-h: 68px;
+  --focus: 0 0 0 3px rgba(196, 134, 58, 0.55);
+}
+
+@media (min-width: 768px) {
+  :root { --gutter: 32px; }
+}

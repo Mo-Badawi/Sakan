@@ -1,0 +1,50 @@
+<svg width="390" height="844" viewBox="0 0 390 844" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+  <defs>
+    <clipPath id="phone1"><rect width="390" height="844" rx="44"/></clipPath>
+  </defs>
+  <g clip-path="url(#phone1)">
+    <!-- Background -->
+    <rect width="390" height="844" fill="#3D5A3E"/>
+    <!-- Circle decorations -->
+    <circle cx="60" cy="120" r="220" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="55"/>
+    <circle cx="330" cy="720" r="180" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="40"/>
+    <!-- Dot grid -->
+    <pattern id="dots" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="rgba(255,255,255,0.08)"/>
+    </pattern>
+    <rect width="390" height="844" fill="url(#dots)"/>
+
+    <!-- Status bar -->
+    <text x="28" y="44" font-size="15" font-weight="700" fill="white">9:41</text>
+    <rect x="330" y="30" width="46" height="16" rx="4" fill="rgba(255,255,255,0.3)"/>
+    <rect x="332" y="32" width="36" height="12" rx="3" fill="white" opacity="0.8"/>
+    <rect x="378" y="35" width="3" height="6" rx="1.5" fill="rgba(255,255,255,0.5)"/>
+
+    <!-- App icon -->
+    <rect x="147" y="200" width="96" height="96" rx="28" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+    <!-- House icon -->
+    <polygon points="195,222 225,242 225,285 205,285 205,268 185,268 185,285 165,285 165,242" fill="rgba(255,255,255,0.9)"/>
+    <polygon points="195,218 235,244 155,244" fill="rgba(255,255,255,0.6)"/>
+    <rect x="187" y="268" width="16" height="17" rx="2" fill="rgba(255,255,255,0.4)"/>
+
+    <!-- Logo text -->
+    <text x="195" y="340" font-size="56" font-weight="900" fill="white" text-anchor="middle" letter-spacing="-1">سكن</text>
+    <text x="195" y="368" font-size="16" font-weight="300" fill="rgba(255,255,255,0.55)" text-anchor="middle" letter-spacing="7">SAKAN</text>
+
+    <!-- Tagline -->
+    <text x="195" y="430" font-size="15" fill="rgba(255,255,255,0.7)" text-anchor="middle">إيجار السكن الطلابي</text>
+    <text x="195" y="456" font-size="16" font-weight="700" fill="white" text-anchor="middle">باليوم والأسبوع</text>
+    <text x="195" y="480" font-size="15" fill="rgba(255,255,255,0.7)" text-anchor="middle">بدون التزامات شهرية</text>
+
+    <!-- Primary button -->
+    <rect x="30" y="680" width="330" height="54" rx="14" fill="white"/>
+    <text x="195" y="713" font-size="17" font-weight="700" fill="#3D5A3E" text-anchor="middle">ابدأ كطالب</text>
+
+    <!-- Secondary button -->
+    <rect x="30" y="748" width="330" height="52" rx="14" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+    <text x="195" y="780" font-size="16" font-weight="600" fill="rgba(255,255,255,0.9)" text-anchor="middle">أنا صاحب شقة</text>
+
+    <!-- Home indicator -->
+    <rect x="140" y="814" width="110" height="5" rx="2.5" fill="rgba(255,255,255,0.3)"/>
+  </g>
+</svg>

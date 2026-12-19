@@ -1,0 +1,27 @@
+{
+  "name": "sakan",
+  "version": "1.0.0",
+  "description": "Sakan — short-term student housing marketplace for Palestine",
+  "scripts": {
+    "start": "node scripts/serve.mjs 3000",
+    "db:start": "supabase start -x studio,imgproxy,edge-runtime,logflare,vector,postgres-meta,supavisor",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset && node scripts/seed.mjs",
+    "seed": "node scripts/seed.mjs",
+    "test": "npm run test:api && npm run test:e2e",
+    "test:api": "node --test --test-concurrency=1 'tests/api/*.test.mjs'",
+    "test:e2e": "playwright test"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@supabase/supabase-js": "^2.120.1",
+    "playwright": "1.63.0",
+    "supabase": "^3.7.0"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,111 @@
+# Deploying Sakan
+
+Sakan has two parts:
+
+| Part | What | Where | Cost to start |
+|---|---|---|---|
+| **Backend** | Postgres database, auth, photo storage, business rules | [Supabase](https://supabase.com) | Free tier |
+| **Frontend** | Static files (`index.html`, `css/`, `js/`, `assets/`) | GitHub Pages (or Netlify / Cloudflare Pages) | Free |
+
+Total: **$0/month** until you outgrow the free tiers (Supabase free: 500 MB database, 1 GB file storage, 50k monthly active users). Note: free Supabase projects **pause after 1 week of inactivity**. Upgrade to Pro ($25/mo) before real launch.
+
+---
+
+## 1. Create the Supabase project
+
+1. Sign up at supabase.com → **New project**. Region: **Frankfurt (eu-central-1)** is closest to Palestine.
+2. Save the database password somewhere safe.
+3. From **Project Settings → API**, copy the **Project URL** and the **publishable (anon) key**.
+   Never put the `service_role` / secret key in the frontend or in git.
+
+## 2. Push the database schema
+
+From the project folder on your computer:
+
+```bash
+npm install
+npx supabase login
+npx supabase link --project-ref YOUR-PROJECT-REF
+npx supabase db push          # applies supabase/migrations/* (tables, rules, storage)
+```
+
+Do **not** run `scripts/seed.mjs` against production. It refuses to by default; the demo accounts are for local development only.
+
+Check that `pg_cron` is enabled (**Database → Extensions → pg_cron**). The migration schedules `sakan-sync-booking-states` every 10 minutes (expires unanswered requests, completes past stays). If it was not available during `db push`, enable the extension and run in the SQL editor:
+
+```sql
+select cron.schedule('sakan-sync-booking-states', '*/10 * * * *', 'select public.sync_booking_states()');
+```
+
+## 3. Configure authentication
+
+**Authentication → URL Configuration**
+- Site URL: `https://YOUR-GITHUB-USERNAME.github.io/sakan/` (or your custom domain)
+- Redirect URLs: add the same URL.
+
+**Authentication → Providers → Email**
+- ✅ Confirm email: **on** (prevents fake sign-ups)
+- Minimum password length: **8**
+
+**Authentication → Emails → SMTP Settings** (important)
+Supabase's built-in email sender is only for testing (a handful of emails per hour). Before launch, connect a real SMTP provider such as Resend, Brevo or Amazon SES (all have free tiers). Without this, password-reset and confirmation emails will silently stop arriving.
+
+Optional: translate the email templates (Authentication → Emails → Templates) into Arabic.
+
+## 4. Create the first admin
+
+1. Open the deployed app and sign up normally with your own email.
+2. In Supabase **SQL Editor** run:
+
+```sql
+update public.profiles set role = 'admin'
+where id = (select id from auth.users where email = 'you@example.com');
+```
+
+From then on, promote other admins from **Admin → المستخدمون** inside the app.
+
+## 5. Point the frontend at production
+
+Edit `js/config.js`:
+
+```js
+const PRODUCTION = {
+  supabaseUrl: 'https://abcdefghijkl.supabase.co',
+  supabaseKey: 'sb_publishable_xxxxxxxxxxxxxxxxxxxx',
+};
+```
+
+Commit and push. The publishable key is safe to commit: security is enforced by the database's Row Level Security policies, and the test suite in `tests/api/` proves them.
+
+## 6. Publish on GitHub Pages
+
+1. GitHub repo → **Settings → Pages** → Source: **GitHub Actions**.
+2. **Actions → Deploy to GitHub Pages → Run workflow**.
+3. Your app is live at `https://YOUR-GITHUB-USERNAME.github.io/sakan/`.
+
+The workflow refuses to deploy while `js/config.js` still has placeholder values, and it publishes only the app files (not tests, scripts or database files).
+
+**Custom domain** (e.g. `sakan.ps`): Settings → Pages → Custom domain, then add the domain to Supabase Site URL / Redirect URLs.
+
+**Netlify alternative:** drag the folder onto app.netlify.com/drop, or connect the repo with publish directory `.` and no build command.
+
+## 7. Before you invite real users: checklist
+
+- [ ] Email confirmation on, custom SMTP connected, test a password reset end to end
+- [ ] pg_cron job present: `select * from cron.job;`
+- [ ] First admin created; demo accounts **not** present in production
+- [ ] Platform settings reviewed in **Admin → الإعدادات** (commission %, response window, support WhatsApp)
+- [ ] Terms & privacy text in *كيف يعمل سكن* reviewed (ideally by a lawyer)
+- [ ] Supabase plan upgraded to Pro (no auto-pause, daily backups)
+- [ ] 20+ owners onboarded and verified before announcing to students (see docs/WORKFLOWS.md §9)
+
+## Updating the database later
+
+Never edit tables by hand in production. Create a new migration:
+
+```bash
+npx supabase migration new add_something
+# write SQL in the new file, test locally:
+npm run db:reset && npm test
+npx supabase db push
+```
