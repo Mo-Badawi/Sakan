@@ -1,6 +1,7 @@
 // Listings, photos, availability and reviews.
 import { sb, unwrap } from '../lib/supabase.js';
-import { config } from '../config.js';
+import { config, isPreview } from '../config.js';
+import * as preview from './preview.js';
 import { resizeImage } from '../lib/image.js';
 
 const LISTING_FIELDS = [
@@ -10,6 +11,7 @@ const LISTING_FIELDS = [
 
 export function photoUrl(path) {
   if (!path) return null;
+  if (isPreview) return preview.photoUrl(path);
   return sb.storage.from(config.photoBucket).getPublicUrl(path).data.publicUrl;
 }
 
@@ -27,11 +29,13 @@ export async function search(f = {}) {
     p_query: f.q || null,
     p_sort: f.sort || 'recommended',
   };
+  if (isPreview) return preview.search(args);
   return unwrap(await sb.rpc('search_listings', args).limit(60));
 }
 
 /** Full listing for the detail page. Returns null when not visible to the caller. */
 export async function getListing(id) {
+  if (isPreview) return preview.listing(id);
   const listing = unwrap(await sb.from('listings').select('*, university:universities(*)').eq('id', id).maybeSingle());
   if (!listing) return null;
   const [photos, owner] = await Promise.all([
@@ -42,10 +46,12 @@ export async function getListing(id) {
 }
 
 export async function getUnavailable(id) {
+  if (isPreview) return preview.unavailable(id);
   return unwrap(await sb.rpc('listing_unavailable', { p_listing_id: id }));
 }
 
 export async function getReviews(listingId) {
+  if (isPreview) return preview.reviews(listingId);
   const rows = unwrap(await sb.from('reviews').select('id, rating, comment, created_at, student_id')
     .eq('listing_id', listingId).order('created_at', { ascending: false }).limit(50));
   if (!rows.length) return [];

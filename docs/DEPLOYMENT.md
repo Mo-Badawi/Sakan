@@ -80,10 +80,12 @@ Commit and push. The publishable key is safe to commit: security is enforced by 
 ## 6. Publish on GitHub Pages
 
 1. GitHub repo → **Settings → Pages** → Source: **GitHub Actions**.
-2. **Actions → Deploy to GitHub Pages → Run workflow**.
-3. Your app is live at `https://YOUR-GITHUB-USERNAME.github.io/sakan/`.
+2. Every push to `main` deploys automatically (or **Actions → Deploy to GitHub Pages → Run workflow**).
+3. The app is live at `https://mo-badawi.github.io/Sakan/`.
 
-The workflow refuses to deploy while `js/config.js` still has placeholder values, and it publishes only the app files (not tests, scripts or database files).
+The workflow publishes only the app files (not tests, scripts or database files).
+
+**Preview mode.** While `js/config.js` still has the placeholder production values, the deployed site runs in *preview mode*: a banner says so, browsing works on demo data from `preview/` (search, filters, listing pages, calendar, prices), and sign-in, sign-up and booking show a "not connected yet" message. Nothing is sent anywhere. Refresh the demo data with `npm run db:reset && node scripts/export-preview.mjs`. Once you fill in `js/config.js`, the same deploy becomes the real app automatically.
 
 **Custom domain** (e.g. `sakan.ps`): Settings → Pages → Custom domain, then add the domain to Supabase Site URL / Redirect URLs.
 

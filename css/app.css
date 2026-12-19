@@ -480,3 +480,14 @@ a.stat:hover { border-color: var(--olive); }
 .nowrap { white-space: nowrap; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Preview mode (no database connected yet) */
+.preview-banner {
+  background: var(--accent);
+  color: #fff;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  line-height: 1.6;
+}

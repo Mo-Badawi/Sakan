@@ -1,8 +1,11 @@
-# Publishes the static app to GitHub Pages. Run it manually from the Actions tab
-# once js/config.js has your production Supabase URL and key (docs/DEPLOYMENT.md).
+# Publishes the static app to GitHub Pages on every push to main.
+# Until js/config.js has your production Supabase URL and key, the site runs in
+# preview mode: browse-only, with the demo data in preview/ (docs/DEPLOYMENT.md).
 name: Deploy to GitHub Pages
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -22,15 +25,15 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
-      - name: Refuse to deploy an unconfigured app
+      - name: Report mode
         run: |
           if grep -q "YOUR-PROJECT-REF" js/config.js; then
-            echo "::error::Set PRODUCTION supabaseUrl and supabaseKey in js/config.js first (docs/DEPLOYMENT.md)"; exit 1
+            echo "::notice::No production database in js/config.js yet: deploying in preview mode (browse-only demo)."
           fi
       - name: Collect site files (app only, no tests or database files)
         run: |
           mkdir _site
-          cp -r index.html manifest.webmanifest sw.js css js assets _site/
+          cp -r index.html manifest.webmanifest sw.js css js assets preview _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

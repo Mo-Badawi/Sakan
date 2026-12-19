@@ -17,8 +17,19 @@ export default defineConfig({
     screenshot: 'only-on-failure',
   },
   projects: [
-    { name: 'desktop', use: { ...devices['Desktop Chrome'] }, grepInvert: /@mobile/ },
+    { name: 'desktop', use: { ...devices['Desktop Chrome'] }, grepInvert: /@mobile|@preview/ },
     { name: 'mobile', use: { ...devices['Pixel 7'] }, grep: /@mobile/ },
+    // A non-local hostname makes js/config.js use the (placeholder) production
+    // settings, i.e. preview mode, exactly as on GitHub Pages before go-live.
+    {
+      name: 'preview',
+      grep: /@preview/,
+      use: {
+        ...devices['Desktop Chrome'],
+        baseURL: 'http://sakan-preview.test:3000',
+        launchOptions: { args: ['--host-resolver-rules=MAP sakan-preview.test 127.0.0.1'] },
+      },
+    },
   ],
   webServer: {
     command: 'node scripts/serve.mjs 3000',

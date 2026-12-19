@@ -1,10 +1,13 @@
 // Accounts & profiles. Only js/services/* talk to Supabase directly.
 import { sb, unwrap } from '../lib/supabase.js';
 import { reloadProfile } from '../lib/session.js';
+import { isPreview } from '../config.js';
+import { refuse } from './preview.js';
 
 const appUrl = () => location.origin + location.pathname;
 
 export async function signUp({ email, password, full_name, phone, role, university_id }) {
+  if (isPreview) refuse();
   const data = unwrap(await sb.auth.signUp({
     email,
     password,
@@ -18,6 +21,7 @@ export async function signUp({ email, password, full_name, phone, role, universi
 }
 
 export async function signIn(email, password) {
+  if (isPreview) refuse();
   unwrap(await sb.auth.signInWithPassword({ email, password }));
 }
 
@@ -26,6 +30,7 @@ export async function signOut() {
 }
 
 export async function sendPasswordReset(email) {
+  if (isPreview) refuse();
   unwrap(await sb.auth.resetPasswordForEmail(email, { redirectTo: appUrl() }));
 }
 

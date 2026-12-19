@@ -25,3 +25,5 @@ export const config = {
 };
 
 export const isConfigured = !config.supabaseUrl.includes('YOUR-PROJECT-REF');
+// No database yet: run in browse-only preview mode with demo data (js/services/preview.js).
+export const isPreview = !isConfigured;

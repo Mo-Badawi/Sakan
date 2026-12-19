@@ -3,7 +3,7 @@ import { route, setNotFound, onBeforeEach, onAfterEach, start, current, refresh,
 import { initSession, onSessionChange, session } from './lib/session.js';
 import { initShell, renderShell, refreshUnread, homeFor } from './ui/shell.js';
 import { resetFavorites } from './services/favorites.js';
-import { isConfigured } from './config.js';
+import { isPreview } from './config.js';
 
 const page = (p) => () => import(`./pages/${p}.js`);
 
@@ -61,10 +61,12 @@ onAfterEach(({ path }) => {
 });
 
 async function boot() {
-  if (!isConfigured) {
-    document.getElementById('view').innerHTML =
-      '<div class="empty"><h3>التطبيق غير مُعدّ بعد</h3><p>أضف رابط Supabase ومفتاحه في js/config.js (راجع docs/DEPLOYMENT.md).</p></div>';
-    return;
+  if (isPreview) {
+    const note = document.createElement('div');
+    note.className = 'preview-banner';
+    note.setAttribute('role', 'note');
+    note.textContent = 'نسخة عرض ببيانات تجريبية: التصفح يعمل، أما الحسابات والحجز فتعمل بعد ربط قاعدة البيانات.';
+    document.body.prepend(note);
   }
   const { recovery } = await initSession();
   if (recovery) location.replace('#/reset-password');

@@ -2,6 +2,8 @@
 
 **Short-term student housing for Palestinian universities.** Book a room by the night or the week, near campus, without a monthly lease.
 
+**Live preview:** https://mo-badawi.github.io/Sakan/ (browse-only demo data until the production database is connected)
+
 > Students attend campus 1–3 days a week but are forced into monthly contracts, paying for 30 days to use 8–10. Sakan connects them with local owners who rent by the night.
 
 Sakan is a working MVP: real accounts, a real database, photo uploads, a moderated listing workflow, booking requests with a 24-hour response window, double-booking prevention, notifications, reviews, and an admin panel with commission tracking. Arabic-first (RTL), mobile-first, installable as an app.
@@ -49,7 +51,7 @@ Sakan is a working MVP: real accounts, a real database, photo uploads, a moderat
 | Backend | [Supabase](https://supabase.com): Postgres, Auth, Storage | Free to start; real SQL with constraints; security enforced in the database |
 | Security | Postgres Row Level Security + `SECURITY DEFINER` functions | The browser talks to the DB directly, so the **database** enforces every rule (roles, moderation, pricing, double-booking) |
 | Tests | `node:test` API/security suite + Playwright E2E | Run against a real local Supabase stack |
-| CI/CD | GitHub Actions | Tests on every push; manual deploy to GitHub Pages |
+| CI/CD | GitHub Actions | Tests on every push; deploys to GitHub Pages on push to `main` |
 
 ```
 Browser (index.html + js/)
@@ -86,7 +88,7 @@ Local emails (sign-up confirmation, password reset) arrive in Mailpit: http://12
 
 ```bash
 npm run test:api     # 32 API & security tests: roles, RLS isolation, moderation, pricing, double booking, storage
-npm run test:e2e     # 24 Playwright tests: every user journey in a real browser (desktop + mobile)
+npm run test:e2e     # 25 Playwright tests: every user journey in a real browser (desktop + mobile)
 npm test             # both
 ```
 
@@ -94,7 +96,7 @@ The API suite talks to the database exactly as an attacker's browser could (with
 
 ## Deploy
 
-See **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**: create a Supabase project, `supabase db push`, set the URL and key in `js/config.js`, run the *Deploy to GitHub Pages* workflow.
+See **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**: create a Supabase project, `supabase db push`, set the URL and key in `js/config.js`, push. Before that, the site deploys in browse-only *preview mode* with demo data.
 
 ---
 
@@ -111,7 +113,8 @@ js/services/               ALL data access (auth, listings, bookings, favorites,
 js/ui/                     shell/navigation, calendar, listing card, dialogs, toasts, icons
 js/pages/                  one module per screen (student, owner/, admin/)
 supabase/migrations/       schema · business logic · security (RLS) · storage
-scripts/                   local static server, demo seed data
+scripts/                   local static server, demo seed data, preview export
+preview/                   demo data for preview mode (no database connected yet)
 tests/api/                 API & security tests
 tests/e2e/                 Playwright end-to-end tests
 docs/                      workflows, deployment, project history

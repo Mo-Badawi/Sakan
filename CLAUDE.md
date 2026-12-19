@@ -23,9 +23,10 @@ js/pages/{owner,admin}/*       one module per screen
 supabase/migrations/*.sql      schema → logic (RPCs, triggers) → security (RLS) → storage
 scripts/seed.mjs               local demo data (refuses non-local URLs)
 tests/api/                     node:test security suite (32 tests)
-tests/e2e/                     Playwright suite (24 tests, desktop + @mobile)
+tests/e2e/                     Playwright suite (25 tests: desktop, @mobile, @preview)
 docs/WORKFLOWS.md              why the workflows are designed this way
 docs/DEPLOYMENT.md             Supabase + GitHub Pages go-live steps
+preview/                       demo data for preview mode (js/services/preview.js), used while js/config.js has no production DB
 ```
 
 Run: `npm install && npm run db:start && npm run db:reset && npm start` → http://127.0.0.1:3000 (demo logins in README).
