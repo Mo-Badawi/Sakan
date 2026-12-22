@@ -57,7 +57,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .section-title h2 { margin: 0; font-size: var(--fs-lg); }
 .grid { display: grid; gap: 16px; }
 .grid-2 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
-.grid-cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 20px; }
+.grid-cards { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 600px) { .grid-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; } }
+@media (min-width: 960px) { .grid-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
 .grid-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 10px; }
 @media (min-width: 768px) { .grid-stats { gap: 12px; } }
 /* Five cards (owner dashboard): 2 + 2 + 1 wide on phones, 3 + 2 on tablets, one row on desktop. */
@@ -633,3 +635,19 @@ body { transition: background-color .25s ease, color .25s ease; }
 @media (min-width: 640px) { .features-2x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .features-2x2 h3 { display: flex; align-items: center; gap: 8px; }
 .features-2x2 h3 .icon { color: var(--primary); }
+
+/* Listing cards: equal heights, two fixed info lines, price row pinned to the bottom. */
+.listing-card { display: flex; flex-direction: column; height: 100%; }
+.listing-link { display: flex; flex-direction: column; flex: 1; color: inherit; text-decoration: none; }
+.listing-card .cover { aspect-ratio: 16 / 11; flex: none; }
+.listing-card .cover .badges { inset-inline-end: 58px; flex-wrap: nowrap; overflow: hidden; }
+.listing-card .cover .badge { white-space: nowrap; }
+.listing-card .body { display: flex; flex-direction: column; gap: 4px; flex: 1; padding: 14px 16px 14px; }
+.listing-card h3 { margin-bottom: 2px; }
+.listing-card .meta { min-width: 0; }
+.listing-card .meta .icon { flex: none; color: var(--text-3); }
+.listing-card .meta span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.listing-card .foot { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); }
+.listing-card .body .meta + .foot { margin-top: auto; }
+.listing-card .body > .meta:last-of-type { margin-bottom: 10px; }
+.skeleton-card .cover { aspect-ratio: 16 / 11; }

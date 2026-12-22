@@ -9,15 +9,15 @@ export function listingCard(l, { fav = null, query = '' } = {}) {
   const genderBadge = l.gender !== 'any' ? html`<span class="badge">${GENDERS[l.gender]}</span>` : '';
   return html`
     <article class="listing-card" data-listing="${l.id}">
-      <a href="#/listing/${l.id}${query}" style="color:inherit;text-decoration:none;display:block">
+      <a class="listing-link" href="#/listing/${l.id}${query}">
         <div class="cover">
           ${photo(photoUrl(l.cover_path), l.title)}
           <div class="badges">${l.owner_verified ? html`<span class="badge badge-primary">${icon('shield', 'icon-sm')} ${t('موثّق', 'Verified')}</span>` : ''}${genderBadge}</div>
         </div>
         <div class="body">
-          <h3>${l.title}</h3>
-          <div class="meta">${icon('pin', 'icon-sm')} ${l.area}${t('، ', ', ')}${cardCity(l)} · ${LISTING_TYPES[l.type]}</div>
-          ${l.distance_m != null ? html`<div class="meta">${distanceLabel(l.distance_m)}</div>` : ''}
+          <h3 title="${l.title}">${l.title}</h3>
+          <div class="meta">${icon('pin', 'icon-sm')}<span>${l.area}${t('، ', ', ')}${cardCity(l)}</span></div>
+          <div class="meta">${icon('building', 'icon-sm')}<span>${LISTING_TYPES[l.type]}${l.distance_m != null ? html` · ${distanceLabel(l.distance_m)}` : ''}</span></div>
           <div class="foot">
             <span class="price">${money(l.price_night)} <small>/ ${t('ليلة', 'night')}</small></span>
             ${rating(l.rating_avg, l.rating_count)}
