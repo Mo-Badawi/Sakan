@@ -102,6 +102,7 @@ test('@mobile app works on a phone: tab bar, browse, detail', async ({ page }) =
   await expect(page.locator('#dates')).toBeInViewport();
   await page.locator('#tabbar a[href="#/how-it-works"]').click();
   await expect(page.getByRole('heading', { name: 'كيف يعمل سكن؟' })).toBeVisible();
+  await expect(page.locator('a[href="mailto:housingsakan@gmail.com"]')).toHaveCount(2);
 });
 
 test('@mobile no page is wider than the phone screen', async ({ page }) => {

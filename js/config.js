@@ -22,7 +22,7 @@ export const config = {
   photoBucket: 'listing-photos',
   minPhotos: 3,
   maxPhotos: 12,
-  supportEmail: 'support@sakan.ps',
+  supportEmail: 'housingsakan@gmail.com',
 };
 
 export const isConfigured = !config.supabaseUrl.includes('YOUR-PROJECT-REF');
