@@ -32,9 +32,12 @@ test.describe('browsing as a guest', () => {
     await page.getByRole('button', { name: 'فلاتر' }).click();
     await page.getByLabel('أعلى سعر لليلة').fill('30');
     await page.getByRole('button', { name: 'عرض النتائج' }).click();
-    const prices = await page.locator('.listing-card .price').allInnerTexts();
-    expect(prices.length).toBeGreaterThan(0);
-    for (const p of prices) expect(Number(p.match(/[\d.]+/)[0])).toBeLessThanOrEqual(30);
+    await expect(page).toHaveURL(/max=30/);
+    // Results reload after the dialog closes; wait until only cheap listings remain.
+    await expect.poll(async () => {
+      const prices = await page.locator('.listing-card .price').allInnerTexts();
+      return prices.length > 0 && prices.every((p) => Number(p.match(/[\d.]+/)[0]) <= 30);
+    }).toBe(true);
   });
 
   test('date search hides listings that are booked for those nights', async ({ page }) => {

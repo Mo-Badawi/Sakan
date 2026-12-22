@@ -7,12 +7,13 @@ import { errorMessage } from '../../lib/errors.js';
 import { promptDialog } from '../../ui/modal.js';
 import { toastError, toastSuccess } from '../../ui/toast.js';
 import { refresh } from '../../lib/router.js';
-import { money, LISTING_STATUS, LISTING_TYPES, GENDERS, timeAgo } from '../../lib/format.js';
+import { money, LISTING_STATUS, LISTING_TYPES, GENDERS, timeAgo, cardCity } from '../../lib/format.js';
+import { t } from '../../lib/i18n.js';
 
 export default async function adminListingsPage({ el, query }) {
   const status = query.status in LISTING_STATUS ? query.status : 'pending';
   render(el, html`
-    <div class="page-head"><h1>الإعلانات</h1><a class="btn btn-primary" href="#/owner/listings/new">${icon('plus')} إعلان لمالك</a></div>
+    <div class="page-head"><h1>${t('الإعلانات', 'Listings')}</h1><a class="btn btn-primary" href="#/owner/listings/new">${icon('plus')} ${t('إعلان لمالك', 'Listing for an owner')}</a></div>
     <div id="body">${spinner()}</div>`);
   const body = $('#body', el);
   let rows;
@@ -29,34 +30,34 @@ export default async function adminListingsPage({ el, query }) {
           <div class="thumb">${photo(photoUrl(l.cover_path))}</div>
           <div class="main">
             <div class="row-between"><h3>${l.title}</h3>${listingBadge(l.status)}</div>
-            <div class="muted">${LISTING_TYPES[l.type]} · ${GENDERS[l.gender]} · ${l.area}، ${l.city} · ${money(l.price_night)}/ليلة</div>
-            <div class="tiny">المالك: ${l.owner_name} ${l.owner_verified ? '· موثّق' : '· غير موثّق'} · آخر تحديث ${timeAgo(l.updated_at)}</div>
+            <div class="muted">${LISTING_TYPES[l.type]} · ${GENDERS[l.gender]} · ${l.area}${t('، ', ', ')}${cardCity(l)} · ${money(l.price_night)}${t('/ليلة', '/night')}</div>
+            <div class="tiny">${t('المالك: ', 'Owner: ')}${l.owner_name} ${l.owner_verified ? t('· موثّق', '· verified') : t('· غير موثّق', '· not verified')}${t(' · آخر تحديث ', ' · updated ')}${timeAgo(l.updated_at)}</div>
           </div>
         </div>
         <div class="actions">
-          <a class="btn btn-secondary btn-sm" href="#/listing/${l.id}">مراجعة التفاصيل</a>
+          <a class="btn btn-secondary btn-sm" href="#/listing/${l.id}">${t('مراجعة التفاصيل', 'Review details')}</a>
           ${l.status === 'pending' ? html`
-            <button class="btn btn-primary btn-sm" data-approve="${l.id}">${icon('check', 'icon-sm')} نشر</button>
-            <button class="btn btn-danger btn-sm" data-reject="${l.id}">${icon('x', 'icon-sm')} رفض</button>` : ''}
-          ${l.status === 'published' ? html`<button class="btn btn-ghost btn-sm" data-unpublish="${l.id}">${icon('pause', 'icon-sm')} إيقاف</button>` : ''}
-          <a class="btn btn-ghost btn-sm" href="#/owner/listings/${l.id}/edit">${icon('edit', 'icon-sm')} تعديل</a>
+            <button class="btn btn-primary btn-sm" data-approve="${l.id}">${icon('check', 'icon-sm')} ${t('نشر', 'Publish')}</button>
+            <button class="btn btn-danger btn-sm" data-reject="${l.id}">${icon('x', 'icon-sm')} ${t('رفض', 'Reject')}</button>` : ''}
+          ${l.status === 'published' ? html`<button class="btn btn-ghost btn-sm" data-unpublish="${l.id}">${icon('pause', 'icon-sm')} ${t('إيقاف', 'Pause')}</button>` : ''}
+          <a class="btn btn-ghost btn-sm" href="#/owner/listings/${l.id}/edit">${icon('edit', 'icon-sm')} ${t('تعديل', 'Edit')}</a>
         </div>
       </div>`)}</div>`
-      : empty({ title: status === 'pending' ? 'لا توجد إعلانات بانتظار المراجعة 🎉' : 'لا توجد إعلانات', iconName: 'building' })}`);
+      : empty({ title: status === 'pending' ? t('لا توجد إعلانات بانتظار المراجعة 🎉', 'Nothing waiting for review 🎉') : t('لا توجد إعلانات', 'No listings'), iconName: 'building' })}`);
 
   body.addEventListener('click', async (e) => {
-    const t = e.target.closest('[data-approve],[data-reject],[data-unpublish]');
-    if (!t) return;
+    const btn = e.target.closest('[data-approve],[data-reject],[data-unpublish]');
+    if (!btn) return;
     try {
-      if (t.dataset.approve) { await approve(t.dataset.approve); toastSuccess('تم نشر الإعلان وإبلاغ المالك'); }
-      if (t.dataset.reject) {
-        const reason = await promptDialog({ title: 'رفض الإعلان', label: 'سبب الرفض (يظهر للمالك)', required: true, confirm: 'رفض', danger: true,
-          placeholder: 'مثلاً: الصور غير واضحة، يرجى إضافة صور للحمام والمطبخ.' });
+      if (btn.dataset.approve) { await approve(btn.dataset.approve); toastSuccess(t('تم نشر الإعلان وإبلاغ المالك', 'Published; the owner was notified')); }
+      if (btn.dataset.reject) {
+        const reason = await promptDialog({ title: t('رفض الإعلان', 'Reject listing'), label: t('سبب الرفض (يظهر للمالك)', 'Reason (shown to the owner)'), required: true, confirm: t('رفض', 'Reject'), danger: true,
+          placeholder: t('مثلاً: الصور غير واضحة، يرجى إضافة صور للحمام والمطبخ.', 'e.g. Photos are unclear; please add photos of the bathroom and kitchen.') });
         if (reason == null) return;
-        await reject(t.dataset.reject, reason);
-        toastSuccess('تم رفض الإعلان وإبلاغ المالك');
+        await reject(btn.dataset.reject, reason);
+        toastSuccess(t('تم رفض الإعلان وإبلاغ المالك', 'Rejected; the owner was notified'));
       }
-      if (t.dataset.unpublish) { await setStatus(t.dataset.unpublish, 'paused'); toastSuccess('تم إيقاف الإعلان'); }
+      if (btn.dataset.unpublish) { await setStatus(btn.dataset.unpublish, 'paused'); toastSuccess(t('تم إيقاف الإعلان', 'Listing paused')); }
       refresh();
     } catch (err) { toastError(errorMessage(err)); }
   });

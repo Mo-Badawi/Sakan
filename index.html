@@ -6,6 +6,20 @@
   <title>سكن – سكن طلابي باليوم والأسبوع</title>
   <meta name="description" content="سكن: احجز غرفة قرب جامعتك في فلسطين بالليلة أو بالأسبوع، بدون عقد شهري.">
   <meta name="theme-color" content="#3D5A3E">
+  <script>
+    // Apply the saved language and theme before first paint (no flash).
+    // Same keys as js/lib/i18n.js and js/lib/theme.js.
+    (function () {
+      try {
+        var en = localStorage.getItem('sakan.lang') === 'en';
+        document.documentElement.lang = en ? 'en' : 'ar';
+        document.documentElement.dir = en ? 'ltr' : 'rtl';
+        var th = localStorage.getItem('sakan.theme') || 'system';
+        var dark = th === 'dark' || (th === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    })();
+  </script>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -16,7 +30,7 @@
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-  <a class="skip-link" href="#view">انتقل إلى المحتوى</a>
+  <a class="skip-link" href="#view" id="skip-link">انتقل إلى المحتوى</a>
 
   <header class="topbar" id="topbar">
     <div class="topbar-inner">

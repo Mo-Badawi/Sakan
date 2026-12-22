@@ -6,7 +6,7 @@
 
 > Students attend campus 1–3 days a week but are forced into monthly contracts, paying for 30 days to use 8–10. Sakan connects them with local owners who rent by the night.
 
-Sakan is a working MVP: real accounts, a real database, photo uploads, a moderated listing workflow, booking requests with a 24-hour response window, double-booking prevention, notifications, reviews, and an admin panel with commission tracking. Arabic-first (RTL), mobile-first, installable as an app.
+Sakan is a working MVP: real accounts, a real database, photo uploads, a moderated listing workflow, booking requests with a 24-hour response window, double-booking prevention, notifications, reviews, and an admin panel with commission tracking. Arabic and English (RTL/LTR, switchable from the globe button), light, dark or automatic theme, mobile-first, installable as an app.
 
 <p align="center">
   <img src="docs/screenshots/home.jpg" alt="Home page" width="66%">
@@ -88,7 +88,7 @@ Local emails (sign-up confirmation, password reset) arrive in Mailpit: http://12
 
 ```bash
 npm run test:api     # 32 API & security tests: roles, RLS isolation, moderation, pricing, double booking, storage
-npm run test:e2e     # 25 Playwright tests: every user journey in a real browser (desktop + mobile)
+npm run test:e2e     # 29 Playwright tests: every user journey in a real browser (desktop + mobile), in both languages and themes
 npm test             # both
 ```
 
@@ -103,12 +103,12 @@ See **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**: create a Supabase project, `su
 ## Project structure
 
 ```
-index.html                 app shell (RTL, Arabic)
+index.html                 app shell (sets language, direction and theme before first paint)
 css/tokens.css             design tokens (olive & sand palette, Cairo font)
 css/app.css                components and layouts
 js/main.js                 routes and access guards
 js/config.js               Supabase URL + publishable key (local / production)
-js/lib/                    router, safe HTML templating, session, formatting, error messages
+js/lib/                    router, safe HTML templating, session, i18n (t), theme, formatting, error messages
 js/services/               ALL data access (auth, listings, bookings, favorites, notifications, admin)
 js/ui/                     shell/navigation, calendar, listing card, dialogs, toasts, icons
 js/pages/                  one module per screen (student, owner/, admin/)

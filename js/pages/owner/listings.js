@@ -9,10 +9,11 @@ import { confirmDialog } from '../../ui/modal.js';
 import { toastError, toastSuccess } from '../../ui/toast.js';
 import { refresh } from '../../lib/router.js';
 import { money, LISTING_TYPES } from '../../lib/format.js';
+import { t } from '../../lib/i18n.js';
 
 export default async function ownerListings({ el }) {
   render(el, html`
-    <div class="page-head"><h1>إعلاناتي</h1><a class="btn btn-primary" href="#/owner/listings/new">${icon('plus')} إضافة سكن</a></div>
+    <div class="page-head"><h1>${t('إعلاناتي', 'My listings')}</h1><a class="btn btn-primary" href="#/owner/listings/new">${icon('plus')} ${t('إضافة سكن', 'Add a place')}</a></div>
     <div id="body">${spinner()}</div>`);
   const body = $('#body', el);
   let rows;
@@ -23,20 +24,20 @@ export default async function ownerListings({ el }) {
         <div class="thumb">${photo(photoUrl(l.cover_path))}</div>
         <div class="main">
           <div class="row-between"><h3>${l.title}</h3>${listingBadge(l.status)}</div>
-          <div class="muted">${LISTING_TYPES[l.type]} · ${l.area} · ${money(l.price_night)} / ليلة</div>
-          ${l.status === 'pending' ? html`<div class="tiny">يراجعه فريق سكن عادةً خلال يوم عمل.</div>` : ''}
+          <div class="muted">${LISTING_TYPES[l.type]} · ${l.area} · ${money(l.price_night)}${t(' / ليلة', ' / night')}</div>
+          ${l.status === 'pending' ? html`<div class="tiny">${t('يراجعه فريق سكن عادةً خلال يوم عمل.', 'The Sakan team usually reviews it within one working day.')}</div>` : ''}
         </div>
       </div>
       <div class="actions">
-        <a class="btn btn-secondary btn-sm" href="#/owner/listings/${l.id}/edit">${icon('edit', 'icon-sm')} تعديل</a>
-        <a class="btn btn-ghost btn-sm" href="#/owner/listings/${l.id}/calendar">${icon('calendar', 'icon-sm')} التقويم</a>
-        <a class="btn btn-ghost btn-sm" href="#/listing/${l.id}">معاينة</a>
-        ${l.status === 'published' ? html`<button class="btn btn-ghost btn-sm" data-status="paused" data-id="${l.id}">${icon('pause', 'icon-sm')} إيقاف مؤقت</button>` : ''}
-        ${l.status === 'paused' ? html`<button class="btn btn-ghost btn-sm" data-status="published" data-id="${l.id}">${icon('play', 'icon-sm')} إعادة التفعيل</button>` : ''}
-        ${['draft', 'rejected', 'pending'].includes(l.status) ? html`<button class="btn btn-ghost btn-sm" data-delete="${l.id}" style="color:var(--red)">${icon('trash', 'icon-sm')} حذف</button>` : ''}
+        <a class="btn btn-secondary btn-sm" href="#/owner/listings/${l.id}/edit">${icon('edit', 'icon-sm')} ${t('تعديل', 'Edit')}</a>
+        <a class="btn btn-ghost btn-sm" href="#/owner/listings/${l.id}/calendar">${icon('calendar', 'icon-sm')} ${t('التقويم', 'Calendar')}</a>
+        <a class="btn btn-ghost btn-sm" href="#/listing/${l.id}">${t('معاينة', 'Preview')}</a>
+        ${l.status === 'published' ? html`<button class="btn btn-ghost btn-sm" data-status="paused" data-id="${l.id}">${icon('pause', 'icon-sm')} ${t('إيقاف مؤقت', 'Pause')}</button>` : ''}
+        ${l.status === 'paused' ? html`<button class="btn btn-ghost btn-sm" data-status="published" data-id="${l.id}">${icon('play', 'icon-sm')} ${t('إعادة التفعيل', 'Reactivate')}</button>` : ''}
+        ${['draft', 'rejected', 'pending'].includes(l.status) ? html`<button class="btn btn-ghost btn-sm" data-delete="${l.id}" style="color:var(--red)">${icon('trash', 'icon-sm')} ${t('حذف', 'Delete')}</button>` : ''}
       </div>
     </div>`)}</div>`
-    : empty({ title: 'لا توجد إعلانات', body: 'أضف سكنك الأول ليبدأ الطلاب بالحجز.', iconName: 'building', action: html`<a class="btn btn-primary" href="#/owner/listings/new">إضافة سكن</a>` }));
+    : empty({ title: t('لا توجد إعلانات', 'No listings yet'), body: t('أضف سكنك الأول ليبدأ الطلاب بالحجز.', 'Add your first place so students can start booking.'), iconName: 'building', action: html`<a class="btn btn-primary" href="#/owner/listings/new">${t('إضافة سكن', 'Add a place')}</a>` }));
 
   body.addEventListener('click', async (e) => {
     const s = e.target.closest('[data-status]');
@@ -44,12 +45,12 @@ export default async function ownerListings({ el }) {
     try {
       if (s) {
         await setStatus(s.dataset.id, s.dataset.status);
-        toastSuccess(s.dataset.status === 'paused' ? 'تم إيقاف الإعلان مؤقتاً' : 'الإعلان منشور من جديد');
+        toastSuccess(s.dataset.status === 'paused' ? t('تم إيقاف الإعلان مؤقتاً', 'Listing paused') : t('الإعلان منشور من جديد', 'Listing is live again'));
         refresh();
       } else if (d) {
-        if (!(await confirmDialog({ title: 'حذف الإعلان؟', body: 'سيتم حذف الإعلان وصوره نهائياً.', confirm: 'حذف', danger: true }))) return;
+        if (!(await confirmDialog({ title: t('حذف الإعلان؟', 'Delete this listing?'), body: t('سيتم حذف الإعلان وصوره نهائياً.', 'The listing and its photos will be deleted permanently.'), confirm: t('حذف', 'Delete'), danger: true }))) return;
         await deleteListing(rows.find((l) => l.id === d.dataset.delete));
-        toastSuccess('تم حذف الإعلان');
+        toastSuccess(t('تم حذف الإعلان', 'Listing deleted'));
         refresh();
       }
     } catch (err) { toastError(errorMessage(err)); }

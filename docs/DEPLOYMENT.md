@@ -122,6 +122,14 @@ The workflow publishes only the app files (not tests, scripts or database files)
 
 ## Updating the database later
 
+### Pending migrations to run in production
+
+Run these in **SQL Editor** (paste the whole file, Run) if they are not applied yet. Each is safe to run once:
+
+| File | What it does | If you skip it |
+|---|---|---|
+| `20261223000100_english_names.sql` | English city names for universities, English names in listing cards | English mode shows university/city names in Arabic |
+
 Never edit tables by hand in production. Create a new migration:
 
 ```bash

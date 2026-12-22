@@ -63,9 +63,11 @@ test('full journey: owner lists → admin approves → student requests → owne
   await page.getByLabel('رسالة للمالك (اختياري)').fill('أداوم يومي الأحد والإثنين.');
   await page.getByRole('button', { name: 'أرسل طلب الحجز' }).click();
   await expect(page).toHaveURL(/#\/bookings\/.+/);
+  await expect(page.getByRole('status').filter({ hasText: 'تم إرسال طلبك' })).toBeVisible(); // celebration
   await expect(page.getByText('بانتظار ردّ المالك').first()).toBeVisible();
   await expect(page.getByText('يظهر رقم الهاتف بعد قبول الحجز')).toBeVisible();
   const bookingUrl = page.url();
+  expect(bookingUrl).not.toContain('sent='); // celebrates once, not on every visit
 
   // 4. Owner gets a notification and accepts.
   await logout(page);

@@ -1,4 +1,6 @@
 // Entry point: routes, guards, session wiring.
+import { t } from './lib/i18n.js'; // first: sets <html lang/dir>
+import './lib/theme.js';
 import { route, setNotFound, onBeforeEach, onAfterEach, start, current, refresh, navigate } from './lib/router.js';
 import { initSession, onSessionChange, session } from './lib/session.js';
 import { initShell, renderShell, refreshUnread, homeFor } from './ui/shell.js';
@@ -60,12 +62,28 @@ onAfterEach(({ path }) => {
   }
 });
 
+// Text that lives in index.html.
+function localizeStatic() {
+  document.title = t('سكن – سكن طلابي باليوم والأسبوع', 'Sakan – Student housing by the night or week');
+  document.querySelector('meta[name="description"]')?.setAttribute('content',
+    t('سكن: احجز غرفة قرب جامعتك في فلسطين بالليلة أو بالأسبوع، بدون عقد شهري.',
+      'Sakan: book a room near your university in Palestine by the night or the week, without a monthly lease.'));
+  document.getElementById('skip-link').textContent = t('انتقل إلى المحتوى', 'Skip to content');
+  const brand = document.querySelector('.brand');
+  brand.setAttribute('aria-label', t('سكن – الرئيسية', 'Sakan – Home'));
+  brand.querySelector('span').textContent = t('سكن', 'Sakan');
+  document.getElementById('topnav').setAttribute('aria-label', t('القائمة الرئيسية', 'Main menu'));
+  document.getElementById('tabbar').setAttribute('aria-label', t('التنقل السريع', 'Quick navigation'));
+}
+
 async function boot() {
+  localizeStatic();
   if (isPreview) {
     const note = document.createElement('div');
     note.className = 'preview-banner';
     note.setAttribute('role', 'note');
-    note.textContent = 'نسخة عرض ببيانات تجريبية: التصفح يعمل، أما الحسابات والحجز فتعمل بعد ربط قاعدة البيانات.';
+    note.textContent = t('نسخة عرض ببيانات تجريبية: التصفح يعمل، أما الحسابات والحجز فتعمل بعد ربط قاعدة البيانات.',
+      'Preview with demo data: browsing works; accounts and booking work once the database is connected.');
     document.body.prepend(note);
   }
   const { recovery } = await initSession();

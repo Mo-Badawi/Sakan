@@ -3,6 +3,7 @@ import { sb, unwrap } from '../lib/supabase.js';
 import { config, isPreview } from '../config.js';
 import * as preview from './preview.js';
 import { resizeImage } from '../lib/image.js';
+import { t } from '../lib/i18n.js';
 
 const LISTING_FIELDS = [
   'title', 'description', 'type', 'gender', 'university_id', 'area', 'distance_m', 'capacity',
@@ -58,7 +59,7 @@ export async function getReviews(listingId) {
   const ids = [...new Set(rows.map((r) => r.student_id))];
   const names = unwrap(await sb.from('public_profiles').select('id, display_name').in('id', ids));
   const byId = Object.fromEntries(names.map((n) => [n.id, n.display_name]));
-  return rows.map((r) => ({ ...r, author: byId[r.student_id] || 'طالب' }));
+  return rows.map((r) => ({ ...r, author: byId[r.student_id] || t('طالب', 'Student') }));
 }
 
 // ---------------------------------------------------------------- owner

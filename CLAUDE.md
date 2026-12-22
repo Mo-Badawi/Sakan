@@ -17,13 +17,13 @@ Badawi — QA engineer in Nablus, MIS background, front-end and UI/UX training. 
 A working web app: vanilla HTML/CSS/JS (ES modules, **no build step**) + **Supabase** (Postgres, Auth, Storage). Roles: student, owner, admin.
 
 ```
-index.html, css/, js/          the app (hash router, RTL Arabic UI)
+index.html, css/, js/          the app (hash router, Arabic/English UI, light/dark theme)
 js/services/*                  the ONLY code that talks to Supabase
 js/pages/{owner,admin}/*       one module per screen
 supabase/migrations/*.sql      schema → logic (RPCs, triggers) → security (RLS) → storage
 scripts/seed.mjs               local demo data (refuses non-local URLs)
 tests/api/                     node:test security suite (32 tests)
-tests/e2e/                     Playwright suite (25 tests: desktop, @mobile, @preview)
+tests/e2e/                     Playwright suite (29 tests: desktop, @mobile, @preview)
 docs/WORKFLOWS.md              why the workflows are designed this way
 docs/DEPLOYMENT.md             Supabase + GitHub Pages go-live steps
 preview/                       demo data for preview mode (js/services/preview.js), used while js/config.js has no production DB
@@ -39,13 +39,15 @@ Test: `npm test` (needs the local Supabase stack running; Docker required).
 3. **All data access lives in `js/services/`.** Pages and UI components never import `lib/supabase.js`.
 4. **Templating uses `html```** from `js/lib/html.js`, which escapes every value (XSS defence). Never build markup by string concatenation of user data. Booleans render as "true"/"false"; for conditional markup use a ternary.
 5. Each page gets a fresh container from the router, so attaching listeners to `el` is safe.
-6. DB errors are UPPER_SNAKE codes (`DATES_UNAVAILABLE`…) mapped to Arabic in `js/lib/errors.js`. Add the mapping when you add a code.
+6. DB errors are UPPER_SNAKE codes (`DATES_UNAVAILABLE`…) mapped to Arabic and English in `js/lib/errors.js`. Add the mapping when you add a code.
 7. Schema changes = **new migration file**, never edits to applied migrations once deployed.
 8. **Grant privileges explicitly.** Production Supabase does not give `anon`/`authenticated` access to new tables automatically; `*_explicit_grants.sql` makes local behave the same. A new table or view needs its own `grant` statements (plus RLS) in its migration, or the API returns "permission denied".
+9. **Every UI string is bilingual:** `t('عربي', 'English')` from `js/lib/i18n.js`, the two side by side at the call site. Don't name a local variable `t`. Data with two names uses the helpers in `format.js` (`uniName`, `uniCity`, `cardUniName`, `cardCity`); `pick()` falls back to Arabic. The language is fixed per page load (switching saves `sakan.lang` and reloads); Arabic is the default. Directional icons (chevrons, arrows) get the `icon-dir` class and flip in LTR.
+10. **Colours come from tokens.** Never hard-code `#fff` or a hex in components: use `--on-olive`, `--glass`, `--ink-*` etc. so `[data-theme="dark"]` in `tokens.css` can override them. Theme choice is `sakan.theme` = light | dark | system.
 
 ## Design system (keep consistent)
 
-RTL, Arabic UI text, **Cairo** font. Tokens in `css/tokens.css`:
+RTL Arabic by default, LTR English on request, **Cairo** font (covers both). Tokens in `css/tokens.css` (light values below; dark values in the `[data-theme="dark"]` block):
 
 | Token | Value | Use |
 |---|---|---|
@@ -63,7 +65,7 @@ Rounded cards (14–18px), soft shadows. Mobile: bottom tab bar; ≥900px: top n
 ## Conventions
 
 - Stay vanilla JS + Supabase unless Badawi decides otherwise; ask before adding a framework or build step. (npm is used only for dev tooling: Supabase CLI, tests.)
-- UI copy in Arabic; code, identifiers, comments and docs in English.
+- UI copy in Arabic and English (rule 9); code, identifiers, comments and docs in English. E2E tests select by the Arabic text (the default); `tests/e2e/prefs.spec.js` covers English and the theme.
 - After changes run `npm test`; add API tests for new rules and E2E tests for new flows (he's a QA engineer — tests are welcome, not overhead).
 - Keep `README.md`, `docs/WORKFLOWS.md` and this file accurate when features change.
 

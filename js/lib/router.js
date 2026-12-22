@@ -1,5 +1,6 @@
 // Hash router: #/path/:param?query. Hash URLs work on any static host
 // (GitHub Pages, Netlify) without server rewrite rules.
+import { t } from './i18n.js';
 
 const routes = [];
 let notFound = null;
@@ -61,7 +62,7 @@ export async function refresh() {
   // Each page gets a fresh container, so event listeners a page attaches to `el`
   // are discarded with it on the next navigation.
   const el = document.createElement('div');
-  el.className = 'page';
+  el.className = 'page view-enter';
   try {
     const mod = await load();
     if (token !== renderToken) return;
@@ -70,7 +71,8 @@ export async function refresh() {
   } catch (err) {
     console.error(err);
     if (token !== renderToken) return;
-    el.innerHTML = '<div class="empty"><h3>حدث خطأ غير متوقع</h3><p>حاول تحديث الصفحة.</p></div>';
+    el.innerHTML = t('<div class="empty"><h3>حدث خطأ غير متوقع</h3><p>حاول تحديث الصفحة.</p></div>',
+      '<div class="empty"><h3>Something went wrong</h3><p>Try refreshing the page.</p></div>');
     view.replaceChildren(el);
   }
   if (token !== renderToken) return;

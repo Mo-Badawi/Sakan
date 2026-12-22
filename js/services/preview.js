@@ -48,7 +48,7 @@ export async function search(a) {
     if (a.p_min_price != null && c.price_night < a.p_min_price) continue;
     if (a.p_max_price != null && c.price_night > a.p_max_price) continue;
     if (a.p_amenities && !a.p_amenities.every((x) => c.amenities.includes(x))) continue;
-    if (q && ![c.title, c.area, c.city].some((s) => s?.includes(q))) continue;
+    if (q && ![c.title, c.area, c.city, c.city_en].some((s) => s?.toLowerCase().includes(q.toLowerCase()))) continue;
     if (checkDates && (await unavailable(c.id)).some((u) => overlaps(u.start_date, u.end_date, a.p_check_in, a.p_check_out))) continue;
     rows.push(c);
   }

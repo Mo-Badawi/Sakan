@@ -2,11 +2,22 @@
 import { html } from '../lib/html.js';
 import { icon } from './icons.js';
 import { BOOKING_STATUS, LISTING_STATUS, initials } from '../lib/format.js';
+import { t } from '../lib/i18n.js';
 
-export const spinner = () => html`<div class="spinner" role="status" aria-label="جارٍ التحميل"></div>`;
+export const spinner = () => html`<div class="spinner" role="status" aria-label="${t('جارٍ التحميل', 'Loading')}"></div>`;
 
 export function empty({ title, body = '', iconName = 'inbox', action = '' }) {
   return html`<div class="empty">${icon(iconName)}<h3>${title}</h3>${body ? html`<p>${body}</p>` : ''}${action}</div>`;
+}
+
+/** A cheerful success panel with a little confetti burst (respects reduced motion). */
+export function celebrate({ title, body = '' }) {
+  const bits = Array.from({ length: 14 }, (_, i) => i);
+  return html`<div class="celebrate" role="status">
+    <div class="confetti" aria-hidden="true">${bits.map((i) => html`<i style="--i:${i}"></i>`)}</div>
+    <div class="celebrate-icon">${icon('check')}</div>
+    <h2>${title}</h2>${body ? html`<p>${body}</p>` : ''}
+  </div>`;
 }
 
 export function errorState(message) {
@@ -24,8 +35,8 @@ export function listingBadge(status) {
 }
 
 export function rating(avg, count) {
-  if (!count) return html`<span class="badge badge-accent">جديد</span>`;
-  return html`<span class="rating" aria-label="التقييم ${avg} من 5">${icon('star', 'icon-fill')}${Number(avg).toFixed(1)} <span class="tiny">(${count})</span></span>`;
+  if (!count) return html`<span class="badge badge-accent">${t('جديد', 'New')}</span>`;
+  return html`<span class="rating" aria-label="${t(`التقييم ${avg} من 5`, `Rated ${avg} out of 5`)}">${icon('star', 'icon-fill')}${Number(avg).toFixed(1)} <span class="tiny">(${count})</span></span>`;
 }
 
 export const stars = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
@@ -38,7 +49,7 @@ export function photo(url, alt = '') {
     : html`<div class="placeholder-photo">${icon('building')}</div>`;
 }
 
-export const verifiedBadge = () => html`<span class="badge badge-olive">${icon('shield', 'icon-sm')} مالك موثّق</span>`;
+export const verifiedBadge = () => html`<span class="badge badge-olive">${icon('shield', 'icon-sm')} ${t('مالك موثّق', 'Verified owner')}</span>`;
 
 export function backLink(href, label) {
   return html`<a class="back-link" href="${href}">${icon('chevronRight', 'icon-sm')} ${label}</a>`;

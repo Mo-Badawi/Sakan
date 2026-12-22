@@ -9,8 +9,10 @@
 import { html, render } from '../lib/html.js';
 import { icon } from './icons.js';
 import { addDays, fmtMonth, isoDate, parseDate, today } from '../lib/format.js';
+import { t } from '../lib/i18n.js';
 
-const DOW = ['سبت', 'أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة']; // week starts Saturday
+// Week starts on Saturday, as in Palestine, in both languages.
+const DOW = t(['سبت', 'أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة'], ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri']);
 
 export function createCalendar(host, {
   ranges = [],         // [{ start_date, end_date, kind: 'booked' | 'blocked' }]
@@ -18,6 +20,7 @@ export function createCalendar(host, {
   end = null,
   mode = 'guest',
   minNights = 1,
+  legend = true,       // false hides the booked/closed key (search picker)
   onChange = () => {},
 } = {}) {
   const t0 = today();
@@ -65,7 +68,7 @@ export function createCalendar(host, {
     for (let d = 1; d <= days; d++) {
       const iso = isoDate(new Date(y, m, d));
       const s = dayState(iso);
-      const label = `${d} ${fmtMonth(date)}${s.kind === 'booked' ? ' – محجوز' : s.kind === 'blocked' ? ' – مغلق' : ''}`;
+      const label = `${d} ${fmtMonth(date)}${s.kind === 'booked' ? ` – ${t('محجوز', 'booked')}` : s.kind === 'blocked' ? ` – ${t('مغلق', 'closed')}` : ''}`;
       cells.push(html`<button type="button" class="cal-day ${s.cls}" data-date="${iso}" ${s.disabled ? 'disabled' : ''}
         aria-label="${label}" aria-pressed="${iso === state.start || iso === state.end}">${d}</button>`);
     }
@@ -85,16 +88,18 @@ export function createCalendar(host, {
     render(host, html`
       <div class="calendar">
         <div class="cal-head">
-          <button type="button" class="icon-btn" data-nav="-1" ${atStart ? 'disabled' : ''} aria-label="الشهر السابق">${icon('chevronRight')}</button>
-          <strong>${state.start && !state.end ? (mode === 'guest' ? 'اختر تاريخ المغادرة' : 'اختر نهاية الفترة') : (mode === 'guest' ? 'اختر تاريخ الوصول' : 'اختر بداية الفترة')}</strong>
-          <button type="button" class="icon-btn" data-nav="1" aria-label="الشهر التالي">${icon('chevronLeft')}</button>
+          <button type="button" class="icon-btn" data-nav="-1" ${atStart ? 'disabled' : ''} aria-label="${t('الشهر السابق', 'Previous month')}">${icon('chevronRight')}</button>
+          <strong>${state.start && !state.end
+            ? (mode === 'guest' ? t('اختر تاريخ المغادرة', 'Pick your check-out date') : t('اختر نهاية الفترة', 'Pick the end date'))
+            : (mode === 'guest' ? t('اختر تاريخ الوصول', 'Pick your check-in date') : t('اختر بداية الفترة', 'Pick the start date'))}</strong>
+          <button type="button" class="icon-btn" data-nav="1" aria-label="${t('الشهر التالي', 'Next month')}">${icon('chevronLeft')}</button>
         </div>
         <div class="cal-months two">${month(first)}${month(second)}</div>
-        <div class="cal-legend">
-          <span><i style="background:var(--olive)"></i>اختيارك</span>
-          <span><i style="background:var(--red-pale);border:1px solid var(--red)"></i>محجوز</span>
-          <span><i style="background:repeating-linear-gradient(45deg,var(--sand) 0 3px,#e5dccb 3px 6px)"></i>مغلق</span>
-        </div>
+        ${legend ? html`<div class="cal-legend">
+          <span><i style="background:var(--olive)"></i>${t('اختيارك', 'Your dates')}</span>
+          <span><i style="background:var(--red-pale);border:1px solid var(--red)"></i>${t('محجوز', 'Booked')}</span>
+          <span><i style="background:repeating-linear-gradient(45deg,var(--sand) 0 3px,var(--skeleton-hi) 3px 6px)"></i>${t('مغلق', 'Closed')}</span>
+        </div>` : ''}
       </div>`);
   }
 

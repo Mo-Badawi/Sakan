@@ -1,5 +1,6 @@
 // Accessible dialogs built on <dialog>. Each helper resolves with the user's answer.
 import { html, render } from '../lib/html.js';
+import { t } from '../lib/i18n.js';
 
 function open(tpl, { onSubmit } = {}) {
   return new Promise((resolve) => {
@@ -27,7 +28,7 @@ function open(tpl, { onSubmit } = {}) {
   });
 }
 
-export function confirmDialog({ title, body = '', confirm = 'تأكيد', cancel = 'تراجع', danger = false }) {
+export function confirmDialog({ title, body = '', confirm = t('تأكيد', 'Confirm'), cancel = t('تراجع', 'Cancel'), danger = false }) {
   return open(html`
     <form method="dialog">
       <div class="modal-body"><h2>${title}</h2>${body ? html`<p class="muted">${body}</p>` : ''}</div>
@@ -38,7 +39,7 @@ export function confirmDialog({ title, body = '', confirm = 'تأكيد', cancel
     </form>`).then((r) => r === true);
 }
 
-export function promptDialog({ title, body = '', label, placeholder = '', confirm = 'إرسال', required = false, danger = false, multiline = true }) {
+export function promptDialog({ title, body = '', label, placeholder = '', confirm = t('إرسال', 'Send'), required = false, danger = false, multiline = true }) {
   return open(html`
     <form method="dialog" novalidate>
       <div class="modal-body">
@@ -49,11 +50,11 @@ export function promptDialog({ title, body = '', label, placeholder = '', confir
           ${multiline
             ? html`<textarea id="prompt-input" name="value" class="textarea" maxlength="300" placeholder="${placeholder}" autofocus></textarea>`
             : html`<input id="prompt-input" name="value" class="input" maxlength="300" placeholder="${placeholder}" autofocus>`}
-          <span class="error" hidden>هذا الحقل مطلوب.</span>
+          <span class="error" hidden>${t('هذا الحقل مطلوب.', 'This field is required.')}</span>
         </div>
       </div>
       <div class="modal-actions">
-        <button type="button" class="btn btn-ghost" data-close>تراجع</button>
+        <button type="button" class="btn btn-ghost" data-close>${t('تراجع', 'Cancel')}</button>
         <button type="submit" class="btn ${danger ? 'btn-danger' : 'btn-primary'}">${confirm}</button>
       </div>
     </form>`, {

@@ -20,6 +20,19 @@
   --text-2: #5C665C;
   --text-3: #8A918A;
 
+  /* semantic colours (switch with the theme) */
+  --on-olive: #FFFFFF;          /* text on olive backgrounds */
+  --accent-ink: #9A6420;        /* accent-coloured text on pale backgrounds */
+  --ink-info: #234A72;
+  --ink-warn: #7A4E17;
+  --ink-error: #8F2226;
+  --glass: rgba(255, 255, 255, 0.92);   /* badges over photos */
+  --topbar-bg: rgba(250, 250, 247, 0.92);
+  --skeleton-hi: #EFE9DD;
+  --hero-from: #3D5A3E;
+  --hero-to: #5C8A5E;
+  color-scheme: light;
+
   /* type */
   --font: 'Cairo', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
   --fs-xs: 0.75rem;
@@ -49,4 +62,43 @@
 
 @media (min-width: 768px) {
   :root { --gutter: 32px; }
+}
+
+/* Dark theme: same names, darker values. Applied by js/lib/theme.js (and the
+   inline script in index.html) as <html data-theme="dark">. */
+[data-theme="dark"] {
+  --olive: #8CBF8E;
+  --olive2: #A6D1A8;
+  --olive-dark: #6FA572;
+  --olive-pale: #1E2D1F;
+  --sand: #222A22;
+  --sand2: #2D372D;
+  --cream: #111611;
+  --white: #192019;
+  --accent: #E0A55C;
+  --accent-pale: #3A2C17;
+  --red: #F0777B;
+  --red-pale: #3B1D1F;
+  --blue: #8AB4E0;
+  --blue-pale: #182636;
+  --border: #2C352C;
+  --text: #E6EBE4;
+  --text-2: #AAB4A8;
+  --text-3: #7E887C;
+
+  --on-olive: #0E180F;
+  --accent-ink: #F0C48C;
+  --ink-info: #B9D3F0;
+  --ink-warn: #F0C48C;
+  --ink-error: #F6B3B5;
+  --glass: rgba(25, 32, 25, 0.88);
+  --topbar-bg: rgba(17, 22, 17, 0.9);
+  --skeleton-hi: #2A332A;
+  --hero-from: #243A26;
+  --hero-to: #35553A;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
 }

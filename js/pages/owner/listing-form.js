@@ -14,26 +14,27 @@ import { toastError, toastSuccess } from '../../ui/toast.js';
 import { confirmDialog } from '../../ui/modal.js';
 import { navigate, refresh } from '../../lib/router.js';
 import { config } from '../../config.js';
-import { AMENITIES, GENDERS, LISTING_TYPES } from '../../lib/format.js';
+import { AMENITIES, GENDERS, LISTING_TYPES, uniName, uniCity } from '../../lib/format.js';
+import { t } from '../../lib/i18n.js';
 
 export function validateListing(d) {
   const errors = {};
   const num = (v) => (v === '' || v == null ? null : Number(v));
-  if (!d.title || d.title.length < 5 || d.title.length > 80) errors.title = 'العنوان بين 5 و80 حرفاً.';
-  if (!d.area || d.area.length < 2) errors.area = 'أدخل اسم المنطقة أو الحي.';
-  if (!d.university_id) errors.university_id = 'اختر الجامعة الأقرب.';
+  if (!d.title || d.title.length < 5 || d.title.length > 80) errors.title = t('العنوان بين 5 و80 حرفاً.', 'Title must be 5–80 characters.');
+  if (!d.area || d.area.length < 2) errors.area = t('أدخل اسم المنطقة أو الحي.', 'Enter the area or neighbourhood.');
+  if (!d.university_id) errors.university_id = t('اختر الجامعة الأقرب.', 'Choose the nearest university.');
   const p = num(d.price_night);
-  if (p == null || Number.isNaN(p) || p < 5 || p > 2000) errors.price_night = 'سعر الليلة بين 5 و2000 ₪.';
+  if (p == null || Number.isNaN(p) || p < 5 || p > 2000) errors.price_night = t('سعر الليلة بين 5 و2000 ₪.', 'Nightly price must be 5–2000 ₪.');
   const w = num(d.price_week);
-  if (w != null && (Number.isNaN(w) || w < 5 || w > 10000)) errors.price_week = 'السعر الأسبوعي غير صحيح.';
-  else if (w != null && p != null && w >= p * 7) errors.price_week = 'يجب أن يكون أقل من سعر 7 ليالٍ ليكون خصماً.';
+  if (w != null && (Number.isNaN(w) || w < 5 || w > 10000)) errors.price_week = t('السعر الأسبوعي غير صحيح.', 'Weekly price is not valid.');
+  else if (w != null && p != null && w >= p * 7) errors.price_week = t('يجب أن يكون أقل من سعر 7 ليالٍ ليكون خصماً.', 'It must be less than 7 nights\' price to be a discount.');
   const c = num(d.capacity);
-  if (!c || c < 1 || c > 20) errors.capacity = 'السعة بين 1 و20.';
+  if (!c || c < 1 || c > 20) errors.capacity = t('السعة بين 1 و20.', 'Capacity must be 1–20.');
   const m = num(d.min_nights);
-  if (!m || m < 1 || m > 30) errors.min_nights = 'بين 1 و30 ليلة.';
+  if (!m || m < 1 || m > 30) errors.min_nights = t('بين 1 و30 ليلة.', 'Between 1 and 30 nights.');
   const dist = num(d.distance_m);
-  if (dist != null && (Number.isNaN(dist) || dist < 0 || dist > 50000)) errors.distance_m = 'المسافة بالمتر بين 0 و50000.';
-  if ((d.description || '').length > 2000) errors.description = 'الوصف طويل جداً.';
+  if (dist != null && (Number.isNaN(dist) || dist < 0 || dist > 50000)) errors.distance_m = t('المسافة بالمتر بين 0 و50000.', 'Distance in metres must be 0–50000.');
+  if ((d.description || '').length > 2000) errors.description = t('الوصف طويل جداً.', 'The description is too long.');
   return {
     errors,
     value: {
@@ -60,8 +61,8 @@ export default async function listingForm({ el, params, query }) {
   try {
     if (!isNew) {
       listing = await getListingForEdit(params.id);
-      if (!listing) return render(el, empty({ title: 'الإعلان غير موجود', iconName: 'building' }));
-      if (!isAdmin && listing.owner_id !== session.user.id) return render(el, empty({ title: 'لا تملك صلاحية تعديل هذا الإعلان', iconName: 'alert' }));
+      if (!listing) return render(el, empty({ title: t('الإعلان غير موجود', 'Listing not found'), iconName: 'building' }));
+      if (!isAdmin && listing.owner_id !== session.user.id) return render(el, empty({ title: t('لا تملك صلاحية تعديل هذا الإعلان', 'You cannot edit this listing'), iconName: 'alert' }));
     }
     if (isNew && isAdmin) ownerOptions = await listOwners();
   } catch (err) {
@@ -73,123 +74,123 @@ export default async function listingForm({ el, params, query }) {
     price_night: '', price_week: '', capacity: 1, min_nights: 1, distance_m: '', description: '', rules: '', amenities: ['wifi'],
   };
   let errors = {};
-  const back = isAdmin ? backLink('#/admin/listings', 'إدارة الإعلانات') : backLink('#/owner/listings', 'إعلاناتي');
+  const back = isAdmin ? backLink('#/admin/listings', t('إدارة الإعلانات', 'Manage listings')) : backLink('#/owner/listings', t('إعلاناتي', 'My listings'));
 
   function draw() {
     const photos = listing?.photos ?? [];
     render(el, html`
       ${back}
       <div class="page-head">
-        <div><h1>${isNew ? 'إضافة سكن جديد' : 'تعديل الإعلان'}</h1>
-          <p>${isNew ? 'الخطوة 1 من 2: معلومات السكن. بعدها تضيف الصور وترسله للمراجعة.' : html`الحالة: ${listingBadge(listing.status)}`}</p></div>
+        <div><h1>${isNew ? t('إضافة سكن جديد', 'Add a new place') : t('تعديل الإعلان', 'Edit listing')}</h1>
+          <p>${isNew ? t('الخطوة 1 من 2: معلومات السكن. بعدها تضيف الصور وترسله للمراجعة.', 'Step 1 of 2: details about your place. Then you add photos and send it for review.') : html`${t('الحالة: ', 'Status: ')}${listingBadge(listing.status)}`}</p></div>
       </div>
 
       ${listing?.status === 'rejected' && listing.rejection_reason ? html`
-        <div class="alert alert-error mb-2">${icon('alert')}<div><strong>رُفض الإعلان:</strong> ${listing.rejection_reason}<br>عدّل ما يلزم ثم أعد إرساله للمراجعة.</div></div>` : ''}
-      ${listing?.status === 'pending' ? html`<div class="alert alert-info mb-2">${icon('clock')}<div>إعلانك قيد المراجعة. سنعلمك فور نشره.</div></div>` : ''}
+        <div class="alert alert-error mb-2">${icon('alert')}<div><strong>${t('رُفض الإعلان:', 'Listing rejected:')}</strong> ${listing.rejection_reason}<br>${t('عدّل ما يلزم ثم أعد إرساله للمراجعة.', 'Make the changes, then send it for review again.')}</div></div>` : ''}
+      ${listing?.status === 'pending' ? html`<div class="alert alert-info mb-2">${icon('clock')}<div>${t('إعلانك قيد المراجعة. سنعلمك فور نشره.', 'Your listing is in review. We will let you know when it is live.')}</div></div>` : ''}
 
       <form class="form" id="listing-form" novalidate>
         ${isNew && isAdmin ? html`
           <div class="card">
-            <h3>${icon('users')} المالك</h3>
-            <p class="muted">تضيف هذا الإعلان نيابةً عن مالك. يجب أن يكون للمالك حساب على سكن (ساعده في إنشائه من هاتفه).</p>
-            <div class="field"><label for="owner_id">حساب المالك</label>
+            <h3>${icon('users')} ${t('المالك', 'Owner')}</h3>
+            <p class="muted">${t('تضيف هذا الإعلان نيابةً عن مالك. يجب أن يكون للمالك حساب على سكن (ساعده في إنشائه من هاتفه).', 'You are adding this listing for an owner. The owner needs a Sakan account (help them create one on their phone).')}</p>
+            <div class="field"><label for="owner_id">${t('حساب المالك', 'Owner account')}</label>
               <select id="owner_id" name="owner_id" class="select" required>
-                <option value="">اختر المالك…</option>
+                <option value="">${t('اختر المالك…', 'Choose the owner…')}</option>
                 ${ownerOptions.map((o) => html`<option value="${o.id}" ${query.owner === o.id ? 'selected' : ''}>${o.full_name}${o.phone ? ` – ${o.phone}` : ''}</option>`)}
               </select>${fieldError(errors, 'owner_id')}</div>
           </div>` : ''}
 
         <div class="card form">
-          <h3 class="mb-0">المعلومات الأساسية</h3>
-          <div class="field"><label for="title">عنوان الإعلان</label>
-            <input id="title" name="title" class="input" maxlength="80" value="${v.title}" placeholder="مثلاً: غرفة مفروشة قرب الحرم الجديد" aria-invalid="${!!errors.title}">
+          <h3 class="mb-0">${t('المعلومات الأساسية', 'Basics')}</h3>
+          <div class="field"><label for="title">${t('عنوان الإعلان', 'Listing title')}</label>
+            <input id="title" name="title" class="input" maxlength="80" value="${v.title}" placeholder="${t('مثلاً: غرفة مفروشة قرب الحرم الجديد', 'e.g. Furnished room near the new campus')}" aria-invalid="${!!errors.title}">
             ${fieldError(errors, 'title')}</div>
           <div class="form-grid">
-            <div class="field"><label for="type">نوع السكن</label>
-              <select id="type" name="type" class="select">${Object.entries(LISTING_TYPES).map(([k, t]) => html`<option value="${k}" ${v.type === k ? 'selected' : ''}>${t}</option>`)}</select></div>
-            <div class="field"><label for="gender">مخصّص لـ</label>
-              <select id="gender" name="gender" class="select">${Object.entries(GENDERS).map(([k, t]) => html`<option value="${k}" ${v.gender === k ? 'selected' : ''}>${t}</option>`)}</select></div>
-            <div class="field"><label for="capacity">عدد الأشخاص</label>
+            <div class="field"><label for="type">${t('نوع السكن', 'Type')}</label>
+              <select id="type" name="type" class="select">${Object.entries(LISTING_TYPES).map(([k, lbl]) => html`<option value="${k}" ${v.type === k ? 'selected' : ''}>${lbl}</option>`)}</select></div>
+            <div class="field"><label for="gender">${t('مخصّص لـ', 'For')}</label>
+              <select id="gender" name="gender" class="select">${Object.entries(GENDERS).map(([k, lbl]) => html`<option value="${k}" ${v.gender === k ? 'selected' : ''}>${lbl}</option>`)}</select></div>
+            <div class="field"><label for="capacity">${t('عدد الأشخاص', 'Guests')}</label>
               <input id="capacity" name="capacity" class="input" type="number" min="1" max="20" inputmode="numeric" value="${v.capacity}">${fieldError(errors, 'capacity')}</div>
           </div>
         </div>
 
         <div class="card form">
-          <h3 class="mb-0">الموقع</h3>
+          <h3 class="mb-0">${t('الموقع', 'Location')}</h3>
           <div class="form-grid">
-            <div class="field"><label for="university_id">أقرب جامعة</label>
-              <select id="university_id" name="university_id" class="select"><option value="">اختر…</option>
-                ${universities.map((u) => html`<option value="${u.id}" ${u.id === v.university_id ? 'selected' : ''}>${u.name_ar} – ${u.city_ar}</option>`)}</select>
+            <div class="field"><label for="university_id">${t('أقرب جامعة', 'Nearest university')}</label>
+              <select id="university_id" name="university_id" class="select"><option value="">${t('اختر…', 'Choose…')}</option>
+                ${universities.map((u) => html`<option value="${u.id}" ${u.id === v.university_id ? 'selected' : ''}>${uniName(u)} – ${uniCity(u)}</option>`)}</select>
               ${fieldError(errors, 'university_id')}</div>
-            <div class="field"><label for="area">المنطقة / الحي</label>
-              <input id="area" name="area" class="input" maxlength="60" value="${v.area}" placeholder="مثلاً: رفيديا">${fieldError(errors, 'area')}</div>
-            <div class="field"><label for="distance_m">المسافة عن الجامعة</label>
-              <div class="input-group"><input id="distance_m" name="distance_m" class="input" type="number" min="0" inputmode="numeric" value="${v.distance_m ?? ''}"><span class="suffix">متر</span></div>
+            <div class="field"><label for="area">${t('المنطقة / الحي', 'Area / neighbourhood')}</label>
+              <input id="area" name="area" class="input" maxlength="60" value="${v.area}" placeholder="${t('مثلاً: رفيديا', 'e.g. Rafidia')}">${fieldError(errors, 'area')}</div>
+            <div class="field"><label for="distance_m">${t('المسافة عن الجامعة', 'Distance to campus')}</label>
+              <div class="input-group"><input id="distance_m" name="distance_m" class="input" type="number" min="0" inputmode="numeric" value="${v.distance_m ?? ''}"><span class="suffix">${t('متر', 'm')}</span></div>
               ${fieldError(errors, 'distance_m')}</div>
           </div>
-          <p class="tiny mb-0">${icon('info', 'icon-sm')} لا تكتب العنوان الدقيق. يتواصل الطالب معك بعد قبول الحجز لترتيب الوصول.</p>
+          <p class="tiny mb-0">${icon('info', 'icon-sm')} ${t('لا تكتب العنوان الدقيق. يتواصل الطالب معك بعد قبول الحجز لترتيب الوصول.', 'Do not write the exact address. The student contacts you after acceptance to arrange arrival.')}</p>
         </div>
 
         <div class="card form">
-          <h3 class="mb-0">السعر</h3>
+          <h3 class="mb-0">${t('السعر', 'Price')}</h3>
           <div class="form-grid">
-            <div class="field"><label for="price_night">سعر الليلة</label>
+            <div class="field"><label for="price_night">${t('سعر الليلة', 'Price per night')}</label>
               <div class="input-group"><input id="price_night" name="price_night" class="input" type="number" min="5" step="1" inputmode="numeric" value="${v.price_night}" aria-invalid="${!!errors.price_night}"><span class="suffix">₪</span></div>
               ${fieldError(errors, 'price_night')}</div>
-            <div class="field"><label for="price_week">سعر الأسبوع (اختياري)</label>
+            <div class="field"><label for="price_week">${t('سعر الأسبوع (اختياري)', 'Price per week (optional)')}</label>
               <div class="input-group"><input id="price_week" name="price_week" class="input" type="number" min="5" step="1" inputmode="numeric" value="${v.price_week ?? ''}"><span class="suffix">₪</span></div>
-              <span class="hint">يُطبَّق تلقائياً على كل 7 ليالٍ متتالية.</span>${fieldError(errors, 'price_week')}</div>
-            <div class="field"><label for="min_nights">أقل مدة حجز</label>
-              <div class="input-group"><input id="min_nights" name="min_nights" class="input" type="number" min="1" max="30" inputmode="numeric" value="${v.min_nights}"><span class="suffix">ليلة</span></div>
+              <span class="hint">${t('يُطبَّق تلقائياً على كل 7 ليالٍ متتالية.', 'Applied automatically to every 7 nights in a row.')}</span>${fieldError(errors, 'price_week')}</div>
+            <div class="field"><label for="min_nights">${t('أقل مدة حجز', 'Minimum stay')}</label>
+              <div class="input-group"><input id="min_nights" name="min_nights" class="input" type="number" min="1" max="30" inputmode="numeric" value="${v.min_nights}"><span class="suffix">${t('ليلة', 'nights')}</span></div>
               ${fieldError(errors, 'min_nights')}</div>
           </div>
         </div>
 
         <div class="card form">
-          <h3 class="mb-0">المرافق</h3>
+          <h3 class="mb-0">${t('المرافق', 'Amenities')}</h3>
           <div class="check-grid">
             ${Object.entries(AMENITIES).map(([k, a]) => html`<label class="check"><input type="checkbox" name="amenities" value="${k}" ${v.amenities.includes(k) ? 'checked' : ''}> ${a.label}</label>`)}
           </div>
         </div>
 
         <div class="card form">
-          <h3 class="mb-0">الوصف والقواعد</h3>
-          <div class="field"><label for="description">وصف السكن</label>
-            <textarea id="description" name="description" class="textarea" maxlength="2000" placeholder="صف الغرفة، المبنى، المواصلات، وما يميّز سكنك…">${v.description}</textarea>${fieldError(errors, 'description')}</div>
-          <div class="field"><label for="rules">قواعد السكن (اختياري)</label>
-            <textarea id="rules" name="rules" class="textarea" maxlength="1000" placeholder="مثلاً: ممنوع التدخين، الهدوء بعد الساعة 11 ليلاً.">${v.rules}</textarea></div>
+          <h3 class="mb-0">${t('الوصف والقواعد', 'Description & rules')}</h3>
+          <div class="field"><label for="description">${t('وصف السكن', 'Description')}</label>
+            <textarea id="description" name="description" class="textarea" maxlength="2000" placeholder="${t('صف الغرفة، المبنى، المواصلات، وما يميّز سكنك…', 'Describe the room, the building, transport, and what makes your place special…')}">${v.description}</textarea>${fieldError(errors, 'description')}</div>
+          <div class="field"><label for="rules">${t('قواعد السكن (اختياري)', 'House rules (optional)')}</label>
+            <textarea id="rules" name="rules" class="textarea" maxlength="1000" placeholder="${t('مثلاً: ممنوع التدخين، الهدوء بعد الساعة 11 ليلاً.', 'e.g. No smoking, quiet after 11 pm.')}">${v.rules}</textarea></div>
         </div>
 
         <div id="form-error"></div>
         <div class="row">
-          <button class="btn btn-primary btn-lg" type="submit">${isNew ? 'حفظ والمتابعة لإضافة الصور' : 'حفظ التغييرات'}</button>
+          <button class="btn btn-primary btn-lg" type="submit">${isNew ? t('حفظ والمتابعة لإضافة الصور', 'Save and add photos') : t('حفظ التغييرات', 'Save changes')}</button>
         </div>
       </form>
 
       ${!isNew ? html`
         <section class="section card" id="photos">
           <div class="row-between mb-1">
-            <h3 class="mb-0">${icon('camera')} الصور <span class="tiny">(${photos.length}/${config.maxPhotos})</span></h3>
-            <span class="tiny">الصورة الأولى هي صورة الغلاف. أضف ${config.minPhotos} صور على الأقل.</span>
+            <h3 class="mb-0">${icon('camera')} ${t('الصور', 'Photos')} <span class="tiny">(${photos.length}/${config.maxPhotos})</span></h3>
+            <span class="tiny">${t('الصورة الأولى هي صورة الغلاف. أضف ', 'The first photo is the cover. Add at least ')}${config.minPhotos}${t(' صور على الأقل.', ' photos.')}</span>
           </div>
           <div class="photo-grid" id="photo-grid">
             ${photos.map((p, i) => html`
               <div class="photo-tile" data-photo="${p.id}">
-                <img src="${photoUrl(p.path)}" alt="صورة ${i + 1}">
-                ${i === 0 ? html`<span class="badge badge-solid cover-flag">الغلاف</span>` : ''}
+                <img src="${photoUrl(p.path)}" alt="${t('صورة ', 'Photo ')}${i + 1}">
+                ${i === 0 ? html`<span class="badge badge-solid cover-flag">${t('الغلاف', 'Cover')}</span>` : ''}
                 <div class="tools">
-                  ${i > 0 ? html`<button type="button" data-photo-action="cover" data-id="${p.id}">اجعلها الغلاف</button>` : html`<span></span>`}
-                  <button type="button" data-photo-action="delete" data-id="${p.id}" aria-label="حذف الصورة">${icon('trash', 'icon-sm')}</button>
+                  ${i > 0 ? html`<button type="button" data-photo-action="cover" data-id="${p.id}">${t('اجعلها الغلاف', 'Make cover')}</button>` : html`<span></span>`}
+                  <button type="button" data-photo-action="delete" data-id="${p.id}" aria-label="${t('حذف الصورة', 'Delete photo')}">${icon('trash', 'icon-sm')}</button>
                 </div>
               </div>`)}
             ${photos.length < config.maxPhotos ? html`
               <label class="upload-tile" id="upload-tile">
-                ${icon('plus')}<span>إضافة صور</span>
+                ${icon('plus')}<span>${t('إضافة صور', 'Add photos')}</span>
                 <input type="file" id="photo-input" accept="image/jpeg,image/png,image/webp" multiple>
               </label>` : ''}
           </div>
-          <p class="tiny mt-1 mb-0">نصيحة: صوّر في ضوء النهار، وأضف صوراً للغرفة والسرير والحمام والمطبخ ومدخل المبنى.</p>
+          <p class="tiny mt-1 mb-0">${t('نصيحة: صوّر في ضوء النهار، وأضف صوراً للغرفة والسرير والحمام والمطبخ ومدخل المبنى.', 'Tip: shoot in daylight, and add photos of the room, bed, bathroom, kitchen and building entrance.')}</p>
         </section>
 
         <section class="section card">
@@ -204,28 +205,28 @@ export default async function listingForm({ el, params, query }) {
     const s = listing.status;
     if (s === 'draft' || s === 'rejected') {
       return html`
-        <h3>الخطوة الأخيرة: الإرسال للمراجعة</h3>
-        <p class="muted">${enough ? 'كل شيء جاهز. يراجع فريق سكن الإعلان عادةً خلال يوم عمل.' : `أضف ${config.minPhotos - n} صور أخرى على الأقل قبل الإرسال.`}</p>
+        <h3>${t('الخطوة الأخيرة: الإرسال للمراجعة', 'Last step: send for review')}</h3>
+        <p class="muted">${enough ? t('كل شيء جاهز. يراجع فريق سكن الإعلان عادةً خلال يوم عمل.', 'All set. The Sakan team usually reviews listings within one working day.') : `${t('أضف ', 'Add ')}${config.minPhotos - n}${t(' صور أخرى على الأقل قبل الإرسال.', ' more photos before sending.')}`}</p>
         <div class="row">
-          <button class="btn btn-accent btn-lg" data-action="submit" ${enough ? '' : 'disabled'}>إرسال للمراجعة</button>
-          ${isAdmin ? html`<button class="btn btn-primary btn-lg" data-action="publish" ${enough ? '' : 'disabled'}>نشر مباشرة (مشرف)</button>` : ''}
+          <button class="btn btn-accent btn-lg" data-action="submit" ${enough ? '' : 'disabled'}>${t('إرسال للمراجعة', 'Send for review')}</button>
+          ${isAdmin ? html`<button class="btn btn-primary btn-lg" data-action="publish" ${enough ? '' : 'disabled'}>${t('نشر مباشرة (مشرف)', 'Publish now (admin)')}</button>` : ''}
         </div>`;
     }
     if (s === 'pending') {
-      return html`<h3>قيد المراجعة</h3>
+      return html`<h3>${t('قيد المراجعة', 'In review')}</h3>
         <div class="row">
-          ${isAdmin ? html`<button class="btn btn-primary" data-action="publish">نشر الإعلان</button>` : ''}
-          <button class="btn btn-ghost" data-action="withdraw">سحب من المراجعة للتعديل</button>
+          ${isAdmin ? html`<button class="btn btn-primary" data-action="publish">${t('نشر الإعلان', 'Publish')}</button>` : ''}
+          <button class="btn btn-ghost" data-action="withdraw">${t('سحب من المراجعة للتعديل', 'Withdraw to edit')}</button>
         </div>`;
     }
     if (s === 'published') {
-      return html`<h3>الإعلان منشور</h3><p class="muted">يمكنك إيقافه مؤقتاً متى شئت، مثلاً في العطلة.</p>
-        <div class="row"><a class="btn btn-secondary" href="#/listing/${listing.id}">عرض الإعلان</a>
-          <a class="btn btn-ghost" href="#/owner/listings/${listing.id}/calendar">${icon('calendar')} إدارة التقويم</a>
-          <button class="btn btn-ghost" data-action="pause">${icon('pause')} إيقاف مؤقت</button></div>`;
+      return html`<h3>${t('الإعلان منشور', 'Listing is live')}</h3><p class="muted">${t('يمكنك إيقافه مؤقتاً متى شئت، مثلاً في العطلة.', 'You can pause it any time, for example during holidays.')}</p>
+        <div class="row"><a class="btn btn-secondary" href="#/listing/${listing.id}">${t('عرض الإعلان', 'View listing')}</a>
+          <a class="btn btn-ghost" href="#/owner/listings/${listing.id}/calendar">${icon('calendar')} ${t('إدارة التقويم', 'Manage calendar')}</a>
+          <button class="btn btn-ghost" data-action="pause">${icon('pause')} ${t('إيقاف مؤقت', 'Pause')}</button></div>`;
     }
-    return html`<h3>الإعلان متوقف مؤقتاً</h3><p class="muted">لا يظهر للطلاب حتى تعيد تفعيله.</p>
-      <button class="btn btn-primary" data-action="resume">${icon('play')} إعادة التفعيل</button>`;
+    return html`<h3>${t('الإعلان متوقف مؤقتاً', 'Listing paused')}</h3><p class="muted">${t('لا يظهر للطلاب حتى تعيد تفعيله.', 'Students cannot see it until you reactivate it.')}</p>
+      <button class="btn btn-primary" data-action="resume">${icon('play')} ${t('إعادة التفعيل', 'Reactivate')}</button>`;
   }
 
   draw();
@@ -236,23 +237,23 @@ export default async function listingForm({ el, params, query }) {
     const d = formData(e.target);
     const res = validateListing(d);
     errors = res.errors;
-    if (isNew && isAdmin && !d.owner_id) errors.owner_id = 'اختر المالك.';
+    if (isNew && isAdmin && !d.owner_id) errors.owner_id = t('اختر المالك.', 'Choose the owner.');
     if (Object.keys(errors).length) {
       Object.assign(v, res.value, { amenities: res.value.amenities });
       draw();
       $('.error', el)?.closest('.field')?.querySelector('input,select,textarea')?.focus();
-      return toastError('راجع الحقول المظلّلة.');
+      return toastError(t('راجع الحقول المظلّلة.', 'Check the highlighted fields.'));
     }
     await busy(e.submitter, async () => {
       try {
         if (isNew) {
           const created = await createListing(isAdmin ? d.owner_id : session.user.id, res.value, 'draft');
-          toastSuccess('تم الحفظ. أضف الصور الآن.');
+          toastSuccess(t('تم الحفظ. أضف الصور الآن.', 'Saved. Now add photos.'));
           navigate(`/owner/listings/${created.id}/edit`);
         } else {
           listing = { ...listing, ...(await updateListing(listing.id, res.value)) };
           Object.assign(v, listing);
-          toastSuccess('تم حفظ التغييرات');
+          toastSuccess(t('تم حفظ التغييرات', 'Changes saved'));
           draw();
         }
       } catch (err) {
@@ -266,7 +267,7 @@ export default async function listingForm({ el, params, query }) {
     const files = [...e.target.files].slice(0, config.maxPhotos - listing.photos.length);
     if (!files.length) return;
     const tile = $('#upload-tile', el);
-    tile.innerHTML = '<div class="spinner" style="margin:0"></div><span>جارٍ الرفع…</span>';
+    tile.innerHTML = `<div class="spinner" style="margin:0"></div><span>${t('جارٍ الرفع…', 'Uploading…')}</span>`;
     let failed = 0;
     for (const [i, file] of files.entries()) {
       try {
@@ -277,8 +278,8 @@ export default async function listingForm({ el, params, query }) {
         console.error(err);
       }
     }
-    if (failed) toastError(`تعذّر رفع ${failed} صورة. تأكد أنها صور JPG أو PNG.`);
-    else toastSuccess('تم رفع الصور');
+    if (failed) toastError(`${t('تعذّر رفع ', 'Could not upload ')}${failed}${t(' صورة. تأكد أنها صور JPG أو PNG.', ' photo(s). Make sure they are JPG or PNG.')}`);
+    else toastSuccess(t('تم رفع الصور', 'Photos uploaded'));
     draw();
   });
 
@@ -288,7 +289,7 @@ export default async function listingForm({ el, params, query }) {
       const id = pa.dataset.id;
       try {
         if (pa.dataset.photoAction === 'delete') {
-          if (!(await confirmDialog({ title: 'حذف الصورة؟', confirm: 'حذف', danger: true }))) return;
+          if (!(await confirmDialog({ title: t('حذف الصورة؟', 'Delete this photo?'), confirm: t('حذف', 'Delete'), danger: true }))) return;
           await deletePhoto(listing.photos.find((p) => p.id === id));
           listing.photos = listing.photos.filter((p) => p.id !== id);
         } else {
@@ -309,7 +310,7 @@ export default async function listingForm({ el, params, query }) {
       try {
         listing = { ...listing, ...(await setStatus(listing.id, next)) };
         toastSuccess({
-          pending: 'أُرسل الإعلان للمراجعة. سنعلمك فور نشره.', published: 'الإعلان منشور', draft: 'سُحب الإعلان من المراجعة', paused: 'تم إيقاف الإعلان مؤقتاً',
+          pending: t('أُرسل الإعلان للمراجعة. سنعلمك فور نشره.', 'Sent for review. We will let you know when it is live.'), published: t('الإعلان منشور', 'Listing is live'), draft: t('سُحب الإعلان من المراجعة', 'Withdrawn from review'), paused: t('تم إيقاف الإعلان مؤقتاً', 'Listing paused'),
         }[next]);
         if (next === 'pending' && !isAdmin) return navigate('/owner/listings');
         refresh();
