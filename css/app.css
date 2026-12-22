@@ -593,3 +593,20 @@ body { transition: background-color .25s ease, color .25s ease; }
 [data-theme="dark"] .search-panel { background: var(--bg); }
 [data-theme="dark"] .brand { color: var(--text); }
 [data-theme="dark"] .hero { background: radial-gradient(circle at 15% 20%, rgba(255,255,255,.03) 0 120px, transparent 121px), linear-gradient(135deg, var(--hero-from) 0%, var(--hero-to) 100%); }
+
+/* Owners page: three equal perk cards, full width, stacked on phones */
+.perks { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 8px; }
+@media (min-width: 640px) { .perks { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.perk {
+  position: relative; display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  padding: 18px 20px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.perk .perk-icon { position: absolute; top: 18px; inset-inline-end: 18px; width: 22px; height: 22px; color: var(--primary); opacity: .8; }
+.perk .label { color: var(--text-2); font-size: var(--fs-xs); font-weight: 700; padding-inline-end: 30px; }
+.perk .value { font-size: clamp(1.25rem, 1rem + 1.2vw, 1.75rem); font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+.perk .tiny { margin-top: auto; padding-top: 4px; }
+[dir="rtl"] .perk .value[dir="ltr"] { text-align: right; }
+.features-2x2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 640px) { .features-2x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.features-2x2 h3 { display: flex; align-items: center; gap: 8px; }
+.features-2x2 h3 .icon { color: var(--primary); }

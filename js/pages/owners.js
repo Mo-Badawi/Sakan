@@ -15,12 +15,15 @@ export default async function owners({ el }) {
       <p>${t('آلاف الطلاب يداومون يومين أو ثلاثة في الأسبوع ويبحثون عن سكن مرن. اعرض غرفتك أو شقتك على سكن.', 'Thousands of students are on campus two or three days a week and need flexible housing. List your room or apartment on Sakan.')}</p>
       ${cta}
     </section>
-    <div class="grid grid-stats">
-      <div class="stat"><div class="label">${t('رسوم التسجيل', 'Sign-up fee')}</div><div class="value">${t('مجاناً', 'Free')}</div></div>
-      <div class="stat"><div class="label">${t('العمولة', 'Commission')}</div><div class="value">${Math.round(s.commission_rate * 100)}%</div><div class="tiny">${t('فقط عن الحجوزات المكتملة', 'only on completed stays')}</div></div>
-      <div class="stat"><div class="label">${t('أنت تقرر', 'You decide')}</div><div class="value">${t('قبول/رفض', 'Accept/decline')}</div><div class="tiny">${t('لكل طلب حجز', 'every booking request')}</div></div>
+    <div class="perks">
+      <div class="perk">${icon('sparkle', 'perk-icon')}<div class="label">${t('رسوم التسجيل', 'Sign-up fee')}</div>
+        <div class="value">${t('مجاناً', 'Free')}</div><div class="tiny">${t('بدون أي اشتراك', 'no subscription')}</div></div>
+      <div class="perk">${icon('coins', 'perk-icon')}<div class="label">${t('العمولة', 'Commission')}</div>
+        <div class="value" dir="ltr">${Math.round(s.commission_rate * 100)}%</div><div class="tiny">${t('فقط عن الحجوزات المكتملة', 'only on completed stays')}</div></div>
+      <div class="perk">${icon('check', 'perk-icon')}<div class="label">${t('أنت تقرر', 'You decide')}</div>
+        <div class="value">${t('قبول أو رفض', 'Accept or decline')}</div><div class="tiny">${t('لكل طلب حجز', 'every booking request')}</div></div>
     </div>
-    <section class="section grid grid-2">
+    <section class="section grid features-2x2">
       <div class="card"><h3>${icon('shield')} ${t('طلاب حقيقيون', 'Real students')}</h3><p class="muted mb-0">${t('كل طالب يسجّل باسمه ورقمه، وترى رسالته قبل أن تقبل.', 'Every student signs up with their name and number, and you read their message before you accept.')}</p></div>
       <div class="card"><h3>${icon('calendar')} ${t('تقويم بسيط', 'A simple calendar')}</h3><p class="muted mb-0">${t('أغلق الأيام التي لا تريد التأجير فيها، ولن تصلك طلبات عليها.', 'Close the days you do not want to rent, and no requests will come for them.')}</p></div>
       <div class="card"><h3>${icon('coins')} ${t('بدون دفع مسبق', 'No upfront payment')}</h3><p class="muted mb-0">${t('يدفع لك الطالب مباشرة عند الوصول. تدفع العمولة شهرياً عن الحجوزات المكتملة فقط.', 'The student pays you directly on arrival. You pay the commission monthly, only for completed stays.')}</p></div>

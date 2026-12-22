@@ -5,6 +5,7 @@
   --primary2: #0D9488;
   --primary-dark: #115E59;
   --primary-fill: #0F766E;     /* filled buttons, chips, selected days */
+  --logo-bg: #0F766E;          /* logo tile in the top bar */
   --primary-pale: #E3F4F1;
   --surface: #F1F5F9;
   --surface2: #E2E8F0;
@@ -76,6 +77,7 @@
   --primary2: #79B8FF;
   --primary-dark: #388BFD;
   --primary-fill: #1F6FEB;
+  --logo-bg: #1F6FEB;
   --primary-pale: #15233A;
   --surface: #21262D;
   --surface2: #30363D;
