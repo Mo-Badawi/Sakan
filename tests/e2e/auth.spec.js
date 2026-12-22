@@ -55,6 +55,7 @@ test('password reset by email works end to end', async ({ page }) => {
   await expect(page.getByText(/ستصلك رسالة/)).toBeVisible();
 
   const msg = await latestEmail(u.email);
+  expect(msg.Subject).toBe('إعادة تعيين كلمة المرور في سكن'); // supabase/templates/recovery.html
   const link = (msg.HTML || msg.Text).match(/https?:\/\/[^\s"'<>]+verify[^\s"'<>]+/)[0].replace(/&amp;/g, '&');
   await page.goto(link);
   await expect(page).toHaveURL(/#\/reset-password/);

@@ -50,9 +50,26 @@ select cron.schedule('sakan-sync-booking-states', '*/10 * * * *', 'select public
 - Minimum password length: **8**
 
 **Authentication → Emails → SMTP Settings** (important)
-Supabase's built-in email sender is only for testing (a handful of emails per hour). Before launch, connect a real SMTP provider such as Resend, Brevo or Amazon SES (all have free tiers). Without this, password-reset and confirmation emails will silently stop arriving.
+Supabase's built-in email sender is only for testing (a handful of emails per hour). Without a real sender, password-reset and confirmation emails silently stop arriving.
 
-Optional: translate the email templates (Authentication → Emails → Templates) into Arabic.
+Sakan production currently sends through **Gmail** (`housingsakan@gmail.com`, about 500 emails/day), which needs no phone verification by SMS:
+
+| Field | Value |
+|---|---|
+| Host / Port | `smtp.gmail.com` / `587` |
+| Username | `housingsakan@gmail.com` |
+| Password | a Google **app password** (myaccount.google.com/apppasswords; requires 2-Step Verification) |
+| Sender | `housingsakan@gmail.com`, name `سكن` |
+
+Then **Authentication → Rate Limits** → emails per hour ≈ 100. Once you own a domain, move to Resend or Brevo with the domain verified (better inbox placement, higher limits).
+
+**Arabic email templates** live in `supabase/templates/` (the local stack uses them too, and the E2E reset test checks the subject). In **Authentication → Emails → Templates**, for each type paste the file's content and set the subject:
+
+| Template | File | Subject |
+|---|---|---|
+| Confirm signup | `confirmation.html` | أكّد بريدك في سكن |
+| Reset password | `recovery.html` | إعادة تعيين كلمة المرور في سكن |
+| Change email address | `email_change.html` | تأكيد تغيير البريد في سكن |
 
 ## 4. Create the first admin
 
@@ -95,7 +112,7 @@ The workflow publishes only the app files (not tests, scripts or database files)
 
 ## 7. Before you invite real users: checklist
 
-- [ ] Email confirmation on, custom SMTP connected, test a password reset end to end
+- [ ] Email confirmation on, custom SMTP connected, Arabic templates pasted, test a password reset end to end
 - [ ] pg_cron job present: `select * from cron.job;`
 - [ ] First admin created; demo accounts **not** present in production
 - [ ] Platform settings reviewed in **Admin → الإعدادات** (commission %, response window, support WhatsApp)

@@ -74,4 +74,4 @@ Rounded cards (14–18px), soft shadows. Mobile: bottom tab bar; ≥900px: top n
 3. No map view, no in-app chat before booking (contact via WhatsApp after acceptance).
 4. Photos: client-side resize to JPEG ≤1600px; no moderation beyond admin review.
 5. Admin tables scroll horizontally on phones (admin is mainly a desktop tool).
-6. Production needs: custom SMTP, pg_cron check, Supabase Pro (free tier pauses). See `docs/DEPLOYMENT.md` checklist.
+6. Production (live at https://mo-badawi.github.io/Sakan/): SMTP via Gmail app password (500/day; move to a domain + Resend/Brevo later), pg_cron job present. Still to consider: Supabase Pro (free tier pauses after a week idle). Arabic auth emails in `supabase/templates/` must be pasted into the dashboard when changed. See `docs/DEPLOYMENT.md`.
