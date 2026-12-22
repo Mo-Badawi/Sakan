@@ -26,8 +26,10 @@ From the project folder on your computer:
 npm install
 npx supabase login
 npx supabase link --project-ref YOUR-PROJECT-REF
-npx supabase db push          # applies supabase/migrations/* (tables, rules, storage)
+npx supabase db push          # applies supabase/migrations/* (tables, rules, storage, grants)
 ```
+
+**Without the CLI:** in **SQL Editor**, paste and run each file in `supabase/migrations/` in filename order (schema, logic, security, storage, explicit_grants). Enable the `pg_cron` and `btree_gist` extensions first (Database → Extensions).
 
 Do **not** run `scripts/seed.mjs` against production. It refuses to by default; the demo accounts are for local development only.
 

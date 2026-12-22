@@ -2,11 +2,18 @@
 // Runs in the "preview" project, which opens the app on a non-local hostname so
 // js/config.js picks the (unconfigured) production settings.
 import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+
+// Serve js/config.js with the placeholder production URL, as before go-live,
+// so this test never touches the real production project.
+const previewConfig = readFileSync(new URL('../../js/config.js', import.meta.url), 'utf8')
+  .replace(/(const PRODUCTION = \{\s*supabaseUrl: )'[^']*'/, "$1'https://YOUR-PROJECT-REF.supabase.co'");
 
 test('@preview browse-only demo works without a database', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('requestfailed', (r) => errors.push(`request failed: ${r.url()}`));
+  await page.route('**/js/config.js', (route) => route.fulfill({ contentType: 'text/javascript', body: previewConfig }));
 
   await page.goto('/');
   await expect(page.locator('.preview-banner')).toContainText('نسخة عرض');

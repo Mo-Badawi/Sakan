@@ -41,6 +41,7 @@ Test: `npm test` (needs the local Supabase stack running; Docker required).
 5. Each page gets a fresh container from the router, so attaching listeners to `el` is safe.
 6. DB errors are UPPER_SNAKE codes (`DATES_UNAVAILABLE`…) mapped to Arabic in `js/lib/errors.js`. Add the mapping when you add a code.
 7. Schema changes = **new migration file**, never edits to applied migrations once deployed.
+8. **Grant privileges explicitly.** Production Supabase does not give `anon`/`authenticated` access to new tables automatically; `*_explicit_grants.sql` makes local behave the same. A new table or view needs its own `grant` statements (plus RLS) in its migration, or the API returns "permission denied".
 
 ## Design system (keep consistent)
 
