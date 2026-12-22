@@ -8,10 +8,11 @@ const LOCAL = {
   supabaseKey: 'sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH', // default key of `supabase start`
 };
 
-// ► Fill these in after creating your Supabase project (see docs/DEPLOYMENT.md).
+// Production Supabase project (see docs/DEPLOYMENT.md). To show the browse-only
+// preview instead, put back the placeholder 'https://YOUR-PROJECT-REF.supabase.co'.
 const PRODUCTION = {
-  supabaseUrl: 'https://YOUR-PROJECT-REF.supabase.co',
-  supabaseKey: 'YOUR-PUBLISHABLE-KEY',
+  supabaseUrl: 'https://oimqcbiuchuajzbmnqga.supabase.co',
+  supabaseKey: 'sb_publishable_MIm4-1b5hlFYMSAySn2kww_zA14oBGM',
 };
 
 const isLocal = ['localhost', '127.0.0.1', ''].includes(location.hostname);
