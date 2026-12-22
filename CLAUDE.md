@@ -51,17 +51,18 @@ RTL Arabic by default, LTR English on request, **Cairo** font (covers both). Tok
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--primary` | `#0F766E` teal | `#2DD4BF` | buttons, links, active states |
-| `--primary-pale` | `#E3F4F1` | `#0F2E2D` | selected backgrounds, tags |
-| `--accent` | `#E8604F` coral | `#FF8A7A` | main calls to action (Search, Sign up), ratings, highlights |
-| `--surface` / `--surface2` | `#F1F5F9` / `#E2E8F0` | `#1A2333` / `#253145` | inputs, placeholders, segmented controls |
-| `--bg` | `#F8FAFC` | `#0B1220` | page background |
-| `--white` | `#FFFFFF` | `#121B2B` | cards (it is the card colour, not literally white) |
-| `--text` / `--text-2` | `#0F172A` / `#475569` | `#E5EDF5` / `#A3B1C2` | text |
-| `--red` | `#DC2626` | `#F87171` | booked, cancel, errors |
-| `--border` | `#E2E8F0` | `#233047` | dividers |
+| `--primary` | `#0F766E` teal | `#4493F8` blue | links, text, outlines, active states |
+| `--primary-fill` | `#0F766E` | `#1F6FEB` | filled buttons, chips, selected days (text: `--on-primary`) |
+| `--primary-pale` | `#E3F4F1` | `#15233A` | selected backgrounds, tags |
+| `--accent` | `#E8604F` coral | `#F78166` | main calls to action (Search, Sign up), ratings, highlights |
+| `--surface` / `--surface2` | `#F1F5F9` / `#E2E8F0` | `#21262D` / `#30363D` | inputs, placeholders, segmented controls |
+| `--bg` | `#F8FAFC` | `#0D1117` | page background |
+| `--white` | `#FFFFFF` | `#161B22` | cards (it is the card colour, not literally white) |
+| `--text` / `--text-2` | `#0F172A` / `#475569` | `#E6EDF3` / `#9198A1` | text |
+| `--red` | `#DC2626` | `#F85149` | booked, cancel, errors |
+| `--border` | `#E2E8F0` | `#30363D` | dividers |
 
-Text on coloured backgrounds uses `--on-primary` / `--on-accent`. The same teal and coral are hard-coded in `index.html` (theme-color), `js/lib/theme.js`, `manifest.webmanifest`, `assets/icon.svg` (PNG icons are rendered from it) and `supabase/templates/*.html`; change them together.
+Dark mode follows GitHub's dark theme: neutral charcoal greys, blue for links and fills, coral highlights. Text on coloured backgrounds uses `--on-primary` / `--on-accent`. The same teal and coral are hard-coded in `index.html` (theme-color), `js/lib/theme.js`, `manifest.webmanifest`, `assets/icon.svg` (PNG icons are rendered from it) and `supabase/templates/*.html`; change them together.
 
 Rounded cards (14–18px), soft shadows. Mobile: bottom tab bar; ≥900px: top nav. Icons are inline SVG (`js/ui/icons.js`), not emoji.
 

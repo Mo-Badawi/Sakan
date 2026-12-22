@@ -96,7 +96,7 @@ export function createCalendar(host, {
         </div>
         <div class="cal-months two">${month(first)}${month(second)}</div>
         ${legend ? html`<div class="cal-legend">
-          <span><i style="background:var(--primary)"></i>${t('اختيارك', 'Your dates')}</span>
+          <span><i style="background:var(--primary-fill)"></i>${t('اختيارك', 'Your dates')}</span>
           <span><i style="background:var(--red-pale);border:1px solid var(--red)"></i>${t('محجوز', 'Booked')}</span>
           <span><i style="background:repeating-linear-gradient(45deg,var(--surface) 0 3px,var(--skeleton-hi) 3px 6px)"></i>${t('مغلق', 'Closed')}</span>
         </div>` : ''}

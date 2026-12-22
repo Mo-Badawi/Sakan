@@ -4,6 +4,7 @@
   --primary: #0F766E;
   --primary2: #0D9488;
   --primary-dark: #115E59;
+  --primary-fill: #0F766E;     /* filled buttons, chips, selected days */
   --primary-pale: #E3F4F1;
   --surface: #F1F5F9;
   --surface2: #E2E8F0;
@@ -69,41 +70,44 @@
 /* Dark theme: same names, darker values. Applied by js/lib/theme.js (and the
    inline script in index.html) as <html data-theme="dark">. */
 [data-theme="dark"] {
-  --primary: #2DD4BF;
-  --primary2: #5EEAD4;
-  --primary-dark: #14B8A6;
-  --primary-pale: #0F2E2D;
-  --surface: #1A2333;
-  --surface2: #253145;
-  --bg: #0B1220;
-  --white: #121B2B;
-  --accent: #FF8A7A;
-  --accent-pale: #3A1F1D;
-  --red: #F87171;
-  --red-pale: #3B1818;
-  --blue: #93C5FD;
-  --blue-pale: #172554;
-  --border: #233047;
-  --text: #E5EDF5;
-  --text-2: #A3B1C2;
-  --text-3: #74839A;
+  /* Neutral charcoal greys, after GitHub's dark theme: a soft blue for
+     links and text, a stronger blue for fills, and coral highlights. */
+  --primary: #4493F8;
+  --primary2: #79B8FF;
+  --primary-dark: #388BFD;
+  --primary-fill: #1F6FEB;
+  --primary-pale: #15233A;
+  --surface: #21262D;
+  --surface2: #30363D;
+  --bg: #0D1117;
+  --white: #161B22;
+  --accent: #F78166;
+  --accent-pale: #2C1D1B;
+  --red: #F85149;
+  --red-pale: #301A1D;
+  --blue: #4493F8;
+  --blue-pale: #15233A;
+  --border: #30363D;
+  --text: #E6EDF3;
+  --text-2: #9198A1;
+  --text-3: #6E7681;
 
-  --on-primary: #04201D;
-  --on-accent: #2A0B07;
-  --accent-ink: #FFB4A8;
-  --ink-info: #BFDBFE;
-  --ink-warn: #FDBA74;
-  --ink-error: #FECACA;
-  --glass: rgba(18, 27, 43, 0.88);
-  --topbar-bg: rgba(11, 18, 32, 0.9);
-  --skeleton-hi: #1F2A3C;
-  --hero-from: #0F3D3A;
-  --hero-to: #11625B;
-  --backdrop: rgba(0, 0, 0, 0.6);
+  --on-primary: #FFFFFF;
+  --on-accent: #1B0A05;
+  --accent-ink: #FFA28B;
+  --ink-info: #A5CDFF;
+  --ink-warn: #E3B341;
+  --ink-error: #FF9492;
+  --glass: rgba(22, 27, 34, 0.88);
+  --topbar-bg: rgba(13, 17, 23, 0.9);
+  --skeleton-hi: #2A3038;
+  --hero-from: #161B22;
+  --hero-to: #21262D;
+  --backdrop: rgba(1, 4, 9, 0.7);
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
-  --focus: 0 0 0 3px rgba(45, 212, 191, 0.45);
+  --shadow-sm: 0 1px 2px rgba(1, 4, 9, 0.5);
+  --shadow: 0 2px 10px rgba(1, 4, 9, 0.45);
+  --shadow-lg: 0 12px 32px rgba(1, 4, 9, 0.6);
+  --focus: 0 0 0 3px rgba(31, 111, 235, 0.6);
   color-scheme: dark;
 }

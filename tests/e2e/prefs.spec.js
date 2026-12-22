@@ -39,7 +39,7 @@ test('dark mode applies at once and survives a reload; system follows the OS', a
   await page.getByRole('button', { name: 'داكن' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   // The background fades between themes, so wait for the final colour.
-  await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(11, 18, 32)');
+  await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(13, 17, 23)');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.getByRole('button', { name: 'اللغة والمظهر' }).click();
