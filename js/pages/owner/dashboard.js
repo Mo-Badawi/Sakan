@@ -31,7 +31,7 @@ export default async function dashboard({ el }) {
   const draw = () => render(body, html`
     ${!p.verified ? html`<div class="alert alert-info mb-2">${icon('shield')}<div><strong>${t('حسابك غير موثّق بعد.', 'Your account is not verified yet.')}</strong> ${t('سيتواصل معك فريق سكن للتحقق. الإعلانات الموثّقة تظهر أولاً.', 'The Sakan team will contact you to verify it. Verified listings show first.')}</div></div>` : ''}
     ${!p.phone ? html`<div class="alert alert-warn mb-2">${icon('phone')}<div>${t('أضف رقم هاتفك من', 'Add your phone number in')} <a href="#/profile">${t('حسابي', 'My account')}</a> ${t('ليتمكّن الطلاب من التواصل معك بعد القبول.', 'so students can reach you after you accept.')}</div></div>` : ''}
-    <div class="grid grid-stats">
+    <div class="grid grid-stats stats-5">
       <a class="stat ${stats.requests_open ? 'highlight' : ''}" href="#/owner/bookings">${icon('inbox', 'stat-icon')}<div class="label">${t('طلبات بانتظار ردّك', 'Waiting for you')}</div><div class="value">${stats.requests_open}</div></a>
       <a class="stat" href="#/owner/bookings?tab=upcoming">${icon('calendar', 'stat-icon')}<div class="label">${t('إقامات قادمة', 'Upcoming stays')}</div><div class="value">${stats.upcoming_stays}</div></a>
       <a class="stat" href="#/owner/listings">${icon('building', 'stat-icon')}<div class="label">${t('إعلانات منشورة', 'Live listings')}</div><div class="value">${stats.listings_published}</div>${stats.listings_pending ? html`<div class="tiny">${stats.listings_pending} ${t('قيد المراجعة', 'in review')}</div>` : ''}</a>
