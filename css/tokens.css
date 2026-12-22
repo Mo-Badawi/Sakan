@@ -1,36 +1,38 @@
 /* Sakan design tokens. Change the look here, not in component styles. */
 :root {
-  /* palette */
-  --olive: #3D5A3E;
-  --olive2: #4E7350;
-  --olive-dark: #2C432D;
-  --olive-pale: #EBF0E8;
-  --sand: #F5F0E8;
-  --sand2: #E8DFC8;
-  --cream: #FAFAF7;
+  /* palette: ocean teal + coral */
+  --primary: #0F766E;
+  --primary2: #0D9488;
+  --primary-dark: #115E59;
+  --primary-pale: #E3F4F1;
+  --surface: #F1F5F9;
+  --surface2: #E2E8F0;
+  --bg: #F8FAFC;
   --white: #FFFFFF;
-  --accent: #C4863A;
-  --accent-pale: #FBF1E3;
-  --red: #D64045;
-  --red-pale: #FCECEC;
-  --blue: #3A6EA5;
-  --blue-pale: #E8F0F8;
-  --border: #E2DDD4;
-  --text: #1F2A1F;
-  --text-2: #5C665C;
-  --text-3: #8A918A;
+  --accent: #E8604F;
+  --accent-pale: #FFEDEA;
+  --red: #DC2626;
+  --red-pale: #FEE2E2;
+  --blue: #2563EB;
+  --blue-pale: #E0ECFF;
+  --border: #E2E8F0;
+  --text: #0F172A;
+  --text-2: #475569;
+  --text-3: #7C8BA1;
 
   /* semantic colours (switch with the theme) */
-  --on-olive: #FFFFFF;          /* text on olive backgrounds */
-  --accent-ink: #9A6420;        /* accent-coloured text on pale backgrounds */
-  --ink-info: #234A72;
-  --ink-warn: #7A4E17;
-  --ink-error: #8F2226;
+  --on-primary: #FFFFFF;        /* text on primary backgrounds */
+  --on-accent: #FFFFFF;         /* text on coral buttons */
+  --accent-ink: #B83A2B;        /* coral text on pale backgrounds */
+  --ink-info: #1E40AF;
+  --ink-warn: #9A3412;
+  --ink-error: #991B1B;
   --glass: rgba(255, 255, 255, 0.92);   /* badges over photos */
-  --topbar-bg: rgba(250, 250, 247, 0.92);
-  --skeleton-hi: #EFE9DD;
-  --hero-from: #3D5A3E;
-  --hero-to: #5C8A5E;
+  --topbar-bg: rgba(248, 250, 252, 0.92);
+  --skeleton-hi: #E9EEF4;
+  --hero-from: #0F766E;
+  --hero-to: #14A394;
+  --backdrop: rgba(15, 23, 42, 0.5);
   color-scheme: light;
 
   /* type */
@@ -48,16 +50,16 @@
   --radius: 14px;
   --radius-lg: 18px;
   --radius-pill: 999px;
-  --shadow-sm: 0 1px 2px rgba(31, 42, 31, 0.06);
-  --shadow: 0 2px 10px rgba(31, 42, 31, 0.07);
-  --shadow-lg: 0 12px 32px rgba(31, 42, 31, 0.14);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.07);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
 
   /* layout */
   --gutter: 20px;
   --content: 1120px;
   --topbar-h: 64px;
   --tabbar-h: 68px;
-  --focus: 0 0 0 3px rgba(196, 134, 58, 0.55);
+  --focus: 0 0 0 3px rgba(20, 184, 166, 0.5);
 }
 
 @media (min-width: 768px) {
@@ -67,38 +69,41 @@
 /* Dark theme: same names, darker values. Applied by js/lib/theme.js (and the
    inline script in index.html) as <html data-theme="dark">. */
 [data-theme="dark"] {
-  --olive: #8CBF8E;
-  --olive2: #A6D1A8;
-  --olive-dark: #6FA572;
-  --olive-pale: #1E2D1F;
-  --sand: #222A22;
-  --sand2: #2D372D;
-  --cream: #111611;
-  --white: #192019;
-  --accent: #E0A55C;
-  --accent-pale: #3A2C17;
-  --red: #F0777B;
-  --red-pale: #3B1D1F;
-  --blue: #8AB4E0;
-  --blue-pale: #182636;
-  --border: #2C352C;
-  --text: #E6EBE4;
-  --text-2: #AAB4A8;
-  --text-3: #7E887C;
+  --primary: #2DD4BF;
+  --primary2: #5EEAD4;
+  --primary-dark: #14B8A6;
+  --primary-pale: #0F2E2D;
+  --surface: #1A2333;
+  --surface2: #253145;
+  --bg: #0B1220;
+  --white: #121B2B;
+  --accent: #FF8A7A;
+  --accent-pale: #3A1F1D;
+  --red: #F87171;
+  --red-pale: #3B1818;
+  --blue: #93C5FD;
+  --blue-pale: #172554;
+  --border: #233047;
+  --text: #E5EDF5;
+  --text-2: #A3B1C2;
+  --text-3: #74839A;
 
-  --on-olive: #0E180F;
-  --accent-ink: #F0C48C;
-  --ink-info: #B9D3F0;
-  --ink-warn: #F0C48C;
-  --ink-error: #F6B3B5;
-  --glass: rgba(25, 32, 25, 0.88);
-  --topbar-bg: rgba(17, 22, 17, 0.9);
-  --skeleton-hi: #2A332A;
-  --hero-from: #243A26;
-  --hero-to: #35553A;
+  --on-primary: #04201D;
+  --on-accent: #2A0B07;
+  --accent-ink: #FFB4A8;
+  --ink-info: #BFDBFE;
+  --ink-warn: #FDBA74;
+  --ink-error: #FECACA;
+  --glass: rgba(18, 27, 43, 0.88);
+  --topbar-bg: rgba(11, 18, 32, 0.9);
+  --skeleton-hi: #1F2A3C;
+  --hero-from: #0F3D3A;
+  --hero-to: #11625B;
+  --backdrop: rgba(0, 0, 0, 0.6);
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
   --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --focus: 0 0 0 3px rgba(45, 212, 191, 0.45);
   color-scheme: dark;
 }

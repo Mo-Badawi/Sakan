@@ -49,7 +49,7 @@ export function photo(url, alt = '') {
     : html`<div class="placeholder-photo">${icon('building')}</div>`;
 }
 
-export const verifiedBadge = () => html`<span class="badge badge-olive">${icon('shield', 'icon-sm')} ${t('مالك موثّق', 'Verified owner')}</span>`;
+export const verifiedBadge = () => html`<span class="badge badge-primary">${icon('shield', 'icon-sm')} ${t('مالك موثّق', 'Verified owner')}</span>`;
 
 export function backLink(href, label) {
   return html`<a class="back-link" href="${href}">${icon('chevronRight', 'icon-sm')} ${label}</a>`;

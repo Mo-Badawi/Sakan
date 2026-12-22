@@ -12,7 +12,7 @@ export function listingCard(l, { fav = null, query = '' } = {}) {
       <a href="#/listing/${l.id}${query}" style="color:inherit;text-decoration:none;display:block">
         <div class="cover">
           ${photo(photoUrl(l.cover_path), l.title)}
-          <div class="badges">${l.owner_verified ? html`<span class="badge badge-olive">${icon('shield', 'icon-sm')} ${t('موثّق', 'Verified')}</span>` : ''}${genderBadge}</div>
+          <div class="badges">${l.owner_verified ? html`<span class="badge badge-primary">${icon('shield', 'icon-sm')} ${t('موثّق', 'Verified')}</span>` : ''}${genderBadge}</div>
         </div>
         <div class="body">
           <h3>${l.title}</h3>

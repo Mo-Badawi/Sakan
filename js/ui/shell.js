@@ -128,7 +128,7 @@ export function renderShell(path = '/') {
     : html`
       ${prefsButton}
       <a class="btn btn-ghost" href="#/login">${t('تسجيل الدخول', 'Log in')}</a>
-      <a class="btn btn-primary" href="#/signup">${t('إنشاء حساب', 'Sign up')}</a>`);
+      <a class="btn btn-accent" href="#/signup">${t('إنشاء حساب', 'Sign up')}</a>`);
 }
 
 export async function refreshUnread(path) {

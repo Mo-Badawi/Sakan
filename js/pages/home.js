@@ -61,7 +61,7 @@ export default async function home({ el, query }) {
             ${icon('calendar')}<span id="when-value"></span>
           </button>
         </div>
-        <button class="btn btn-primary btn-lg" type="submit">${icon('search')} ${t('ابحث', 'Search')}</button>
+        <button class="btn btn-accent btn-lg" type="submit">${icon('search')} ${t('ابحث', 'Search')}</button>
       </form>
     </section>
 

@@ -43,22 +43,25 @@ Test: `npm test` (needs the local Supabase stack running; Docker required).
 7. Schema changes = **new migration file**, never edits to applied migrations once deployed.
 8. **Grant privileges explicitly.** Production Supabase does not give `anon`/`authenticated` access to new tables automatically; `*_explicit_grants.sql` makes local behave the same. A new table or view needs its own `grant` statements (plus RLS) in its migration, or the API returns "permission denied".
 9. **Every UI string is bilingual:** `t('عربي', 'English')` from `js/lib/i18n.js`, the two side by side at the call site. Don't name a local variable `t`. Data with two names uses the helpers in `format.js` (`uniName`, `uniCity`, `cardUniName`, `cardCity`); `pick()` falls back to Arabic. The language is fixed per page load (switching saves `sakan.lang` and reloads); Arabic is the default. Directional icons (chevrons, arrows) get the `icon-dir` class and flip in LTR.
-10. **Colours come from tokens.** Never hard-code `#fff` or a hex in components: use `--on-olive`, `--glass`, `--ink-*` etc. so `[data-theme="dark"]` in `tokens.css` can override them. Theme choice is `sakan.theme` = light | dark | system.
+10. **Colours come from tokens.** Never hard-code `#fff` or a hex in components: use `--on-primary`, `--on-accent`, `--glass`, `--ink-*` etc. so `[data-theme="dark"]` in `tokens.css` can override them. Theme choice is `sakan.theme` = light | dark | system.
 
 ## Design system (keep consistent)
 
 RTL Arabic by default, LTR English on request, **Cairo** font (covers both). Tokens in `css/tokens.css` (light values below; dark values in the `[data-theme="dark"]` block):
 
-| Token | Value | Use |
-|---|---|---|
-| `--olive` | `#3D5A3E` | primary, buttons, active states |
-| `--olive2` | `#4E7350` | gradients |
-| `--olive-pale` | `#EBF0E8` | selected backgrounds, tags |
-| `--sand` / `--sand2` | `#F5F0E8` / `#E8DFC8` | cards, inputs, placeholders |
-| `--cream` | `#FAFAF7` | page background |
-| `--accent` | `#C4863A` | badges, ratings, highlights |
-| `--red` | `#D64045` | booked, cancel, errors |
-| `--border` | `#E2DDD4` | dividers |
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--primary` | `#0F766E` teal | `#2DD4BF` | buttons, links, active states |
+| `--primary-pale` | `#E3F4F1` | `#0F2E2D` | selected backgrounds, tags |
+| `--accent` | `#E8604F` coral | `#FF8A7A` | main calls to action (Search, Sign up), ratings, highlights |
+| `--surface` / `--surface2` | `#F1F5F9` / `#E2E8F0` | `#1A2333` / `#253145` | inputs, placeholders, segmented controls |
+| `--bg` | `#F8FAFC` | `#0B1220` | page background |
+| `--white` | `#FFFFFF` | `#121B2B` | cards (it is the card colour, not literally white) |
+| `--text` / `--text-2` | `#0F172A` / `#475569` | `#E5EDF5` / `#A3B1C2` | text |
+| `--red` | `#DC2626` | `#F87171` | booked, cancel, errors |
+| `--border` | `#E2E8F0` | `#233047` | dividers |
+
+Text on coloured backgrounds uses `--on-primary` / `--on-accent`. The same teal and coral are hard-coded in `index.html` (theme-color), `js/lib/theme.js`, `manifest.webmanifest`, `assets/icon.svg` (PNG icons are rendered from it) and `supabase/templates/*.html`; change them together.
 
 Rounded cards (14–18px), soft shadows. Mobile: bottom tab bar; ≥900px: top nav. Icons are inline SVG (`js/ui/icons.js`), not emoji.
 

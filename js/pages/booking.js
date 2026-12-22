@@ -109,7 +109,7 @@ export default async function booking({ el, params, query }) {
 
         <div class="card">
           <h3>${asOwner ? t('الطالب', 'Student') : t('المالك', 'Owner')}</h3>
-          <p class="mb-1"><strong>${other?.full_name || '—'}</strong> ${other?.verified ? html`<span class="badge badge-olive">${t('موثّق', 'Verified')}</span>` : ''}</p>
+          <p class="mb-1"><strong>${other?.full_name || '—'}</strong> ${other?.verified ? html`<span class="badge badge-primary">${t('موثّق', 'Verified')}</span>` : ''}</p>
           ${other?.phone ? html`
             <div class="contact-btns">
               <a class="btn btn-whatsapp" href="${wa}" target="_blank" rel="noopener">${icon('whatsapp')} ${t('واتساب', 'WhatsApp')}</a>

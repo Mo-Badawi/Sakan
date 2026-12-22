@@ -11,7 +11,7 @@ export function getTheme() {
 function apply(choice) {
   const dark = choice === 'dark' || (choice === 'system' && media.matches);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#141A14' : '#3D5A3E');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0B1220' : '#0F766E');
 }
 
 export function setTheme(choice) {

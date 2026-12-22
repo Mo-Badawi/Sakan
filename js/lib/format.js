@@ -108,14 +108,14 @@ export const AMENITIES = {
 export const LISTING_STATUS = {
   draft: { label: t('مسودة', 'Draft'), cls: '' },
   pending: { label: t('قيد المراجعة', 'In review'), cls: 'badge-accent' },
-  published: { label: t('منشور', 'Published'), cls: 'badge-olive' },
+  published: { label: t('منشور', 'Published'), cls: 'badge-primary' },
   rejected: { label: t('مرفوض', 'Rejected'), cls: 'badge-red' },
   paused: { label: t('متوقف مؤقتاً', 'Paused'), cls: 'badge-blue' },
 };
 
 export const BOOKING_STATUS = {
   requested: { label: t('بانتظار ردّ المالك', 'Waiting for owner'), cls: 'badge-accent' },
-  accepted: { label: t('مؤكَّد', 'Confirmed'), cls: 'badge-olive' },
+  accepted: { label: t('مؤكَّد', 'Confirmed'), cls: 'badge-primary' },
   declined: { label: t('مرفوض', 'Declined'), cls: 'badge-red' },
   cancelled: { label: t('ملغى', 'Cancelled'), cls: 'badge-red' },
   expired: { label: t('انتهت المهلة', 'Expired'), cls: '' },

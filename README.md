@@ -104,7 +104,7 @@ See **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**: create a Supabase project, `su
 
 ```
 index.html                 app shell (sets language, direction and theme before first paint)
-css/tokens.css             design tokens (olive & sand palette, Cairo font)
+css/tokens.css             design tokens (teal & coral palette, light + dark, Cairo font)
 css/app.css                components and layouts
 js/main.js                 routes and access guards
 js/config.js               Supabase URL + publishable key (local / production)

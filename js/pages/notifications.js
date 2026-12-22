@@ -29,7 +29,7 @@ export default async function notifications({ el, path }) {
       ${rows.map((n) => {
         const m = (TEXT[n.type] ?? (() => ({ icon: 'bell', title: n.type, body: '' })))(n.data);
         return html`
-          <a class="list-item" href="#${n.link || '/'}" style="text-decoration:none;color:inherit;${n.read_at ? '' : 'border-color:var(--olive);background:var(--olive-pale)'}">
+          <a class="list-item" href="#${n.link || '/'}" style="text-decoration:none;color:inherit;${n.read_at ? '' : 'border-color:var(--primary);background:var(--primary-pale)'}">
             <div class="list-item-head">
               <span class="avatar">${icon(m.icon)}</span>
               <div class="main"><strong>${m.title}</strong><div class="muted">${m.body}</div></div>

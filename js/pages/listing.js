@@ -86,7 +86,7 @@ export default async function listingPage({ el, params, query }) {
             <span>${rating(listing.rating_avg, listing.rating_count)}</span>
           </div>
           <div class="tag-list mt-1">
-            <span class="badge badge-olive">${LISTING_TYPES[listing.type]}</span>
+            <span class="badge badge-primary">${LISTING_TYPES[listing.type]}</span>
             <span class="badge">${GENDERS[listing.gender]}</span>
             <span class="badge">${t(`حتى ${listing.capacity} ${listing.capacity === 1 ? 'شخص' : 'أشخاص'}`, `Up to ${listing.capacity} ${listing.capacity === 1 ? 'person' : 'people'}`)}</span>
             ${listing.min_nights > 1 ? html`<span class="badge badge-accent">${t('أقل مدة', 'Min. stay')} ${nightsLabel(listing.min_nights)}</span>` : ''}
