@@ -63,13 +63,13 @@ Sakan production currently sends through **Gmail** (`housingsakan@gmail.com`, ab
 
 Then **Authentication → Rate Limits** → emails per hour ≈ 100. Once you own a domain, move to Resend or Brevo with the domain verified (better inbox placement, higher limits).
 
-**Arabic email templates** live in `supabase/templates/` (the local stack uses them too, and the E2E reset test checks the subject). In **Authentication → Emails → Templates**, for each type paste the file's content and set the subject:
+**Email templates** (Arabic first, English below) live in `supabase/templates/` (the local stack uses them too, and the E2E reset test checks the subject). In **Authentication → Emails → Templates**, for each type paste the file's content and set the subject:
 
 | Template | File | Subject |
 |---|---|---|
-| Confirm signup | `confirmation.html` | أكّد بريدك في سكن |
-| Reset password | `recovery.html` | إعادة تعيين كلمة المرور في سكن |
-| Change email address | `email_change.html` | تأكيد تغيير البريد في سكن |
+| Confirm signup | `confirmation.html` | أكّد بريدك في سكن | Confirm your Sakan email |
+| Reset password | `recovery.html` | إعادة تعيين كلمة المرور في سكن | Reset your Sakan password |
+| Change email address | `email_change.html` | تأكيد تغيير البريد في سكن | Confirm your new Sakan email |
 
 ## 4. Create the first admin
 

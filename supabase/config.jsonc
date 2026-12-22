@@ -285,9 +285,9 @@
       // Arabic auth emails. Production uses the same files: paste them into
       // Authentication → Emails → Templates (see docs/DEPLOYMENT.md).
       "template": {
-        "confirmation": { "subject": "أكّد بريدك في سكن", "content_path": "./supabase/templates/confirmation.html" },
-        "recovery": { "subject": "إعادة تعيين كلمة المرور في سكن", "content_path": "./supabase/templates/recovery.html" },
-        "email_change": { "subject": "تأكيد تغيير البريد في سكن", "content_path": "./supabase/templates/email_change.html" }
+        "confirmation": { "subject": "أكّد بريدك في سكن | Confirm your Sakan email", "content_path": "./supabase/templates/confirmation.html" },
+        "recovery": { "subject": "إعادة تعيين كلمة المرور في سكن | Reset your Sakan password", "content_path": "./supabase/templates/recovery.html" },
+        "email_change": { "subject": "تأكيد تغيير البريد في سكن | Confirm your new Sakan email", "content_path": "./supabase/templates/email_change.html" }
       },
 
       // Uncomment to customize notification email template

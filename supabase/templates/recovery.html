@@ -1,13 +1,20 @@
-<!-- Sakan auth email. Paste into Supabase: Authentication → Emails → Templates. -->
-<div dir="rtl" lang="ar" style="background:#FAFAF7;padding:32px 16px;font-family:Tahoma,Arial,sans-serif;color:#1F2A1F;text-align:right">
+<!-- Sakan auth email (Arabic + English). Paste into Supabase: Authentication → Emails → Templates. -->
+<div style="background:#FAFAF7;padding:32px 16px;font-family:Tahoma,Arial,sans-serif;color:#1F2A1F">
   <div style="max-width:480px;margin:0 auto;background:#ffffff;border:1px solid #E2DDD4;border-radius:16px;padding:32px 28px">
-    <div style="font-size:26px;font-weight:bold;color:#3D5A3E;margin-bottom:24px">سكن</div>
-    <h1 style="font-size:20px;margin:0 0 12px">إعادة تعيين كلمة المرور</h1>
-    <p style="font-size:15px;line-height:1.8;margin:0 0 24px">وصلنا طلب لإعادة تعيين كلمة المرور لحسابك في سكن. اضغط الزر أدناه لاختيار كلمة مرور جديدة.</p>
-    <p style="margin:0 0 24px">
-      <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#3D5A3E;color:#ffffff;text-decoration:none;font-weight:bold;font-size:16px;padding:12px 28px;border-radius:12px">تعيين كلمة مرور جديدة</a>
+    <div dir="rtl" lang="ar" style="text-align:right">
+      <div style="font-size:26px;font-weight:bold;color:#3D5A3E;margin-bottom:24px">سكن · Sakan</div>
+      <h1 style="font-size:20px;margin:0 0 12px">إعادة تعيين كلمة المرور</h1>
+      <p style="font-size:15px;line-height:1.8;margin:0 0 24px">وصلنا طلب لإعادة تعيين كلمة المرور لحسابك في سكن. اضغط الزر أدناه لاختيار كلمة مرور جديدة.</p>
+    </div>
+    <p style="margin:0 0 24px;text-align:center">
+      <a href="{{ .ConfirmationURL }}" dir="rtl" style="display:inline-block;background:#3D5A3E;color:#ffffff;text-decoration:none;font-weight:bold;font-size:16px;padding:12px 28px;border-radius:12px">كلمة مرور جديدة · New password</a>
     </p>
-    <p style="font-size:13px;line-height:1.8;color:#6B6B60;margin:0">إذا لم تطلب ذلك، تجاهل هذه الرسالة وستبقى كلمة مرورك كما هي.</p>
+    <p dir="rtl" lang="ar" style="font-size:13px;line-height:1.8;color:#6B6B60;margin:0 0 24px;text-align:right">إذا لم تطلب ذلك، تجاهل هذه الرسالة وستبقى كلمة مرورك كما هي.</p>
+    <div dir="ltr" lang="en" style="text-align:left;border-top:1px solid #E2DDD4;padding-top:20px">
+      <h2 style="font-size:17px;margin:0 0 8px">Reset your password</h2>
+      <p style="font-size:14px;line-height:1.7;margin:0 0 12px">We received a request to reset the password of your Sakan account. Press the button above to choose a new one.</p>
+      <p style="font-size:12px;line-height:1.7;color:#6B6B60;margin:0">If you did not ask for this, ignore this email and your password will stay the same.</p>
+    </div>
   </div>
-  <p style="max-width:480px;margin:16px auto 0;font-size:12px;color:#8A8A80;text-align:center">سكن · سكن طلابي قرب جامعتك، بالليلة أو بالأسبوع</p>
+  <p style="max-width:480px;margin:16px auto 0;font-size:12px;color:#8A8A80;text-align:center">سكن · Short-term student housing near your university</p>
 </div>
