@@ -12,7 +12,7 @@ Business model: B2C marketplace, **commission per completed booking** (default 8
 
 Badawi — QA engineer in Nablus, MIS background, front-end and UI/UX training. Founder and sole builder. Writes in Levantine Arabic mixed with English technical terms. When replying in Arabic he prefers Modern Standard Arabic (فصحى) in pure Arabic prose, with English technical terms collected in a short glossary at the end rather than mixed inline. English replies are fine too. Wants practical, no-fluff guidance with clear reasoning.
 
-## Current state (v1.0 MVP, rebuilt from scratch Dec 2026)
+## Current state (v1.1, Dec 2026; see CHANGELOG.md)
 
 A working web app: vanilla HTML/CSS/JS (ES modules, **no build step**) + **Supabase** (Postgres, Auth, Storage). Roles: student, owner, admin.
 
@@ -23,11 +23,13 @@ js/pages/{owner,admin}/*       one module per screen
 supabase/migrations/*.sql      schema → logic (RPCs, triggers) → security (RLS) → storage
 scripts/seed.mjs               local demo data (refuses non-local URLs)
 tests/api/                     node:test security suite (36 tests)
-tests/e2e/                     Playwright suite (34 tests: desktop, @mobile, @preview)
+tests/e2e/                     Playwright suite (35 tests: desktop, @mobile, @preview)
 supabase/demo/                 optional sample studios (is_demo, not bookable) + removal script
 assets/demo/                   sample-studio illustrations (scripts/make-demo-photos.mjs)
 docs/WORKFLOWS.md              why the workflows are designed this way
-docs/DEPLOYMENT.md             Supabase + GitHub Pages go-live steps
+docs/DEPLOYMENT.md             Supabase + GitHub Pages go-live steps (+ Google sign-in, pending migrations)
+docs/PAYMENTS.md               payment gateways in Palestine + the planned booking-fee flow
+CHANGELOG.md                   what changed, by version
 preview/                       demo data for preview mode (js/services/preview.js), used while js/config.js has no production DB
 ```
 
@@ -80,7 +82,7 @@ Rounded cards (14–18px), soft shadows. Mobile: bottom tab bar; ≥900px: top n
 
 0. Sign-in: email + password, or Google (Supabase OAuth, PKCE). The Google button shows only when `/auth/v1/settings` reports Google on. New Google accounts finish on `#/welcome` (phone, role). Setup steps in `docs/DEPLOYMENT.md`.
 1. Notifications are in-app only. Next: email or WhatsApp for "new request" (owners have 24h). Option: Supabase Edge Function + Resend, or a database webhook.
-2. No online payment (no Stripe in Palestine); commission collected manually via Admin → العمولات.
+2. No online payment yet (no Stripe/PayPal in Palestine); commission collected manually via Admin → العمولات. Plan in `docs/PAYMENTS.md`: Lahza (Bank of Palestine) or MEPS/PayTabs; first step = student pays the commission online as a booking fee via a Supabase Edge Function (secret key only in function secrets) + signed webhook.
 3. No map view, no in-app chat before booking (contact via WhatsApp after acceptance).
 4. Photos: client-side resize to JPEG ≤1600px; no moderation beyond admin review.
 5. Admin tables scroll horizontally on phones (admin is mainly a desktop tool).

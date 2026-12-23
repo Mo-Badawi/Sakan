@@ -20,13 +20,14 @@ const NAV = {
     { href: '#/login', label: t('دخول', 'Log in'), icon: 'user', match: /^\/(login|signup)/, mobileOnly: true },
   ],
   student: [
-    { href: '#/', label: t('استكشف', 'Explore'), icon: 'search', match: /^\/$|^\/listing/ },
+    { href: '#/', label: t('الرئيسية', 'Home'), icon: 'home', match: /^\/$|^\/listing/ },
     { href: '#/favorites', label: t('المفضلة', 'Saved'), icon: 'heart', match: /^\/favorites/ },
     { href: '#/bookings', label: t('حجوزاتي', 'My bookings'), icon: 'calendar', match: /^\/bookings/ },
     { href: '#/notifications', label: t('الإشعارات', 'Alerts'), icon: 'bell', match: /^\/notifications/, badge: true, mobileOnly: true },
     { href: '#/profile', label: t('حسابي', 'Account'), icon: 'user', match: /^\/profile/, mobileOnly: true },
   ],
   owner: [
+    { href: '#/', label: t('الرئيسية', 'Home'), icon: 'home', match: /^\/$|^\/listing/, desktopOnly: true },
     { href: '#/owner', label: t('لوحتي', 'Dashboard'), icon: 'chart', match: /^\/owner\/?$/ },
     { href: '#/owner/listings', label: t('إعلاناتي', 'My listings'), icon: 'building', match: /^\/owner\/listings/ },
     { href: '#/owner/bookings', label: t('الحجوزات', 'Bookings'), icon: 'calendar', match: /^\/owner\/bookings/ },
@@ -34,6 +35,7 @@ const NAV = {
     { href: '#/profile', label: t('حسابي', 'Account'), icon: 'user', match: /^\/profile/, mobileOnly: true },
   ],
   admin: [
+    { href: '#/', label: t('الرئيسية', 'Home'), icon: 'home', match: /^\/$|^\/listing/, desktopOnly: true },
     { href: '#/admin', label: t('الإدارة', 'Admin'), icon: 'chart', match: /^\/admin\/?$/ },
     { href: '#/admin/listings', label: t('الإعلانات', 'Listings'), icon: 'building', match: /^\/admin\/listings/ },
     { href: '#/admin/bookings', label: t('الحجوزات', 'Bookings'), icon: 'calendar', match: /^\/admin\/bookings/ },

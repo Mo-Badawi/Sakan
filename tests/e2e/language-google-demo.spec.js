@@ -78,3 +78,14 @@ test('a new Google account finishes its details on the welcome step', async ({ p
   // The Latin name is written in Arabic letters in the Arabic interface.
   await expect(page.getByRole('heading', { name: /أهلاً محمد/ })).toBeVisible();
 });
+
+test('signed-in owners have a Home link in the top menu', async ({ page }) => {
+  const owner = await createUser('owner');
+  await login(page, owner);
+  await page.goto('/#/owner');
+  const home = page.locator('#topnav').getByRole('link', { name: 'الرئيسية' });
+  await expect(home).toBeVisible();
+  await home.click();
+  await expect(page.getByRole('heading', { name: /أهلاً/ })).toBeVisible();
+  await expect(page).toHaveURL(/#\/$/);
+});

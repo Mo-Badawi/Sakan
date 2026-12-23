@@ -2,7 +2,7 @@
 
 **Short-term student housing for Palestinian universities.** Book a room by the night or the week, near campus, without a monthly lease.
 
-**Live preview:** https://mo-badawi.github.io/Sakan/ (browse-only demo data until the production database is connected)
+**Live app:** https://mo-badawi.github.io/Sakan/ (production database, sign-up with email or Google, 24 sample studios marked "Sample listing")
 
 > Students attend campus 1–3 days a week but are forced into monthly contracts, paying for 30 days to use 8–10. Sakan connects them with local owners who rent by the night.
 
@@ -15,6 +15,10 @@ Sakan is a working MVP: real accounts, a real database, photo uploads, a moderat
 <p align="center">
   <img src="docs/screenshots/listing.jpg" alt="Listing page" width="44%">
   <img src="docs/screenshots/owner-dashboard.jpg" alt="Owner dashboard" width="44%">
+</p>
+<p align="center">
+  <img src="docs/screenshots/english-dark.jpg" alt="English version in dark mode, with sample studios" width="66%">
+  <img src="docs/screenshots/sample-studio.jpg" alt="A sample studio on a phone, in English" width="22%">
 </p>
 
 ---
@@ -92,7 +96,7 @@ Local emails (sign-up confirmation, password reset) arrive in Mailpit: http://12
 
 ```bash
 npm run test:api     # 36 API & security tests: roles, RLS isolation, moderation, pricing, double booking, storage
-npm run test:e2e     # 34 Playwright tests: every user journey in a real browser (desktop + mobile), in both languages and themes
+npm run test:e2e     # 35 Playwright tests: every user journey in a real browser (desktop + mobile), in both languages and themes
 npm test             # both
 ```
 
@@ -121,7 +125,7 @@ scripts/                   local static server, demo seed data, preview export
 preview/                   demo data for preview mode (no database connected yet)
 tests/api/                 API & security tests
 tests/e2e/                 Playwright end-to-end tests
-docs/                      workflows, deployment, project history
+docs/                      workflows, deployment, payments research, project history
 ```
 
 ## Roadmap
@@ -129,11 +133,14 @@ docs/                      workflows, deployment, project history
 - [ ] Email / WhatsApp notification for new requests (owners must answer within 24h)
 - [ ] Map view of listings
 - [ ] In-app messaging before booking
-- [ ] Online payment through a local gateway, with automatic commission deduction
+- [ ] Online payment through a local gateway: the student pays Sakan's commission online to confirm (plan and gateway research: [docs/PAYMENTS.md](docs/PAYMENTS.md))
 - [ ] Student verification with university email
 - [ ] Instant booking for verified owners
 - [ ] Featured listings and a premium owner plan
-- [ ] English UI
+- [x] Arabic and English UI, each in its own script
+- [x] Light / dark / system theme
+- [x] Sign in with Google
+- [x] Sample studios for every university
 
 ## License
 

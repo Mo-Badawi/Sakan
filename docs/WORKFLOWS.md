@@ -109,6 +109,8 @@ How Sakan still earns:
 3. Owners see **"عمولة مستحقة لسكن"** on their dashboard.
 4. Monthly, the admin opens **العمولات**, contacts each owner (WhatsApp link with the amount pre-filled), collects, and clicks **تم التحصيل**.
 
+**Next: online payment.** Research and a plan are in **[PAYMENTS.md](PAYMENTS.md)**. In short: Stripe and PayPal are unavailable; Lahza (Bank of Palestine) or MEPS/PayTabs can take cards. Automatic splitting is unconfirmed, so the first step is for the student to pay **Sakan's commission online as a booking fee** to confirm, and the rest to the owner on arrival.
+
 **Risk:** owners skipping the platform for repeat guests. Mitigations: contact details are revealed only after acceptance, reviews and the "verified" badge only come from on-platform stays, and later online payment with the commission deducted automatically.
 
 ---
