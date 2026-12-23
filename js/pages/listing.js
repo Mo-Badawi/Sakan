@@ -81,51 +81,40 @@ export default async function listingPage({ el, params, query }) {
           <h1>${listing.title}</h1>
           <div class="facts">
             <span>${icon('pin', 'icon-sm')} ${listing.area}${t('، ', ', ')}${uniCity(listing.university)}</span>
-            <span>${icon('building', 'icon-sm')} ${uniName(listing.university)}</span>
-            ${listing.distance_m != null ? html`<span>${distanceLabel(listing.distance_m)}</span>` : ''}
+            <span>${icon('building', 'icon-sm')} ${uniName(listing.university)}${listing.distance_m != null ? html` · ${distanceLabel(listing.distance_m)}` : ''}</span>
             <span>${rating(listing.rating_avg, listing.rating_count)}</span>
-          </div>
-          <div class="tag-list mt-1">
-            <span class="badge badge-primary">${LISTING_TYPES[listing.type]}</span>
-            <span class="badge">${GENDERS[listing.gender]}</span>
-            <span class="badge">${t(`حتى ${listing.capacity} ${listing.capacity === 1 ? 'شخص' : 'أشخاص'}`, `Up to ${listing.capacity} ${listing.capacity === 1 ? 'person' : 'people'}`)}</span>
-            ${listing.min_nights > 1 ? html`<span class="badge badge-accent">${t('أقل مدة', 'Min. stay')} ${nightsLabel(listing.min_nights)}</span>` : ''}
           </div>
         </div>
 
-        <hr class="divider">
-        <div class="host">
+        <div class="key-facts">
+          <div class="key-fact">${icon('bed')}<small>${t('النوع', 'Type')}</small><strong>${LISTING_TYPES[listing.type]}</strong></div>
+          <div class="key-fact">${icon('users')}<small>${t('مخصّص لـ', 'For')}</small><strong>${GENDERS[listing.gender]}</strong></div>
+          <div class="key-fact">${icon('user')}<small>${t('السعة', 'Capacity')}</small><strong>${t(`حتى ${listing.capacity} ${listing.capacity === 1 ? 'شخص' : 'أشخاص'}`, `Up to ${listing.capacity} ${listing.capacity === 1 ? 'person' : 'people'}`)}</strong></div>
+          <div class="key-fact">${icon('clock')}<small>${t('أقل مدة', 'Min. stay')}</small><strong>${nightsLabel(listing.min_nights)}</strong></div>
+        </div>
+
+        <div class="host-card">
           ${avatar(listing.owner?.display_name, 'avatar-lg')}
-          <div>
+          <div class="host-text">
             <strong>${t('المالك:', 'Hosted by')} ${listing.owner?.display_name || '—'}</strong>
             <small>${t('على سكن منذ', 'On Sakan since')} ${listing.owner ? new Date(listing.owner.created_at).getFullYear() : ''}</small>
           </div>
           ${listing.owner?.verified ? verifiedBadge() : ''}
         </div>
 
-        ${listing.description ? html`<section class="section"><h2>${t('عن السكن', 'About this place')}</h2><p class="prose">${listing.description}</p></section>` : ''}
+        ${listing.description ? html`<section class="detail-section"><h2>${t('عن السكن', 'About this place')}</h2><p class="prose mb-0">${listing.description}</p></section>` : ''}
 
         ${listing.amenities.length ? html`
-          <section class="section"><h2>${t('المرافق', 'Amenities')}</h2>
-            <div class="amenities">${listing.amenities.map((a) => html`<div class="amenity">${icon(AMENITIES[a]?.icon)} ${AMENITIES[a]?.label ?? a}</div>`)}</div>
+          <section class="detail-section"><h2>${t('المرافق', 'Amenities')}</h2>
+            <div class="amenities">${listing.amenities.map((a) => html`<div class="amenity"><span class="amenity-icon">${icon(AMENITIES[a]?.icon)}</span>${AMENITIES[a]?.label ?? a}</div>`)}</div>
           </section>` : ''}
 
-        ${listing.rules ? html`<section class="section"><h2>${t('قواعد السكن', 'House rules')}</h2><p class="prose">${listing.rules}</p></section>` : ''}
+        ${listing.rules ? html`<section class="detail-section"><h2>${t('قواعد السكن', 'House rules')}</h2><p class="prose mb-0">${listing.rules}</p></section>` : ''}
 
-        <section class="section" id="dates">
+        <section class="detail-section" id="dates">
           <h2>${t('التوفّر', 'Availability')}</h2>
           <p class="muted">${t('اختر تاريخ الوصول ثم تاريخ المغادرة. الأيام المحجوزة أو المغلقة غير متاحة.', 'Pick a check-in date, then a check-out date. Booked or closed days are not available.')}</p>
           <div class="card" id="calendar"></div>
-        </section>
-
-        <section class="section">
-          <h2>${t('التقييمات', 'Reviews')} ${listing.rating_count ? html`<span class="rating">${icon('star', 'icon-fill')} ${Number(listing.rating_avg).toFixed(1)}</span>` : ''}</h2>
-          ${reviews.length ? reviews.map((r) => html`
-            <div class="review">
-              <div class="row-between"><strong>${r.author}</strong><span class="tiny">${timeAgo(r.created_at)}</span></div>
-              <div class="stars" aria-label="${t(`${r.rating} من 5`, `${r.rating} out of 5`)}">${stars(r.rating)}</div>
-              ${r.comment ? html`<p class="mb-0">${r.comment}</p>` : ''}
-            </div>`) : html`<p class="muted">${t('لا توجد تقييمات بعد. التقييم متاح فقط لمن أقام في السكن.', 'No reviews yet. Only guests who stayed here can leave one.')}</p>`}
         </section>
       </div>
 
@@ -133,6 +122,16 @@ export default async function listingPage({ el, params, query }) {
         <div class="card booking-box" id="booking-box"></div>
       </aside>
     </div>
+
+    <section class="detail-section reviews-section">
+      <h2>${t('التقييمات', 'Reviews')} ${listing.rating_count ? html`<span class="rating">${icon('star', 'icon-fill')} ${Number(listing.rating_avg).toFixed(1)} <span class="tiny">(${listing.rating_count})</span></span>` : ''}</h2>
+      ${reviews.length ? html`<div class="reviews-grid">${reviews.map((r) => html`
+        <div class="review">
+          <div class="review-head">${avatar(r.author)}<div><strong>${r.author}</strong><span class="tiny">${timeAgo(r.created_at)}</span></div>
+            <div class="stars" aria-label="${t(`${r.rating} من 5`, `${r.rating} out of 5`)}">${stars(r.rating)}</div></div>
+          ${r.comment ? html`<p class="mb-0">${r.comment}</p>` : ''}
+        </div>`)}</div>` : html`<p class="muted mb-0">${t('لا توجد تقييمات بعد. التقييم متاح فقط لمن أقام في السكن.', 'No reviews yet. Only guests who stayed here can leave one.')}</p>`}
+    </section>
 
     <div class="mobile-book-bar">
       <div><span class="price">${money(listing.price_night)}</span> <small class="tiny">/ ${t('ليلة', 'night')}</small></div>
