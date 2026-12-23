@@ -10,6 +10,7 @@ import { favoriteIds, toggleFavorite } from '../services/favorites.js';
 import { session } from '../lib/session.js';
 import { errorMessage } from '../lib/errors.js';
 import { t } from '../lib/i18n.js';
+import { nameL } from '../lib/l10n.js';
 import { AMENITIES, LISTING_TYPES, GENDERS, firstName, fmtRange, nightsBetween, nightsLabel, uniName, uniCity } from '../lib/format.js';
 import { navigate, href } from '../lib/router.js';
 import { toastError } from '../ui/toast.js';
@@ -39,7 +40,7 @@ export default async function home({ el, query }) {
     sort: query.sort in SORTS ? query.sort : 'recommended',
   };
   const universities = await getUniversities();
-  const name = firstName(session.profile?.full_name);
+  const name = nameL(firstName(session.profile?.full_name));
   const greeting = name ? t(`أهلاً ${name} 👋`, `Hi ${name} 👋`) : t('سكن قريب من جامعتك', 'A room near your university');
 
   render(el, html`

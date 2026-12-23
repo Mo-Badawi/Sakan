@@ -2,7 +2,7 @@
 // Admins use the same form to create a listing on an owner's behalf.
 import { html, render, $, formData, busy } from '../../lib/html.js';
 import { icon } from '../../ui/icons.js';
-import { spinner, empty, errorState, listingBadge, backLink } from '../../ui/common.js';
+import { spinner, empty, errorState, listingBadge, backLink, userText } from '../../ui/common.js';
 import {
   getListingForEdit, createListing, updateListing, setStatus, uploadPhoto, deletePhoto, reorderPhotos, photoUrl,
 } from '../../services/listings.js';
@@ -16,6 +16,7 @@ import { navigate, refresh } from '../../lib/router.js';
 import { config } from '../../config.js';
 import { AMENITIES, GENDERS, LISTING_TYPES, uniName, uniCity } from '../../lib/format.js';
 import { t } from '../../lib/i18n.js';
+import { listingTitle, listingArea, nameL } from '../../lib/l10n.js';
 
 export function validateListing(d) {
   const errors = {};
@@ -35,12 +36,18 @@ export function validateListing(d) {
   const dist = num(d.distance_m);
   if (dist != null && (Number.isNaN(dist) || dist < 0 || dist > 50000)) errors.distance_m = t('المسافة بالمتر بين 0 و50000.', 'Distance in metres must be 0–50000.');
   if ((d.description || '').length > 2000) errors.description = t('الوصف طويل جداً.', 'The description is too long.');
+  const ten = (d.title_en || '').trim();
+  if (ten && (ten.length < 5 || ten.length > 80)) errors.title_en = t('العنوان الإنجليزي بين 5 و80 حرفاً.', 'The English title must be 5–80 characters.');
+  const aen = (d.area_en || '').trim();
+  if (aen && aen.length < 2) errors.area_en = t('اسم المنطقة قصير جداً.', 'The area name is too short.');
   return {
     errors,
     value: {
       title: d.title, area: d.area, university_id: Number(d.university_id) || null, type: d.type, gender: d.gender,
       price_night: p, price_week: w, capacity: c, min_nights: m, distance_m: dist,
       description: d.description || '', rules: d.rules || '',
+      title_en: ten || null, area_en: aen || null,
+      description_en: (d.description_en || '').trim(), rules_en: (d.rules_en || '').trim(),
       amenities: [].concat(d.amenities || []).filter((a) => a in AMENITIES),
     },
   };
@@ -86,7 +93,7 @@ export default async function listingForm({ el, params, query }) {
       </div>
 
       ${listing?.status === 'rejected' && listing.rejection_reason ? html`
-        <div class="alert alert-error mb-2">${icon('alert')}<div><strong>${t('رُفض الإعلان:', 'Listing rejected:')}</strong> ${listing.rejection_reason}<br>${t('عدّل ما يلزم ثم أعد إرساله للمراجعة.', 'Make the changes, then send it for review again.')}</div></div>` : ''}
+        <div class="alert alert-error mb-2">${icon('alert')}<div><strong>${t('رُفض الإعلان:', 'Listing rejected:')}</strong> ${userText(listing.rejection_reason)}<br>${t('عدّل ما يلزم ثم أعد إرساله للمراجعة.', 'Make the changes, then send it for review again.')}</div></div>` : ''}
       ${listing?.status === 'pending' ? html`<div class="alert alert-info mb-2">${icon('clock')}<div>${t('إعلانك قيد المراجعة. سنعلمك فور نشره.', 'Your listing is in review. We will let you know when it is live.')}</div></div>` : ''}
 
       <form class="form" id="listing-form" novalidate>
@@ -97,7 +104,7 @@ export default async function listingForm({ el, params, query }) {
             <div class="field"><label for="owner_id">${t('حساب المالك', 'Owner account')}</label>
               <select id="owner_id" name="owner_id" class="select" required>
                 <option value="">${t('اختر المالك…', 'Choose the owner…')}</option>
-                ${ownerOptions.map((o) => html`<option value="${o.id}" ${query.owner === o.id ? 'selected' : ''}>${o.full_name}${o.phone ? ` – ${o.phone}` : ''}</option>`)}
+                ${ownerOptions.map((o) => html`<option value="${o.id}" ${query.owner === o.id ? 'selected' : ''}>${nameL(o.full_name)}${o.phone ? ` – ${o.phone}` : ''}</option>`)}
               </select>${fieldError(errors, 'owner_id')}</div>
           </div>` : ''}
 
@@ -161,6 +168,19 @@ export default async function listingForm({ el, params, query }) {
           <div class="field"><label for="rules">${t('قواعد السكن (اختياري)', 'House rules (optional)')}</label>
             <textarea id="rules" name="rules" class="textarea" maxlength="1000" placeholder="${t('مثلاً: ممنوع التدخين، الهدوء بعد الساعة 11 ليلاً.', 'e.g. No smoking, quiet after 11 pm.')}">${v.rules}</textarea></div>
         </div>
+
+        <details class="card form lang-version" ${v.title_en || v.description_en || errors.title_en || errors.area_en ? 'open' : ''}>
+          <summary><h3 class="mb-0">${icon('globe')} ${t('النسخة الإنجليزية (اختياري)', 'English version (optional)')}</h3>
+            <span class="tiny">${t('تظهر لمن يستخدم سكن باللغة الإنجليزية. إن تركتها فارغة نعرض عنواناً تلقائياً من نوع السكن والجامعة.', 'Shown to people using Sakan in English. Fill it in if you wrote the details above in Arabic; if you leave it empty we show a title made from the type and university.')}</span></summary>
+          <div class="field"><label for="title_en">${t('العنوان بالإنجليزية', 'Title in English')}</label>
+            <input id="title_en" name="title_en" class="input" dir="ltr" lang="en" maxlength="80" value="${v.title_en ?? ''}" aria-invalid="${!!errors.title_en}">${fieldError(errors, 'title_en')}</div>
+          <div class="field"><label for="area_en">${t('المنطقة بالإنجليزية', 'Area in English')}</label>
+            <input id="area_en" name="area_en" class="input" dir="ltr" lang="en" maxlength="60" value="${v.area_en ?? ''}">${fieldError(errors, 'area_en')}</div>
+          <div class="field"><label for="description_en">${t('الوصف بالإنجليزية', 'Description in English')}</label>
+            <textarea id="description_en" name="description_en" class="textarea" dir="ltr" lang="en" maxlength="2000">${v.description_en ?? ''}</textarea></div>
+          <div class="field"><label for="rules_en">${t('القواعد بالإنجليزية', 'House rules in English')}</label>
+            <textarea id="rules_en" name="rules_en" class="textarea" dir="ltr" lang="en" maxlength="1000">${v.rules_en ?? ''}</textarea></div>
+        </details>
 
         <div id="form-error"></div>
         <div class="row">

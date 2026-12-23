@@ -2,7 +2,19 @@
 // functions (request_booking / respond_booking / cancel_booking), never raw updates.
 import { sb, unwrap } from '../lib/supabase.js';
 
-const WITH_LISTING = '*, listing:listings(id, title, area, type, university_id, owner_id, photos:listing_photos(path, position))';
+const WITH_LISTING = '*, listing:listings(id, title, title_en, area, area_en, type, is_demo, university_id, owner_id, university:universities(name_ar, name_en), photos:listing_photos(path, position))';
+// Until migration 20261224000100 is applied, the English columns don't exist yet:
+// fall back to the older column list rather than failing.
+const WITH_LISTING_V1 = '*, listing:listings(id, title, area, type, university_id, owner_id, photos:listing_photos(path, position))';
+let withListing = WITH_LISTING;
+async function selectBookings(build) {
+  let res = await build(sb.from('bookings').select(withListing));
+  if (res.error && withListing !== WITH_LISTING_V1 && /title_en|area_en|is_demo|column/i.test(res.error.message || '')) {
+    withListing = WITH_LISTING_V1;
+    res = await build(sb.from('bookings').select(withListing));
+  }
+  return unwrap(res);
+}
 
 function withCover(b) {
   const photos = [...(b.listing?.photos ?? [])].sort((x, y) => x.position - y.position);
@@ -45,15 +57,13 @@ export async function party(id) {
 
 export async function forStudent(studentId) {
   await sync();
-  const rows = unwrap(await sb.from('bookings').select(WITH_LISTING)
-    .eq('student_id', studentId).order('check_in', { ascending: false }));
+  const rows = await selectBookings((q) => q.eq('student_id', studentId).order('check_in', { ascending: false }));
   return rows.map(withCover);
 }
 
 export async function forOwner(ownerId) {
   await sync();
-  const rows = unwrap(await sb.from('bookings').select(WITH_LISTING)
-    .eq('owner_id', ownerId).order('created_at', { ascending: false }));
+  const rows = await selectBookings((q) => q.eq('owner_id', ownerId).order('created_at', { ascending: false }));
   return attachNames(rows.map(withCover), 'student_id');
 }
 
@@ -64,7 +74,7 @@ export async function forListing(listingId) {
 
 export async function get(id) {
   await sync();
-  const b = unwrap(await sb.from('bookings').select(WITH_LISTING).eq('id', id).maybeSingle());
+  const b = await selectBookings((q) => q.eq('id', id).maybeSingle());
   if (!b) return null;
   const review = unwrap(await sb.from('reviews').select('*').eq('booking_id', id).maybeSingle());
   return { ...withCover(b), review };
@@ -72,9 +82,10 @@ export async function get(id) {
 
 export async function all(status) {
   await sync();
-  let q = sb.from('bookings').select(WITH_LISTING).order('created_at', { ascending: false }).limit(300);
-  if (status) q = q.eq('status', status);
-  const rows = (unwrap(await q)).map(withCover);
+  const rows = (await selectBookings((q) => {
+    const ordered = q.order('created_at', { ascending: false }).limit(300);
+    return status ? ordered.eq('status', status) : ordered;
+  })).map(withCover);
   return attachNames(rows, 'student_id');
 }
 

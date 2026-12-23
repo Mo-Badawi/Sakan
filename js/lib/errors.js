@@ -6,6 +6,7 @@ const MESSAGES = {
   STUDENTS_ONLY: t('الحجز متاح لحسابات الطلاب فقط.', 'Only student accounts can book.'),
   PHONE_REQUIRED: t('أضف رقم هاتفك في حسابك قبل الحجز، ليتمكّن المالك من التواصل معك.',
     'Add your phone number in your account before booking, so the owner can reach you.'),
+  DEMO_LISTING: t('هذا إعلان تجريبي ولا يمكن حجزه.', 'This is a sample listing and can\'t be booked.'),
   LISTING_UNAVAILABLE: t('هذا السكن غير متاح للحجز حالياً.', 'This place cannot be booked right now.'),
   OWN_LISTING: t('لا يمكنك حجز سكنك الخاص.', 'You cannot book your own place.'),
   INVALID_DATES: t('تواريخ غير صحيحة.', 'Those dates are not valid.'),

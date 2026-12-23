@@ -7,6 +7,7 @@ import { session } from '../lib/session.js';
 import { errorMessage } from '../lib/errors.js';
 import { fmtRange, nightsLabel, money, timeLeft } from '../lib/format.js';
 import { t } from '../lib/i18n.js';
+import { listingTitle, listingArea, nameL } from '../lib/l10n.js';
 
 const TABS = {
   upcoming: { label: t('القادمة', 'Upcoming'), match: (b) => b.status === 'requested' || b.status === 'accepted' },
@@ -19,7 +20,7 @@ export function bookingRow(b, hrefBase = '#/bookings/') {
     <a class="list-item booking-row" href="${hrefBase}${b.id}" data-booking="${b.id}">
       <div class="thumb">${photo(photoUrl(b.cover_path), '')}</div>
       <div>
-        <div class="row-between"><h3>${b.listing?.title ?? t('سكن', 'Place')}</h3>${bookingBadge(b.status)}</div>
+        <div class="row-between"><h3>${b.listing ? listingTitle(b.listing) : t('سكن', 'Place')}</h3>${bookingBadge(b.status)}</div>
         <div class="meta">${fmtRange(b.check_in, b.check_out)} · ${nightsLabel(b.nights)} · ${money(b.total)}</div>
         ${b.status === 'requested' ? html`<div class="tiny">${timeLeft(b.expires_at)}${t(' لردّ المالك', ' for the owner to reply')}</div>` : ''}
       </div>

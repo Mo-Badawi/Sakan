@@ -12,6 +12,7 @@ import { ROLES, uniName } from '../lib/format.js';
 import { prefsControls, handlePrefClick } from '../ui/shell.js';
 import { PHONE_RE, cleanPhone } from './signup.js';
 import { t } from '../lib/i18n.js';
+import { listingTitle, listingArea, nameL } from '../lib/l10n.js';
 
 export default async function profile({ el, query }) {
   const p = session.profile;
@@ -21,7 +22,7 @@ export default async function profile({ el, query }) {
     <div class="split">
       <div class="stack">
         <form class="card form" id="profile-form" novalidate>
-          <div class="host">${avatar(p.full_name, 'avatar-lg')}<div><strong>${p.full_name}</strong><small>${session.user.email} · ${ROLES[p.role]}${p.verified ? html`${t(' · موثّق', ' · Verified')}` : ''}</small></div></div>
+          <div class="host">${avatar(p.full_name, 'avatar-lg')}<div><strong>${nameL(p.full_name)}</strong><small>${session.user.email} · ${ROLES[p.role]}${p.verified ? html`${t(' · موثّق', ' · Verified')}` : ''}</small></div></div>
           ${query.next ? html`<div class="alert alert-info">${icon('info')} ${t('أضف رقم هاتفك لإكمال الحجز.', 'Add your phone number to finish booking.')}</div>` : ''}
           <div id="form-error"></div>
           <div class="field"><label for="full_name">${t('الاسم الكامل', 'Full name')}</label><input id="full_name" name="full_name" class="input" value="${p.full_name}" maxlength="80" required></div>

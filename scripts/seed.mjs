@@ -70,6 +70,9 @@ must(await sb.from('profiles').update({ verified: true }).eq('id', owner));
 const P = (i) => photoFiles.slice(i * 3, i * 3 + 3);
 const L = {};
 L.rafidia = await listing(owner, {
+  title_en: 'Furnished room near An-Najah University', area_en: 'Rafidia',
+  description_en: 'A quiet, sunny room on the second floor, a 5-minute walk from the new campus.\nSingle bed, study desk, wardrobe and fast internet. The shared kitchen is clean.',
+  rules_en: 'No smoking inside the apartment.\nQuiet after 11 pm.',
   title: 'غرفة مفروشة قرب جامعة النجاح', type: 'room', gender: 'any', university_id: 1, area: 'رفيديا', distance_m: 450,
   capacity: 1, price_night: 35, price_week: 200, min_nights: 1, status: 'published',
   amenities: ['wifi', 'heating', 'furnished', 'study_desk', 'water_heater', 'kitchen'],
@@ -77,6 +80,9 @@ L.rafidia = await listing(owner, {
   rules: 'ممنوع التدخين داخل الشقة.\nالهدوء بعد الساعة 11 ليلاً.',
 }, P(0));
 L.girls = await listing(owner2, {
+  title_en: 'Shared room for female students – Al-Maajeen', area_en: 'Al-Maajeen',
+  description_en: 'A bed in a room for two in a female-only apartment. The owner lives in the same building.\nClose to transport to the university.',
+  rules_en: 'Female students only. No overnight visitors.',
   title: 'سكن طالبات مشترك – المعاجين', type: 'shared_room', gender: 'female', university_id: 1, area: 'المعاجين', distance_m: 900,
   capacity: 2, price_night: 25, price_week: 150, min_nights: 1, status: 'published',
   amenities: ['wifi', 'ac', 'heating', 'kitchen', 'washer', 'furnished', 'water_heater'],
@@ -84,6 +90,9 @@ L.girls = await listing(owner2, {
   rules: 'للطالبات فقط. لا يُسمح بالزيارات الليلية.',
 }, P(1));
 L.studio = await listing(owner, {
+  title_en: 'Private studio with its own bathroom', area_en: 'Old Campus',
+  description_en: 'A whole studio with a private entrance, small kitchen and private bathroom. Good for two students, or one who wants full privacy.',
+  rules_en: 'Minimum stay is two nights.',
   title: 'استوديو مستقل بحمّام خاص', type: 'studio', gender: 'any', university_id: 1, area: 'الجامعة القديمة', distance_m: 300,
   capacity: 2, price_night: 60, price_week: 350, min_nights: 2, status: 'published',
   amenities: ['wifi', 'ac', 'heating', 'kitchen', 'private_bathroom', 'furnished', 'study_desk', 'balcony'],
@@ -91,12 +100,16 @@ L.studio = await listing(owner, {
   rules: 'أقل مدة ليلتان.',
 }, P(2));
 L.boys = await listing(owner2, {
+  title_en: 'Room for male students on Amman Street', area_en: 'Amman Street',
+  description_en: 'A private room in a student apartment, with parking. Transport runs all day.',
   title: 'غرفة للطلاب في شارع عمّان', type: 'room', gender: 'male', university_id: 1, area: 'شارع عمّان', distance_m: 1500,
   capacity: 1, price_night: 28, price_week: null, min_nights: 1, status: 'published',
   amenities: ['wifi', 'heating', 'furnished', 'parking'],
   description: 'غرفة خاصة في شقة طلاب، مع موقف سيارة. المواصلات متوفرة طوال اليوم.',
 }, P(3));
 L.birzeit = await listing(owner, {
+  title_en: 'Small apartment near Birzeit University', area_en: 'Birzeit Old Town',
+  description_en: 'Two bedrooms, a living room and a kitchen. Good for a group of students during exams.',
   title: 'شقة صغيرة قرب جامعة بيرزيت', type: 'apartment', gender: 'any', university_id: 2, area: 'بيرزيت البلد', distance_m: 1200,
   capacity: 3, price_night: 80, price_week: 450, min_nights: 1, status: 'published',
   amenities: ['wifi', 'heating', 'kitchen', 'washer', 'furnished', 'water_heater'],

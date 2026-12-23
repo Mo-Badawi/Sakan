@@ -6,6 +6,8 @@ import { initSession, onSessionChange, session } from './lib/session.js';
 import { initShell, renderShell, refreshUnread, homeFor } from './ui/shell.js';
 import { resetFavorites } from './services/favorites.js';
 import { isPreview } from './config.js';
+import { takeOAuthReturn } from './services/auth.js';
+import { toastError } from './ui/toast.js';
 
 const page = (p) => () => import(`./pages/${p}.js`);
 
@@ -18,6 +20,7 @@ route('/login', page('login'), { guestOnly: true });
 route('/signup', page('signup'), { guestOnly: true });
 route('/forgot-password', page('forgot-password'), { guestOnly: true });
 route('/reset-password', page('reset-password'), { auth: true });
+route('/welcome', page('welcome'), { auth: true });
 route('/profile', page('profile'), { auth: true });
 route('/notifications', page('notifications'), { auth: true });
 route('/favorites', page('favorites'), { auth: true, roles: ['student'] });
@@ -74,6 +77,35 @@ function localizeStatic() {
   brand.querySelector('span').textContent = t('سكن', 'Sakan');
   document.getElementById('topnav').setAttribute('aria-label', t('القائمة الرئيسية', 'Main menu'));
   document.getElementById('tabbar').setAttribute('aria-label', t('التنقل السريع', 'Quick navigation'));
+  document.querySelectorAll('noscript').forEach((n) => n.remove());
+}
+
+// "Show original" for text written in the other language (ui/common.js#userText).
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-show-original]');
+  if (!btn) return;
+  btn.nextElementSibling.hidden = false;
+  btn.remove();
+});
+
+// Back from Google's sign-in page (?code= in the URL). New accounts finish their
+// details on /welcome; everyone else continues to where they were going.
+function afterGoogle() {
+  const { intent, error } = takeOAuthReturn();
+  if (error) {
+    setTimeout(() => toastError(t('تعذّر تسجيل الدخول عبر Google. حاول مرة أخرى.', 'Could not sign in with Google. Please try again.')), 300);
+    return;
+  }
+  if (!intent || !session.signedIn) return;
+  const next = typeof intent.next === 'string' && intent.next.startsWith('/') && !intent.next.startsWith('//') ? intent.next : null;
+  if (!session.profile?.phone) {
+    const q = new URLSearchParams();
+    if (intent.role === 'owner') q.set('role', 'owner');
+    if (next) q.set('next', next);
+    location.replace(`#/welcome${q.size ? `?${q}` : ''}`);
+  } else if (next) {
+    location.replace(`#${next}`);
+  }
 }
 
 async function boot() {
@@ -88,6 +120,7 @@ async function boot() {
   }
   const { recovery } = await initSession();
   if (recovery) location.replace('#/reset-password');
+  else afterGoogle();
   initShell(() => current().path);
 
   onSessionChange((s, event) => {

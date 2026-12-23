@@ -7,17 +7,23 @@ import { errorMessage, reasonText } from '../lib/errors.js';
 import { fmtRange, timeAgo } from '../lib/format.js';
 import { refreshUnread } from '../ui/shell.js';
 import { t } from '../lib/i18n.js';
+import { listingTitle, fitsLang } from '../lib/l10n.js';
+
+// Listing title in the UI language; a reason typed in the other language is left out
+// (it is shown, behind "Show text", on the booking page).
+const nt = (d) => listingTitle({ title: d.title, title_en: d.title_en });
+const why = (r) => { const x = r && reasonText(r); return x && fitsLang(x) ? ` · ${x}` : ''; };
 
 const TEXT = {
-  booking_requested: (d) => ({ icon: 'calendar', title: t('طلب حجز جديد', 'New booking request'), body: `${d.title} · ${fmtRange(d.check_in, d.check_out)}` }),
-  booking_accepted: (d) => ({ icon: 'check', title: t('تم قبول حجزك 🎉', 'Your booking was accepted 🎉'), body: `${d.title} · ${fmtRange(d.check_in, d.check_out)}` }),
-  booking_declined: (d) => ({ icon: 'x', title: t('تم رفض طلب الحجز', 'Booking request declined'), body: `${d.title}${d.reason ? ` · ${reasonText(d.reason)}` : ''}` }),
-  booking_expired: (d) => ({ icon: 'clock', title: t('انتهت مهلة ردّ المالك', 'The owner did not reply in time'), body: `${d.title} · ${t('جرّب سكناً آخر', 'try another place')}` }),
-  booking_cancelled: (d) => ({ icon: 'x', title: t('تم إلغاء حجز', 'A booking was cancelled'), body: `${d.title} · ${fmtRange(d.check_in, d.check_out)}` }),
-  booking_completed: (d) => ({ icon: 'star', title: t('كيف كانت إقامتك؟', 'How was your stay?'), body: `${t('قيّم ', 'Rate ')}${d.title}` }),
-  listing_submitted: (d) => ({ icon: 'building', title: t('إعلان بانتظار المراجعة', 'Listing waiting for review'), body: d.title }),
-  listing_published: (d) => ({ icon: 'check', title: t('تم نشر إعلانك', 'Your listing is live'), body: d.title }),
-  listing_rejected: (d) => ({ icon: 'alert', title: t('إعلانك يحتاج تعديلاً', 'Your listing needs changes'), body: `${d.title}${d.reason ? ` · ${d.reason}` : ''}` }),
+  booking_requested: (d) => ({ icon: 'calendar', title: t('طلب حجز جديد', 'New booking request'), body: `${nt(d)} · ${fmtRange(d.check_in, d.check_out)}` }),
+  booking_accepted: (d) => ({ icon: 'check', title: t('تم قبول حجزك 🎉', 'Your booking was accepted 🎉'), body: `${nt(d)} · ${fmtRange(d.check_in, d.check_out)}` }),
+  booking_declined: (d) => ({ icon: 'x', title: t('تم رفض طلب الحجز', 'Booking request declined'), body: `${nt(d)}${why(d.reason)}` }),
+  booking_expired: (d) => ({ icon: 'clock', title: t('انتهت مهلة ردّ المالك', 'The owner did not reply in time'), body: `${nt(d)} · ${t('جرّب سكناً آخر', 'try another place')}` }),
+  booking_cancelled: (d) => ({ icon: 'x', title: t('تم إلغاء حجز', 'A booking was cancelled'), body: `${nt(d)} · ${fmtRange(d.check_in, d.check_out)}` }),
+  booking_completed: (d) => ({ icon: 'star', title: t('كيف كانت إقامتك؟', 'How was your stay?'), body: `${t('قيّم ', 'Rate ')}${nt(d)}` }),
+  listing_submitted: (d) => ({ icon: 'building', title: t('إعلان بانتظار المراجعة', 'Listing waiting for review'), body: nt(d) }),
+  listing_published: (d) => ({ icon: 'check', title: t('تم نشر إعلانك', 'Your listing is live'), body: nt(d) }),
+  listing_rejected: (d) => ({ icon: 'alert', title: t('إعلانك يحتاج تعديلاً', 'Your listing needs changes'), body: `${nt(d)}${why(d.reason)}` }),
 };
 
 export default async function notifications({ el, path }) {

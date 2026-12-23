@@ -7,13 +7,14 @@ import { session } from '../../lib/session.js';
 import { errorMessage } from '../../lib/errors.js';
 import { money, firstName } from '../../lib/format.js';
 import { t } from '../../lib/i18n.js';
+import { listingTitle, listingArea, nameL } from '../../lib/l10n.js';
 import { requestCard, bindRequestActions } from './bookings.js';
 
 export default async function dashboard({ el }) {
   const p = session.profile;
   render(el, html`
     <div class="page-head">
-      <div><h1>${t(`أهلاً ${firstName(p.full_name)} 👋`, `Hi ${firstName(p.full_name)} 👋`)}</h1><p>${t('هذه لوحة التحكم الخاصة بسكنك.', 'Here is how your places are doing.')}</p></div>
+      <div><h1>${t(`أهلاً ${nameL(firstName(p.full_name))} 👋`, `Hi ${nameL(firstName(p.full_name))} 👋`)}</h1><p>${t('هذه لوحة التحكم الخاصة بسكنك.', 'Here is how your places are doing.')}</p></div>
       <a class="btn btn-primary" href="#/owner/listings/new">${icon('plus')} ${t('إضافة سكن', 'Add a place')}</a>
     </div>
     <div id="body">${spinner()}</div>`);
@@ -50,7 +51,7 @@ export default async function dashboard({ el }) {
         <div class="section-title"><h2>${t('إعلانات تحتاج إجراءً منك', 'Listings that need you')}</h2></div>
         <div class="list">${attention.map((l) => html`
           <a class="list-item row-between" href="#/owner/listings/${l.id}/edit" style="text-decoration:none;color:inherit">
-            <span><strong>${l.title}</strong><br><span class="muted">${l.status === 'rejected' ? t('مرفوض – عدّله وأعد إرساله', 'Rejected – edit and resubmit') : t('مسودة – أكمل البيانات وأرسله للمراجعة', 'Draft – finish it and send for review')}</span></span>
+            <span><strong>${listingTitle(l)}</strong><br><span class="muted">${l.status === 'rejected' ? t('مرفوض – عدّله وأعد إرساله', 'Rejected – edit and resubmit') : t('مسودة – أكمل البيانات وأرسله للمراجعة', 'Draft – finish it and send for review')}</span></span>
             ${icon('chevronLeft')}
           </a>`)}</div>
       </section>` : ''}

@@ -1,7 +1,7 @@
 // Owner: incoming requests and stays.
 import { html, render, $ } from '../../lib/html.js';
 import { icon } from '../../ui/icons.js';
-import { spinner, empty, errorState, bookingBadge, avatar } from '../../ui/common.js';
+import { spinner, empty, errorState, bookingBadge, avatar, userText } from '../../ui/common.js';
 import { forOwner, respond } from '../../services/bookings.js';
 import { session } from '../../lib/session.js';
 import { errorMessage } from '../../lib/errors.js';
@@ -10,6 +10,7 @@ import { toastError, toastSuccess } from '../../ui/toast.js';
 import { refresh } from '../../lib/router.js';
 import { fmtRange, nightsLabel, money, timeLeft, timeAgo } from '../../lib/format.js';
 import { t } from '../../lib/i18n.js';
+import { listingTitle, listingArea, nameL } from '../../lib/l10n.js';
 
 const TABS = {
   requests: { label: t('طلبات جديدة', 'New requests'), match: (b) => b.status === 'requested' },
@@ -24,9 +25,9 @@ export function requestCard(b) {
       <div class="list-item-head">
         ${avatar(b.party?.display_name)}
         <div class="main">
-          <div class="row-between"><h3>${b.party?.display_name ?? t('طالب', 'Student')} · ${b.listing?.title}</h3>${bookingBadge(b.status)}</div>
+          <div class="row-between"><h3>${nameL(b.party?.display_name) || t('طالب', 'Student')} · ${listingTitle(b.listing)}</h3>${bookingBadge(b.status)}</div>
           <div class="muted">${fmtRange(b.check_in, b.check_out)} · ${nightsLabel(b.nights)} · ${b.guests} ${b.guests > 1 ? t('أشخاص', 'guests') : t('شخص', 'guest')} · <strong>${money(b.total)}</strong></div>
-          ${b.message ? html`<p class="mt-1 mb-0">“${b.message}”</p>` : ''}
+          ${b.message ? html`<p class="mt-1 mb-0">${userText(b.message)}</p>` : ''}
           <div class="tiny mt-1">${b.status === 'requested' ? html`${icon('clock', 'icon-sm')} ${timeLeft(b.expires_at)} ${t('للرد · ', 'to reply · ')}` : ''}${t('وصل ', 'received ')}${timeAgo(b.created_at)}</div>
         </div>
       </div>

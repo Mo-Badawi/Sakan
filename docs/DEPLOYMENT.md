@@ -71,6 +71,18 @@ Then **Authentication → Rate Limits** → emails per hour ≈ 100. Once you ow
 | Reset password | `recovery.html` | إعادة تعيين كلمة المرور في سكن | Reset your Sakan password |
 | Change email address | `email_change.html` | تأكيد تغيير البريد في سكن | Confirm your new Sakan email |
 
+**Sign in with Google** (optional; the "Continue with Google" button appears by itself once this is on)
+
+1. Open **console.cloud.google.com** with the Sakan Google account → create a project named *Sakan*.
+2. **APIs & Services → OAuth consent screen** (Google Auth Platform → Branding): app name `Sakan`, support email `housingsakan@gmail.com`, authorised domains `mo-badawi.github.io` and `supabase.co`. Audience: **External**, then **Publish app** (sign-in with name and email needs no Google review).
+3. **Clients → Create client → Web application**
+   - Authorised JavaScript origins: `https://mo-badawi.github.io`
+   - Authorised redirect URIs: `https://oimqcbiuchuajzbmnqga.supabase.co/auth/v1/callback`
+4. Copy the **Client ID** and **Client secret**. Paste them only into Supabase: **Authentication → Sign In / Providers → Google** → enable → paste → Save. (Never put the secret in the code or the repo.)
+5. Check **Authentication → URL Configuration** lists `https://mo-badawi.github.io/Sakan/` as Site URL and Redirect URL.
+
+A new Google account lands on *خطوة أخيرة / One more step* (`#/welcome`) to add a mobile number and choose student or owner. If someone already has an email account with the same Gmail address, Supabase links the two. Google's screen says "to continue to oimqcbiuchuajzbmnqga.supabase.co"; a custom auth domain (paid Supabase add-on) would show Sakan's own domain instead.
+
 ## 4. Create the first admin
 
 1. Open the deployed app and sign up normally with your own email.
@@ -129,6 +141,11 @@ Run these in **SQL Editor** (paste the whole file, Run) if they are not applied 
 | File | What it does | If you skip it |
 |---|---|---|
 | `20261223000100_english_names.sql` | English city names for universities, English names in listing cards | English mode shows university/city names in Arabic |
+| `20261224000100_listing_english_demo.sql` (after the one above) | Optional English title/area/description/rules for listings, sample-listing flag, sample listings can't be booked, English titles in notifications | The app fails to load listings (it now asks for these columns) |
+
+### Sample studios (optional)
+
+`supabase/demo/demo_studios.sql` adds 3 sample studios per university (24, in Arabic and English) so the app doesn't look empty while real owners join. They carry a *إعلان تجريبي / Sample listing* badge, appear after real listings and cannot be booked. Run it in the SQL Editor after the migrations above (running it again replaces them). Remove them all later with `supabase/demo/remove_demo_studios.sql`. Their pictures are illustrations in `assets/demo/` (`node scripts/make-demo-photos.mjs`).
 
 Never edit tables by hand in production. Create a new migration:
 

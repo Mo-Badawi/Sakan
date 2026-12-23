@@ -8,10 +8,13 @@ import { t } from '../lib/i18n.js';
 const LISTING_FIELDS = [
   'title', 'description', 'type', 'gender', 'university_id', 'area', 'distance_m', 'capacity',
   'price_night', 'price_week', 'min_nights', 'amenities', 'rules',
+  'title_en', 'area_en', 'description_en', 'rules_en',
 ];
 
 export function photoUrl(path) {
   if (!path) return null;
+  // Sample listings use pictures shipped with the app (assets/demo/).
+  if (path.startsWith('demo/')) return new URL(`assets/demo/${path.split('/').pop()}`, location.href).href;
   if (isPreview) return preview.photoUrl(path);
   return sb.storage.from(config.photoBucket).getPublicUrl(path).data.publicUrl;
 }
@@ -79,12 +82,24 @@ function pick(data) {
   return out;
 }
 
+// Until migration 20261224000100 is applied the English columns don't exist:
+// save without them instead of failing.
+async function saveListing(run, data) {
+  const res = await run(pick(data));
+  if (res.error && /_en\b|column/i.test(res.error.message || '')) {
+    const v1 = pick(data);
+    for (const k of Object.keys(v1)) if (k.endsWith('_en')) delete v1[k];
+    return unwrap(await run(v1));
+  }
+  return unwrap(res);
+}
+
 export async function createListing(ownerId, data, status = 'draft') {
-  return unwrap(await sb.from('listings').insert({ ...pick(data), owner_id: ownerId, status }).select().single());
+  return saveListing((row) => sb.from('listings').insert({ ...row, owner_id: ownerId, status }).select().single(), data);
 }
 
 export async function updateListing(id, data) {
-  return unwrap(await sb.from('listings').update(pick(data)).eq('id', id).select().single());
+  return saveListing((row) => sb.from('listings').update(row).eq('id', id).select().single(), data);
 }
 
 export async function setStatus(id, status, extra = {}) {

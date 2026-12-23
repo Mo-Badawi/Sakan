@@ -4,6 +4,7 @@ import { all } from '../../services/bookings.js';
 import { errorMessage } from '../../lib/errors.js';
 import { BOOKING_STATUS, fmtRange, nightsLabel, money, fmtDateTime } from '../../lib/format.js';
 import { t } from '../../lib/i18n.js';
+import { listingTitle, listingArea, nameL } from '../../lib/l10n.js';
 
 export default async function adminBookings({ el, query }) {
   const status = query.status in BOOKING_STATUS ? query.status : '';
@@ -20,7 +21,7 @@ export default async function adminBookings({ el, query }) {
       <div class="table-wrap"><table class="table">
         <thead><tr><th>${t('السكن', 'Place')}</th><th>${t('الطالب', 'Student')}</th><th>${t('التواريخ', 'Dates')}</th><th>${t('المبلغ', 'Amount')}</th><th>${t('العمولة', 'Commission')}</th><th>${t('الحالة', 'Status')}</th><th>${t('أُنشئ', 'Created')}</th><th></th></tr></thead>
         <tbody>${rows.map((b) => html`
-          <tr><td>${b.listing?.title ?? '—'}</td><td>${b.party?.display_name ?? '—'}</td>
+          <tr><td>${b.listing ? listingTitle(b.listing) : '—'}</td><td>${nameL(b.party?.display_name) || '—'}</td>
             <td>${fmtRange(b.check_in, b.check_out)} <span class="tiny">(${nightsLabel(b.nights)})</span></td>
             <td>${money(b.total)}</td><td>${money(b.commission_amount)}</td><td>${bookingBadge(b.status)}</td>
             <td class="tiny">${fmtDateTime(b.created_at)}</td><td><a href="#/bookings/${b.id}">${t('التفاصيل', 'Details')}</a></td></tr>`)}</tbody>

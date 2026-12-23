@@ -3,6 +3,7 @@ import { signIn } from '../services/auth.js';
 import { errorMessage } from '../lib/errors.js';
 import { errorState } from '../ui/common.js';
 import { t } from '../lib/i18n.js';
+import { mountGoogle } from '../ui/google.js';
 
 export default function login({ el, query }) {
   const next = query.next ? `?next=${encodeURIComponent(query.next)}` : '';
@@ -10,6 +11,7 @@ export default function login({ el, query }) {
     <div class="card auth-card">
       <h1>${t('تسجيل الدخول', 'Log in')}</h1>
       <p class="muted">${t('أهلاً بعودتك إلى سكن.', 'Welcome back to Sakan.')}</p>
+      <div id="google-slot"></div>
       <form class="form" id="login-form" novalidate>
         <div id="form-error"></div>
         <div class="field">
@@ -27,6 +29,8 @@ export default function login({ el, query }) {
         </div>
       </form>
     </div>`);
+
+  mountGoogle($('#google-slot', el), { next: query.next || null });
 
   $('#login-form', el).addEventListener('submit', async (e) => {
     e.preventDefault();

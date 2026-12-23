@@ -6,6 +6,7 @@ import { errorMessage } from '../lib/errors.js';
 import { errorState } from '../ui/common.js';
 import { uniName } from '../lib/format.js';
 import { t } from '../lib/i18n.js';
+import { mountGoogle } from '../ui/google.js';
 
 export const PHONE_RE = /^\+?[0-9]{9,15}$/;
 export const cleanPhone = (v) => String(v || '').replace(/[^0-9+]/g, '');
@@ -34,6 +35,7 @@ export default async function signup({ el, query }) {
             </label>
           </div>
         </fieldset>
+        <div id="google-slot"></div>
         <div class="field">
           <label for="full_name">${t('الاسم الكامل', 'Full name')}</label>
           <input id="full_name" name="full_name" class="input" autocomplete="name" required maxlength="80">
@@ -66,6 +68,9 @@ export default async function signup({ el, query }) {
     </div>`);
 
   const form = $('#signup-form', el);
+  mountGoogle($('#google-slot', el), {
+    signup: true, next: query.next || null, getRole: () => form.querySelector('[name=role]:checked')?.value || 'student',
+  });
   form.addEventListener('change', (e) => {
     if (e.target.name === 'role') $('#uni-label', el).textContent = e.target.value === 'owner' ? t('أقرب جامعة لسكنك', 'Nearest university to your place') : t('جامعتك', 'Your university');
   });

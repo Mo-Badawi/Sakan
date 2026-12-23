@@ -9,6 +9,7 @@ import { toastError, toastSuccess } from '../../ui/toast.js';
 import { refresh } from '../../lib/router.js';
 import { money, LISTING_STATUS, LISTING_TYPES, GENDERS, timeAgo, cardCity } from '../../lib/format.js';
 import { t } from '../../lib/i18n.js';
+import { listingTitle, listingArea, nameL } from '../../lib/l10n.js';
 
 export default async function adminListingsPage({ el, query }) {
   const status = query.status in LISTING_STATUS ? query.status : 'pending';
@@ -29,9 +30,9 @@ export default async function adminListingsPage({ el, query }) {
         <div class="list-item-head">
           <div class="thumb">${photo(photoUrl(l.cover_path))}</div>
           <div class="main">
-            <div class="row-between"><h3>${l.title}</h3>${listingBadge(l.status)}</div>
-            <div class="muted">${LISTING_TYPES[l.type]} · ${GENDERS[l.gender]} · ${l.area}${t('، ', ', ')}${cardCity(l)} · ${money(l.price_night)}${t('/ليلة', '/night')}</div>
-            <div class="tiny">${t('المالك: ', 'Owner: ')}${l.owner_name} ${l.owner_verified ? t('· موثّق', '· verified') : t('· غير موثّق', '· not verified')}${t(' · آخر تحديث ', ' · updated ')}${timeAgo(l.updated_at)}</div>
+            <div class="row-between"><h3>${listingTitle(l)}</h3>${listingBadge(l.status)}</div>
+            <div class="muted">${LISTING_TYPES[l.type]} · ${GENDERS[l.gender]} · ${listingArea(l)}${t('، ', ', ')}${cardCity(l)} · ${money(l.price_night)}${t('/ليلة', '/night')}</div>
+            <div class="tiny">${t('المالك: ', 'Owner: ')}${nameL(l.owner_name)} ${l.owner_verified ? t('· موثّق', '· verified') : t('· غير موثّق', '· not verified')}${t(' · آخر تحديث ', ' · updated ')}${timeAgo(l.updated_at)}</div>
           </div>
         </div>
         <div class="actions">

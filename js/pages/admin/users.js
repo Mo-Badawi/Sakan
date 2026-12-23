@@ -9,6 +9,7 @@ import { confirmDialog } from '../../ui/modal.js';
 import { toastError, toastSuccess } from '../../ui/toast.js';
 import { ROLES, fmtDateTime, whatsappLink } from '../../lib/format.js';
 import { t } from '../../lib/i18n.js';
+import { nameL } from '../../lib/l10n.js';
 
 export default async function adminUsers({ el, query }) {
   render(el, html`<div class="page-head"><h1>${t('المستخدمون', 'Users')}</h1></div><div id="body">${spinner()}</div>`);
@@ -35,11 +36,11 @@ export default async function adminUsers({ el, query }) {
           <thead><tr><th>${t('الاسم', 'Name')}</th><th>${t('البريد', 'Email')}</th><th>${t('الهاتف', 'Phone')}</th><th>${t('الدور', 'Role')}</th><th>${t('إعلانات', 'Listings')}</th><th>${t('التوثيق', 'Verification')}</th><th>${t('التسجيل', 'Joined')}</th></tr></thead>
           <tbody>${list.map((u) => html`
             <tr data-user="${u.id}">
-              <td><strong>${u.full_name || '—'}</strong></td>
+              <td><strong>${nameL(u.full_name) || '—'}</strong></td>
               <td><span class="ltr">${u.email}</span></td>
               <td>${u.phone ? html`<a href="${whatsappLink(u.phone)}" target="_blank" rel="noopener" class="ltr">${u.phone}</a>` : '—'}</td>
               <td>
-                <select class="select" data-role="${u.id}" style="min-height:34px;width:auto" ${u.id === session.user.id ? 'disabled' : ''} aria-label="${t(`دور ${u.full_name}`, `Role of ${u.full_name}`)}">
+                <select class="select" data-role="${u.id}" style="min-height:34px;width:auto" ${u.id === session.user.id ? 'disabled' : ''} aria-label="${t(`دور ${nameL(u.full_name)}`, `Role of ${nameL(u.full_name)}`)}">
                   ${Object.entries(ROLES).map(([k, r]) => html`<option value="${k}" ${u.role === k ? 'selected' : ''}>${r}</option>`)}
                 </select>
               </td>
@@ -60,7 +61,7 @@ export default async function adminUsers({ el, query }) {
     if (!id) return;
     const u = rows.find((x) => x.id === id);
     const role = e.target.value;
-    if (!(await confirmDialog({ title: t(`${t('تغيير', 'Change')} دور ${u.full_name} إلى "${ROLES[role]}"؟`, `Change ${u.full_name}'s role to "${ROLES[role]}"?`), body: role === 'admin' ? t('سيحصل على صلاحيات الإدارة الكاملة.', 'They will get full admin rights.') : '', confirm: t('تغيير', 'Change') }))) {
+    if (!(await confirmDialog({ title: t(`${t('تغيير', 'Change')} دور ${nameL(u.full_name)} إلى "${ROLES[role]}"؟`, `Change ${nameL(u.full_name)}'s role to "${ROLES[role]}"?`), body: role === 'admin' ? t('سيحصل على صلاحيات الإدارة الكاملة.', 'They will get full admin rights.') : '', confirm: t('تغيير', 'Change') }))) {
       e.target.value = u.role;
       return;
     }

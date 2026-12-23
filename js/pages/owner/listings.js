@@ -10,6 +10,7 @@ import { toastError, toastSuccess } from '../../ui/toast.js';
 import { refresh } from '../../lib/router.js';
 import { money, LISTING_TYPES } from '../../lib/format.js';
 import { t } from '../../lib/i18n.js';
+import { listingTitle, listingArea, nameL } from '../../lib/l10n.js';
 
 export default async function ownerListings({ el }) {
   render(el, html`
@@ -23,8 +24,8 @@ export default async function ownerListings({ el }) {
       <div class="list-item-head">
         <div class="thumb">${photo(photoUrl(l.cover_path))}</div>
         <div class="main">
-          <div class="row-between"><h3>${l.title}</h3>${listingBadge(l.status)}</div>
-          <div class="muted">${LISTING_TYPES[l.type]} · ${l.area} · ${money(l.price_night)}${t(' / ليلة', ' / night')}</div>
+          <div class="row-between"><h3>${listingTitle(l)}</h3>${listingBadge(l.status)}</div>
+          <div class="muted">${LISTING_TYPES[l.type]} · ${listingArea(l)} · ${money(l.price_night)}${t(' / ليلة', ' / night')}</div>
           ${l.status === 'pending' ? html`<div class="tiny">${t('يراجعه فريق سكن عادةً خلال يوم عمل.', 'The Sakan team usually reviews it within one working day.')}</div>` : ''}
         </div>
       </div>

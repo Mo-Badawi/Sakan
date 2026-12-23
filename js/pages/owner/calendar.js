@@ -1,7 +1,7 @@
 // Owner: see booked nights and close dates (holidays, family visits, maintenance).
 import { html, render, $ } from '../../lib/html.js';
 import { icon } from '../../ui/icons.js';
-import { spinner, empty, errorState, backLink } from '../../ui/common.js';
+import { spinner, empty, errorState, backLink, userText } from '../../ui/common.js';
 import { createCalendar } from '../../ui/calendar.js';
 import { getListingForEdit, getUnavailable, getBlocks, addBlock, removeBlock } from '../../services/listings.js';
 import { forListing } from '../../services/bookings.js';
@@ -10,6 +10,7 @@ import { toastError, toastSuccess } from '../../ui/toast.js';
 import { fmtRange, nightsBetween, nightsLabel } from '../../lib/format.js';
 import { session } from '../../lib/session.js';
 import { t } from '../../lib/i18n.js';
+import { listingTitle, listingArea, nameL } from '../../lib/l10n.js';
 
 export default async function ownerCalendar({ el, params }) {
   render(el, spinner());
@@ -19,7 +20,7 @@ export default async function ownerCalendar({ el, params }) {
 
   render(el, html`
     ${backLink(session.is('admin') ? '#/admin/listings' : '#/owner/listings', t('إعلاناتي', 'My listings'))}
-    <div class="page-head"><div><h1>${t('تقويم: ', 'Calendar: ')}${listing.title}</h1><p>${t('اختر فترة لإغلاقها أمام الحجوزات، مثل العطلة أو زيارة العائلة.', 'Pick a period to close for bookings, such as a holiday or a family visit.')}</p></div></div>
+    <div class="page-head"><div><h1>${t('تقويم: ', 'Calendar: ')}${listingTitle(listing)}</h1><p>${t('اختر فترة لإغلاقها أمام الحجوزات، مثل العطلة أو زيارة العائلة.', 'Pick a period to close for bookings, such as a holiday or a family visit.')}</p></div></div>
     <div class="split">
       <div class="card" id="cal"></div>
       <aside class="stack">
@@ -52,7 +53,7 @@ export default async function ownerCalendar({ el, params }) {
     render($('#blocks', el), html`
       <h3>${t('الأيام المغلقة', 'Closed days')}</h3>
       ${blocks.length ? html`<div class="list">${blocks.map((b) => html`
-        <div class="row-between"><span>${fmtRange(b.start_date, b.end_date)}${b.note ? html` <span class="tiny">· ${b.note}</span>` : ''}</span>
+        <div class="row-between"><span>${fmtRange(b.start_date, b.end_date)}${b.note ? html` <span class="tiny">· ${userText(b.note)}</span>` : ''}</span>
           <button class="btn btn-ghost btn-sm" data-unblock="${b.id}">${t('فتح', 'Reopen')}</button></div>`)}</div>`
         : html`<p class="muted mb-0">${t('لا توجد أيام مغلقة.', 'No closed days.')}</p>`}`);
     const upcoming = bookings.filter((b) => b.status !== 'requested');

@@ -1,7 +1,7 @@
 // Booking detail: what & when first, then what happens next, contact, price.
 import { html, render, $ } from '../lib/html.js';
 import { icon } from '../ui/icons.js';
-import { spinner, empty, bookingBadge, photo, backLink, stars, celebrate } from '../ui/common.js';
+import { spinner, empty, bookingBadge, photo, backLink, stars, celebrate, userText } from '../ui/common.js';
 import { get, cancel, respond, party, addReview } from '../services/bookings.js';
 import { photoUrl } from '../services/listings.js';
 import { session } from '../lib/session.js';
@@ -10,6 +10,7 @@ import { confirmDialog, promptDialog } from '../ui/modal.js';
 import { toastError, toastSuccess } from '../ui/toast.js';
 import { refresh } from '../lib/router.js';
 import { t } from '../lib/i18n.js';
+import { listingTitle, listingArea, nameL } from '../lib/l10n.js';
 import { fmtDate, fmtDateTime, nightsLabel, money, timeLeft, whatsappLink, today, ROLES } from '../lib/format.js';
 
 export default async function booking({ el, params, query }) {
@@ -34,8 +35,8 @@ export default async function booking({ el, params, query }) {
     || (b.status === 'accepted' && (b.check_in > today() || isAdmin));
   const canReview = asStudent && b.status === 'completed' && !b.review;
   const wa = other?.phone ? whatsappLink(other.phone, t(
-    `مرحباً، بخصوص حجز "${b.listing?.title}" على سكن (${b.check_in} إلى ${b.check_out})`,
-    `Hello, about the Sakan booking "${b.listing?.title}" (${b.check_in} to ${b.check_out})`)) : null;
+    `مرحباً، بخصوص حجز "${listingTitle(b.listing)}" على سكن (${b.check_in} إلى ${b.check_out})`,
+    `Hello, about the Sakan booking "${listingTitle(b.listing)}" (${b.check_in} to ${b.check_out})`)) : null;
   const justSent = query.sent === '1' && asStudent && b.status === 'requested';
   if (query.sent) history.replaceState(null, '', `#/bookings/${b.id}`); // celebrate once
 
@@ -60,15 +61,15 @@ export default async function booking({ el, params, query }) {
         ? t('تم تأكيد حجزك! تواصل مع المالك لترتيب موعد الوصول، وادفع له عند الوصول.', 'Your booking is confirmed! Contact the owner to arrange your arrival, and pay them when you arrive.')
         : t('الحجز مؤكَّد. تواصل مع الطالب لترتيب الوصول.', 'Booking confirmed. Contact the student to arrange arrival.')}</div></div>`;
     }
-    if (b.status === 'declined' && b.decline_reason) return html`<div class="alert alert-error">${icon('info')}<div>${t('سبب الرفض:', 'Reason:')} ${reasonText(b.decline_reason)}</div></div>`;
-    if (b.status === 'cancelled' && b.cancel_reason) return html`<div class="alert alert-error">${icon('info')}<div>${t('سبب الإلغاء:', 'Cancellation reason:')} ${b.cancel_reason}</div></div>`;
+    if (b.status === 'declined' && b.decline_reason) return html`<div class="alert alert-error">${icon('info')}<div>${t('سبب الرفض:', 'Reason:')} ${userText(reasonText(b.decline_reason))}</div></div>`;
+    if (b.status === 'cancelled' && b.cancel_reason) return html`<div class="alert alert-error">${icon('info')}<div>${t('سبب الإلغاء:', 'Cancellation reason:')} ${userText(reasonText(b.cancel_reason))}</div></div>`;
     return '';
   };
 
   render(el, html`
     ${back}
     <div class="page-head">
-      <div><h1>${b.listing?.title ?? t('حجز', 'Booking')}</h1><p>${t('رقم الحجز', 'Booking no.')} <span class="ltr">${b.id.slice(0, 8).toUpperCase()}</span></p></div>
+      <div><h1>${b.listing ? listingTitle(b.listing) : t('حجز', 'Booking')}</h1><p>${t('رقم الحجز', 'Booking no.')} <span class="ltr">${b.id.slice(0, 8).toUpperCase()}</span></p></div>
       ${bookingBadge(b.status)}
     </div>
 
@@ -95,7 +96,7 @@ export default async function booking({ el, params, query }) {
         <div class="card">
           <a href="#/listing/${b.listing_id}" class="booking-row" style="margin-bottom:12px">
             <div class="thumb">${photo(photoUrl(b.cover_path))}</div>
-            <div><h3>${b.listing?.title}</h3><div class="meta">${icon('pin', 'icon-sm')} ${b.listing?.area}</div>
+            <div><h3>${listingTitle(b.listing)}</h3><div class="meta">${icon('pin', 'icon-sm')} ${listingArea(b.listing)}</div>
               <div class="tiny">${t('عرض الإعلان', 'View listing')} ${icon('chevronLeft', 'icon-sm')}</div></div>
           </a>
           <div class="stay-dates">
@@ -104,12 +105,12 @@ export default async function booking({ el, params, query }) {
             <div><small>${t('المغادرة', 'Check-out')}</small><strong>${fmtDate(b.check_out)}</strong></div>
           </div>
           <p class="tiny mt-1 mb-0">${icon('users', 'icon-sm')} ${t('عدد الأشخاص:', 'Guests:')} ${b.guests}</p>
-          ${b.message ? html`<hr class="divider"><div class="label">${t('رسالة الطالب', "Student's message")}</div><p class="prose mb-0">${b.message}</p>` : ''}
+          ${b.message ? html`<hr class="divider"><div class="label">${t('رسالة الطالب', "Student's message")}</div><p class="prose mb-0">${userText(b.message)}</p>` : ''}
         </div>
 
         <div class="card">
           <h3>${asOwner ? t('الطالب', 'Student') : t('المالك', 'Owner')}</h3>
-          <p class="mb-1"><strong>${other?.full_name || '—'}</strong> ${other?.verified ? html`<span class="badge badge-primary">${t('موثّق', 'Verified')}</span>` : ''}</p>
+          <p class="mb-1"><strong>${nameL(other?.full_name) || '—'}</strong> ${other?.verified ? html`<span class="badge badge-primary">${t('موثّق', 'Verified')}</span>` : ''}</p>
           ${other?.phone ? html`
             <div class="contact-btns">
               <a class="btn btn-whatsapp" href="${wa}" target="_blank" rel="noopener">${icon('whatsapp')} ${t('واتساب', 'WhatsApp')}</a>
@@ -117,7 +118,7 @@ export default async function booking({ el, params, query }) {
             </div>` : html`<p class="tiny mb-0">${icon('info', 'icon-sm')} ${t('يظهر رقم الهاتف بعد قبول الحجز.', 'The phone number appears once the booking is accepted.')}</p>`}
         </div>
 
-        ${b.review ? html`<div class="card"><h3>${t('تقييمك', 'Your review')}</h3><div class="stars" style="color:var(--accent);font-size:1.25rem">${stars(b.review.rating)}</div>${b.review.comment ? html`<p class="mb-0">${b.review.comment}</p>` : ''}</div>` : ''}
+        ${b.review ? html`<div class="card"><h3>${t('تقييمك', 'Your review')}</h3><div class="stars" style="color:var(--accent);font-size:1.25rem">${stars(b.review.rating)}</div>${b.review.comment ? html`<p class="mb-0">${userText(b.review.comment)}</p>` : ''}</div>` : ''}
         ${canReview ? html`
           <form class="card form" id="review-form">
             <h3 class="mb-0">${t('كيف كانت إقامتك؟', 'How was your stay?')}</h3>

@@ -141,7 +141,9 @@ export function firstName(name) {
 export function initials(name) {
   const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
   if (!parts.length) return '?';
-  return parts.slice(0, 2).map((p) => p[0]).join('');
+  // Arabic letters don't read well as two initials: use one (the name after "أبو"/"أم").
+  if (/[\u0600-\u06FF]/.test(parts[0])) return (['أبو', 'ابو', 'أم', 'ام'].includes(parts[0]) && parts[1] ? parts[1] : parts[0])[0];
+  return parts.slice(0, 2).map((p) => p[0].toUpperCase()).join('');
 }
 
 /** Palestinian mobile numbers (059/056) → +970; other 05x → +972. */

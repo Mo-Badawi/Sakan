@@ -22,8 +22,10 @@ js/services/*                  the ONLY code that talks to Supabase
 js/pages/{owner,admin}/*       one module per screen
 supabase/migrations/*.sql      schema → logic (RPCs, triggers) → security (RLS) → storage
 scripts/seed.mjs               local demo data (refuses non-local URLs)
-tests/api/                     node:test security suite (32 tests)
-tests/e2e/                     Playwright suite (29 tests: desktop, @mobile, @preview)
+tests/api/                     node:test security suite (36 tests)
+tests/e2e/                     Playwright suite (34 tests: desktop, @mobile, @preview)
+supabase/demo/                 optional sample studios (is_demo, not bookable) + removal script
+assets/demo/                   sample-studio illustrations (scripts/make-demo-photos.mjs)
 docs/WORKFLOWS.md              why the workflows are designed this way
 docs/DEPLOYMENT.md             Supabase + GitHub Pages go-live steps
 preview/                       demo data for preview mode (js/services/preview.js), used while js/config.js has no production DB
@@ -43,6 +45,7 @@ Test: `npm test` (needs the local Supabase stack running; Docker required).
 7. Schema changes = **new migration file**, never edits to applied migrations once deployed.
 8. **Grant privileges explicitly.** Production Supabase does not give `anon`/`authenticated` access to new tables automatically; `*_explicit_grants.sql` makes local behave the same. A new table or view needs its own `grant` statements (plus RLS) in its migration, or the API returns "permission denied".
 9. **Every UI string is bilingual:** `t('عربي', 'English')` from `js/lib/i18n.js`, the two side by side at the call site. Don't name a local variable `t`. Data with two names uses the helpers in `format.js` (`uniName`, `uniCity`, `cardUniName`, `cardCity`); `pick()` falls back to Arabic. The language is fixed per page load (switching saves `sakan.lang` and reloads); Arabic is the default. Directional icons (chevrons, arrows) get the `icon-dir` class and flip in LTR.
+   **Each language shows only its own script**, also for typed data (`js/lib/l10n.js`): listing text via `listingTitle` / `listingArea` / `listingText` (owner's `*_en` fields, else a title built from type + university); names of people and places via `nameL` (transliteration, dictionary first); free text (reviews, messages, reasons) via `userText()` in `ui/common.js`, which hides other-language text behind "Show text". Never print `title`, `area`, a name or a message directly. Exceptions: the language button's own name (العربية / English) and the brand name "Google" (Google's brand rules). `tests/e2e/language-google-demo.spec.js` checks this.
 10. **Colours come from tokens.** Never hard-code `#fff` or a hex in components: use `--on-primary`, `--on-accent`, `--glass`, `--ink-*` etc. so `[data-theme="dark"]` in `tokens.css` can override them. Theme choice is `sakan.theme` = light | dark | system.
 
 ## Design system (keep consistent)
@@ -75,6 +78,7 @@ Rounded cards (14–18px), soft shadows. Mobile: bottom tab bar; ≥900px: top n
 
 ## Known limitations / next steps
 
+0. Sign-in: email + password, or Google (Supabase OAuth, PKCE). The Google button shows only when `/auth/v1/settings` reports Google on. New Google accounts finish on `#/welcome` (phone, role). Setup steps in `docs/DEPLOYMENT.md`.
 1. Notifications are in-app only. Next: email or WhatsApp for "new request" (owners have 24h). Option: Supabase Edge Function + Resend, or a database webhook.
 2. No online payment (no Stripe in Palestine); commission collected manually via Admin → العمولات.
 3. No map view, no in-app chat before booking (contact via WhatsApp after acceptance).

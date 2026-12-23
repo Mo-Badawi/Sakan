@@ -695,3 +695,24 @@ body { transition: background-color .25s ease, color .25s ease; }
 
 .booking-box { padding: 20px; }
 @media (max-width: 899px) { .split > aside.sticky { margin-top: 4px; } }
+
+/* ---------------------------------------------------------------- sample listings + other-language text */
+.badge-demo { background: var(--blue-pale); color: var(--ink-info); }
+.listing-card .badges .badge-demo { background: var(--glass); color: var(--text); backdrop-filter: blur(6px); }
+.orig-btn { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px dashed var(--border); border-radius: 999px;
+  background: var(--surface); color: var(--text-2); font: inherit; font-size: var(--fs-sm); cursor: pointer; }
+.orig-btn:hover { color: var(--primary); border-color: var(--primary); }
+.orig-text { white-space: pre-line; }
+.lang-version summary { list-style: none; cursor: pointer; display: grid; gap: 4px; }
+.lang-version summary::-webkit-details-marker { display: none; }
+.lang-version summary h3 { display: flex; align-items: center; gap: 8px; }
+.lang-version summary h3::after { content: ''; margin-inline-start: auto; width: 9px; height: 9px; border-inline-end: 2px solid var(--text-3); border-bottom: 2px solid var(--text-3); transform: rotate(45deg); transition: transform .2s; }
+.lang-version[open] summary h3::after { transform: rotate(-135deg); }
+.lang-version[open] summary { margin-bottom: 6px; }
+
+/* ---------------------------------------------------------------- Google sign-in */
+.btn-google { gap: 10px; background: var(--white); color: var(--text); border: 1.5px solid var(--border); }
+.btn-google:hover { background: var(--surface); }
+.or-divider { display: flex; align-items: center; gap: 12px; margin: 16px 0 4px; color: var(--text-3); font-size: var(--fs-sm); }
+.or-divider::before, .or-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+#google-slot:empty { display: none; }

@@ -1,7 +1,8 @@
 // Listing detail + booking request.
 import { html, render, $ } from '../lib/html.js';
 import { icon } from '../ui/icons.js';
-import { spinner, empty, rating, avatar, photo, verifiedBadge, listingBadge, backLink, stars } from '../ui/common.js';
+import { spinner, empty, rating, avatar, photo, verifiedBadge, listingBadge, backLink, stars, userText, demoBadge } from '../ui/common.js';
+import { listingTitle, listingArea, listingText, nameL } from '../lib/l10n.js';
 import { createCalendar } from '../ui/calendar.js';
 import { getListing, getUnavailable, getReviews, photoUrl, approve, reject } from '../services/listings.js';
 import { request } from '../services/bookings.js';
@@ -17,6 +18,11 @@ import {
   money, fmtDate, today, nightsBetween, nightsLabel, calcTotal, distanceLabel, timeAgo,
   AMENITIES, GENDERS, LISTING_TYPES, uniName, uniCity,
 } from '../lib/format.js';
+
+function textSection(title, { text, original }) {
+  if (!text && !original) return '';
+  return html`<section class="detail-section"><h2>${title}</h2><p class="prose mb-0">${text || userText(original)}</p></section>`;
+}
 
 export default async function listingPage({ el, params, query }) {
   render(el, spinner());
@@ -38,7 +44,7 @@ export default async function listingPage({ el, params, query }) {
 
   const isOwner = session.user?.id === listing.owner_id;
   const isAdmin = session.is('admin');
-  const canBook = listing.status === 'published' && !isOwner;
+  const canBook = listing.status === 'published' && !isOwner && !listing.is_demo;
   const state = {
     start: query.in && query.in >= today() ? query.in : null,
     end: query.out || null,
@@ -53,7 +59,7 @@ export default async function listingPage({ el, params, query }) {
     ${listing.status !== 'published' ? html`
       <div class="alert alert-warn mb-2" role="status">${icon('info')}
         <div>${t('هذا الإعلان', 'This listing is')} ${listingBadge(listing.status)} ${t('ولا يظهر للطلاب حالياً.', 'and is not visible to students.')}
-          ${listing.status === 'rejected' && listing.rejection_reason ? html`<br>${t('سبب الرفض:', 'Reason:')} ${listing.rejection_reason}` : ''}</div>
+          ${listing.status === 'rejected' && listing.rejection_reason ? html`<br>${t('سبب الرفض:', 'Reason:')} ${userText(listing.rejection_reason)}` : ''}</div>
       </div>` : ''}
     ${isAdmin && listing.status === 'pending' ? html`
       <div class="card mb-2 row-between" id="moderation">
@@ -78,9 +84,10 @@ export default async function listingPage({ el, params, query }) {
     <div class="split">
       <div>
         <div class="detail-title">
-          <h1>${listing.title}</h1>
+          ${listing.is_demo ? html`<div class="mb-1">${demoBadge()}</div>` : ''}
+          <h1>${listingTitle(listing)}</h1>
           <div class="facts">
-            <span>${icon('pin', 'icon-sm')} ${listing.area}${t('، ', ', ')}${uniCity(listing.university)}</span>
+            <span>${icon('pin', 'icon-sm')} ${listingArea(listing)}${t('، ', ', ')}${uniCity(listing.university)}</span>
             <span>${icon('building', 'icon-sm')} ${uniName(listing.university)}${listing.distance_m != null ? html` · ${distanceLabel(listing.distance_m)}` : ''}</span>
             <span>${rating(listing.rating_avg, listing.rating_count)}</span>
           </div>
@@ -96,20 +103,20 @@ export default async function listingPage({ el, params, query }) {
         <div class="host-card">
           ${avatar(listing.owner?.display_name, 'avatar-lg')}
           <div class="host-text">
-            <strong>${t('المالك:', 'Hosted by')} ${listing.owner?.display_name || '—'}</strong>
+            <strong>${t('المالك:', 'Hosted by')} ${nameL(listing.owner?.display_name) || '—'}</strong>
             <small>${t('على سكن منذ', 'On Sakan since')} ${listing.owner ? new Date(listing.owner.created_at).getFullYear() : ''}</small>
           </div>
           ${listing.owner?.verified ? verifiedBadge() : ''}
         </div>
 
-        ${listing.description ? html`<section class="detail-section"><h2>${t('عن السكن', 'About this place')}</h2><p class="prose mb-0">${listing.description}</p></section>` : ''}
+        ${textSection(t('عن السكن', 'About this place'), listingText(listing, 'description'))}
 
         ${listing.amenities.length ? html`
           <section class="detail-section"><h2>${t('المرافق', 'Amenities')}</h2>
             <div class="amenities">${listing.amenities.map((a) => html`<div class="amenity"><span class="amenity-icon">${icon(AMENITIES[a]?.icon)}</span>${AMENITIES[a]?.label ?? a}</div>`)}</div>
           </section>` : ''}
 
-        ${listing.rules ? html`<section class="detail-section"><h2>${t('قواعد السكن', 'House rules')}</h2><p class="prose mb-0">${listing.rules}</p></section>` : ''}
+        ${textSection(t('قواعد السكن', 'House rules'), listingText(listing, 'rules'))}
 
         <section class="detail-section" id="dates">
           <h2>${t('التوفّر', 'Availability')}</h2>
@@ -127,9 +134,9 @@ export default async function listingPage({ el, params, query }) {
       <h2>${t('التقييمات', 'Reviews')} ${listing.rating_count ? html`<span class="rating">${icon('star', 'icon-fill')} ${Number(listing.rating_avg).toFixed(1)} <span class="tiny">(${listing.rating_count})</span></span>` : ''}</h2>
       ${reviews.length ? html`<div class="reviews-grid">${reviews.map((r) => html`
         <div class="review">
-          <div class="review-head">${avatar(r.author)}<div><strong>${r.author}</strong><span class="tiny">${timeAgo(r.created_at)}</span></div>
+          <div class="review-head">${avatar(r.author)}<div><strong>${nameL(r.author)}</strong><span class="tiny">${timeAgo(r.created_at)}</span></div>
             <div class="stars" aria-label="${t(`${r.rating} من 5`, `${r.rating} out of 5`)}">${stars(r.rating)}</div></div>
-          ${r.comment ? html`<p class="mb-0">${r.comment}</p>` : ''}
+          ${r.comment ? html`<p class="mb-0">${userText(r.comment)}</p>` : ''}
         </div>`)}</div>` : html`<p class="muted mb-0">${t('لا توجد تقييمات بعد. التقييم متاح فقط لمن أقام في السكن.', 'No reviews yet. Only guests who stayed here can leave one.')}</p>`}
     </section>
 
@@ -151,6 +158,10 @@ export default async function listingPage({ el, params, query }) {
     let action;
     if (isOwner) {
       action = html`<a class="btn btn-secondary btn-block" href="#/owner/listings/${listing.id}/edit">${icon('edit')} ${t('تعديل إعلانك', 'Edit your listing')}</a>`;
+    } else if (listing.is_demo) {
+      action = html`<div class="alert alert-info mb-0" id="demo-note">${icon('sparkle')}
+        <div><strong>${t('هذا إعلان تجريبي', 'This is a sample listing')}</strong><br>${t('يوضّح لك شكل السكنات على سكن، ولا يمكن حجزه. تصفّح السكنات الحقيقية من الصفحة الرئيسية.', 'It shows what places on Sakan look like and can\'t be booked. Browse real places on the home page.')}</div></div>
+        <a class="btn btn-secondary btn-block" href="#/">${t('تصفّح السكنات', 'Browse places')}</a>`;
     } else if (!canBook) {
       action = html`<p class="muted text-center mb-0">${t('الحجز غير متاح لهذا الإعلان حالياً.', 'Booking is not available for this listing right now.')}</p>`;
     } else if (!session.signedIn) {

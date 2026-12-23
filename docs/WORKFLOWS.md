@@ -32,6 +32,8 @@ Why the owner needs their own account (instead of you managing it forever): book
 | **Owner** (مالك سكن) | Chosen at sign-up, or a student upgrades from *حسابي* | Create/edit listings, upload photos, close dates, accept/decline requests, see earnings and commission due |
 | **Admin** (مشرف) | **Only** promoted by another admin (or via SQL for the first one) | Everything: moderation, verification, users, all bookings, commissions, settings |
 
+Accounts can be created with email + password or with Google. Google gives a name and email but no phone, so a new Google account first sees a short *One more step* page (mobile number, student or owner) before it can book or list.
+
 Rules enforced in the database (`private.guard_profile`): nobody can make themselves admin, and nobody can mark themselves verified. A student may upgrade to owner by themselves; everything else needs an admin.
 
 ---

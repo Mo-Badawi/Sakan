@@ -28,8 +28,11 @@ Sakan is a working MVP: real accounts, a real database, photo uploads, a moderat
 - Owner's phone and WhatsApp unlock once the request is accepted
 - My bookings (upcoming, past, cancelled), cancel, review a completed stay, favorites, notifications
 
+- Sign up with email or **Google** (new Google accounts add their mobile number in one short step)
+- Arabic or English (each version shows only its own script: English titles from the owner, names spelled in the other alphabet, other text behind "Show text"), light/dark/system theme
+
 **Owners**
-- Self-service sign-up; add listings with photos (resized in the browser), set a nightly and weekly price, minimum nights, amenities and rules
+- Self-service sign-up; add listings with photos, with an optional English version of the title, area, description and rules, (resized in the browser), set a nightly and weekly price, minimum nights, amenities and rules
 - Submit for review → admin approves or rejects with a reason → fix and resubmit
 - Accept or decline requests (overlapping requests are auto-declined on accept); close dates in a calendar; pause a listing
 - Dashboard: open requests, upcoming stays, monthly income, commission due
@@ -37,6 +40,7 @@ Sakan is a working MVP: real accounts, a real database, photo uploads, a moderat
 **Admins**
 - Moderation queue; verify owners (badge + ranked first); manage roles
 - Create listings **on behalf of** owners (concierge onboarding)
+- Optional sample studios (3 per university) that can't be booked: `supabase/demo/demo_studios.sql`
 - All bookings; commission owed per owner with a "collected" action; platform settings (commission %, response window…)
 
 **Why these workflows?** See **[docs/WORKFLOWS.md](docs/WORKFLOWS.md)**: owner self-service with admin approval, request-to-book, contact after acceptance, pay-on-arrival with monthly commission collection.
@@ -87,8 +91,8 @@ Local emails (sign-up confirmation, password reset) arrive in Mailpit: http://12
 ## Tests
 
 ```bash
-npm run test:api     # 32 API & security tests: roles, RLS isolation, moderation, pricing, double booking, storage
-npm run test:e2e     # 29 Playwright tests: every user journey in a real browser (desktop + mobile), in both languages and themes
+npm run test:api     # 36 API & security tests: roles, RLS isolation, moderation, pricing, double booking, storage
+npm run test:e2e     # 34 Playwright tests: every user journey in a real browser (desktop + mobile), in both languages and themes
 npm test             # both
 ```
 

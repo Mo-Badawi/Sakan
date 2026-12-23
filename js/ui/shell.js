@@ -6,6 +6,7 @@ import { avatar } from './common.js';
 import { session } from '../lib/session.js';
 import { ROLES } from '../lib/format.js';
 import { t, lang, setLang } from '../lib/i18n.js';
+import { listingTitle, listingArea, nameL } from '../lib/l10n.js';
 import { getTheme, setTheme } from '../lib/theme.js';
 import { unreadCount } from '../services/notifications.js';
 import { signOut } from '../services/auth.js';
@@ -116,7 +117,7 @@ export function renderShell(path = '/') {
         </button>
         ${open === 'menu' ? html`
           <div class="menu" role="menu">
-            <div class="menu-head"><strong>${p?.full_name || session.user.email}</strong><small>${ROLES[p?.role] ?? ''}</small></div>
+            <div class="menu-head"><strong>${nameL(p?.full_name) || session.user.email}</strong><small>${ROLES[p?.role] ?? ''}</small></div>
             <a href="#/profile" role="menuitem">${icon('user')} ${t('حسابي', 'My account')}</a>
             ${p?.role === 'student' ? html`<a href="#/bookings" role="menuitem">${icon('calendar')} ${t('حجوزاتي', 'My bookings')}</a>` : ''}
             ${p?.role === 'owner' ? html`<a href="#/owner/listings/new" role="menuitem">${icon('plus')} ${t('إضافة سكن', 'Add a place')}</a>` : ''}

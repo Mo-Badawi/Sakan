@@ -9,6 +9,7 @@ import { toastError, toastSuccess } from '../../ui/toast.js';
 import { refresh } from '../../lib/router.js';
 import { money, whatsappLink } from '../../lib/format.js';
 import { t } from '../../lib/i18n.js';
+import { nameL } from '../../lib/l10n.js';
 
 export default async function adminCommissions({ el }) {
   render(el, html`
@@ -27,11 +28,11 @@ export default async function adminCommissions({ el }) {
       <div class="table-wrap"><table class="table">
         <thead><tr><th>${t('المالك', 'Owner')}</th><th>${t('الهاتف', 'Phone')}</th><th>${t('حجوزات مكتملة', 'Completed stays')}</th><th>${t('قيمة الحجوزات', 'Booking value')}</th><th>${t('مستحق', 'Due')}</th><th>${t('محصّل', 'Collected')}</th><th></th></tr></thead>
         <tbody>${rows.map((r) => html`
-          <tr><td><strong>${r.full_name}</strong></td>
-            <td>${r.phone ? html`<a class="ltr" href="${whatsappLink(r.phone, t(`مرحباً ${r.full_name}، عمولة سكن ال${t('مستحق', 'Due')}ة: ${money(r.commission_due)}`, `Hello ${r.full_name}, your Sakan commission due: ${money(r.commission_due)}`))}" target="_blank" rel="noopener">${r.phone}</a>` : '—'}</td>
+          <tr><td><strong>${nameL(r.full_name)}</strong></td>
+            <td>${r.phone ? html`<a class="ltr" href="${whatsappLink(r.phone, t(`مرحباً ${nameL(r.full_name)}، عمولة سكن ال${t('مستحق', 'Due')}ة: ${money(r.commission_due)}`, `Hello ${nameL(r.full_name)}, your Sakan commission due: ${money(r.commission_due)}`))}" target="_blank" rel="noopener">${r.phone}</a>` : '—'}</td>
             <td>${r.bookings_count}</td><td>${money(r.gross)}</td>
             <td><strong>${money(r.commission_due)}</strong></td><td>${money(r.commission_settled)}</td>
-            <td>${Number(r.commission_due) > 0 ? html`<button class="btn btn-primary btn-sm" data-settle="${r.owner_id}" data-name="${r.full_name}" data-amount="${r.commission_due}">${icon('check', 'icon-sm')} ${t('تم التحصيل', 'Mark collected')}</button>` : ''}</td></tr>`)}</tbody>
+            <td>${Number(r.commission_due) > 0 ? html`<button class="btn btn-primary btn-sm" data-settle="${r.owner_id}" data-name="${nameL(r.full_name)}" data-amount="${r.commission_due}">${icon('check', 'icon-sm')} ${t('تم التحصيل', 'Mark collected')}</button>` : ''}</td></tr>`)}</tbody>
       </table></div>` : empty({ title: t('لا توجد حجوزات مكتملة بعد', 'No completed stays yet'), iconName: 'coins' })}`);
 
   body.addEventListener('click', async (e) => {

@@ -370,3 +370,44 @@ describe('photo storage', () => {
     assert.equal(r.error, null);
   });
 });
+
+describe('English text & sample listings', () => {
+  test('owners can save an English title, area and description, and search finds it', async () => {
+    const tag = Math.random().toString(36).slice(2, 8);
+    const l = await publishedListing(owner, admin, {
+      title_en: `Bright room ${tag}`, area_en: 'Rafidia', description_en: 'Near campus.', rules_en: 'No smoking.',
+    });
+    assert.equal(l.title_en, `Bright room ${tag}`);
+    const r = await anon().rpc('search_listings', { p_query: tag });
+    assert.equal(r.error, null);
+    assert.deepEqual(r.data.map((c) => c.id), [l.id]);
+    assert.equal(r.data[0].area_en, 'Rafidia');
+    assert.equal(r.data[0].is_demo, false);
+  });
+
+  test('notifications carry the English title', async () => {
+    const tag = Math.random().toString(36).slice(2, 8);
+    const l = await publishedListing(owner, admin, { title_en: `Notify me ${tag}` });
+    const n = await owner.client.from('notifications').select('data').eq('type', 'listing_published').eq('data->>listing_id', l.id);
+    assert.equal(n.data[0].data.title_en, `Notify me ${tag}`);
+  });
+
+  test('owners cannot mark their listing as a sample', async () => {
+    const ins = await owner.client.from('listings').insert({
+      owner_id: owner.id, title: 'غرفة اختبار عينة', type: 'studio', university_id: 1, area: 'رفيديا',
+      price_night: 30, status: 'draft', is_demo: true,
+    }).select().single();
+    assert.equal(ins.error, null);
+    assert.equal(ins.data.is_demo, false);
+    const upd = await owner.client.from('listings').update({ is_demo: true }).eq('id', ins.data.id).select().single();
+    assert.equal(upd.data.is_demo, false);
+  });
+
+  test('sample listings cannot be booked', async () => {
+    const l = await publishedListing(owner, admin);
+    const mark = await admin.client.from('listings').update({ is_demo: true }).eq('id', l.id).select().single();
+    assert.equal(mark.data.is_demo, true);
+    const r = await student.client.rpc('request_booking', { p_listing_id: l.id, p_check_in: day(5), p_check_out: day(6) });
+    assert.equal(errCode(r), 'DEMO_LISTING');
+  });
+});

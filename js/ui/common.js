@@ -2,7 +2,8 @@
 import { html } from '../lib/html.js';
 import { icon } from './icons.js';
 import { BOOKING_STATUS, LISTING_STATUS, initials } from '../lib/format.js';
-import { t } from '../lib/i18n.js';
+import { t, isEn } from '../lib/i18n.js';
+import { nameL, fitsLang } from '../lib/l10n.js';
 
 export const spinner = () => html`<div class="spinner" role="status" aria-label="${t('جارٍ التحميل', 'Loading')}"></div>`;
 
@@ -41,7 +42,19 @@ export function rating(avg, count) {
 
 export const stars = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
 
-export const avatar = (name, cls = '') => html`<span class="avatar ${cls}" aria-hidden="true">${initials(name)}</span>`;
+export const avatar = (name, cls = '') => html`<span class="avatar ${cls}" aria-hidden="true">${initials(nameL(name))}</span>`;
+
+/** Text someone typed (review, message, reason). When it is in the other language it stays
+ *  hidden behind a "Show original" button, so each UI language shows only its own script.
+ *  The button is handled globally in main.js. */
+export function userText(text, cls = '') {
+  if (!text) return '';
+  if (fitsLang(text)) return html`<span class="${cls}">${text}</span>`;
+  return html`<span class="orig ${cls}"><button type="button" class="orig-btn" data-show-original>${icon('globe', 'icon-sm')} ${t('مكتوب بالإنجليزية · اعرض النص', 'Written in Arabic · Show text')}</button><span class="orig-text" hidden lang="${isEn ? 'ar' : 'en'}" dir="${isEn ? 'rtl' : 'ltr'}">${text}</span></span>`;
+}
+
+/** Small "Sample" badge for demo listings. */
+export const demoBadge = () => html`<span class="badge badge-demo">${icon('sparkle', 'icon-sm')} ${t('إعلان تجريبي', 'Sample listing')}</span>`;
 
 export function photo(url, alt = '') {
   return url
